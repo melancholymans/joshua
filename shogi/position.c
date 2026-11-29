@@ -374,23 +374,25 @@ void do_move(usi_handler_t* hd, const int move, StateInfo_t* newSt,_Bool gc) {
 void undo_move(usi_handler_t* hd, const int move) {
 	board_t* bd = hd->bd;
 	int us = bd->turn;
-	bd->turn = opposite_color(us);
+	int them = opposite_color(us);
 	int to, from, pmoto, morh, piece, cap;
 	move_chop(move, &to, &from, &pmoto, &morh, &piece, &cap);
 	if (morh) {	//打ち手
-		//bitboard関係の操作が入るが今はパス(TODO:)
 		bd->mb[to] = empty;
 		bd->bytype_bb[ALL_PIECE].m = _mm_xor_si128(bd->bytype_bb[ALL_PIECE].m, sq_mask[to].m);
 		bd->bytype_bb[piece_to_piecetype(from)].m = _mm_xor_si128(bd->bytype_bb[piece_to_piecetype(from)].m, sq_mask[to].m);
 		bd->bycolor_bb[us].m = _mm_xor_si128(bd->bycolor_bb[us].m, sq_mask[to].m);
-		bd->hb[from]++;			//打つ手の時は駒番はfromに入る
-		//update_bytypebbはいらないの？
+		bd->hb[from]++;			//駒箱を元に戻す
 	}
 	else {
-		//king専用の配列の操作がある、今はパス(TODO:)
+		bd->bytype_bb[ALL_PIECE].m = _mm_xor_si128(bd->bytype_bb[ALL_PIECE].m, sq_mask[to].m);
+		bd->bytype_bb[piece_to_piecetype(piece)].m = _mm_xor_si128(bd->bytype_bb[piece_to_piecetype(piece)].m, sq_mask[to].m);
+		bd->bycolor_bb[us].m = _mm_xor_si128(bd->bycolor_bb[us].m, sq_mask[to].m);
 		if (cap) {
-			//bitboard関係の操作が入るが今はパス(TODO:)
 			bd->mb[to] = cap;	//capには取られた駒の情報がそのまま入っている（color,pmoto情報がそのまま）
+			bd->bytype_bb[ALL_PIECE].m = _mm_or_si128(bd->bytype_bb[ALL_PIECE].m, sq_mask[to].m);
+			bd->bytype_bb[piece_to_piecetype(cap)].m = _mm_or_si128(bd->bytype_bb[piece_to_piecetype(cap)].m, sq_mask[to].m);
+			bd->bycolor_bb[them].m = _mm_or_si128(bd->bycolor_bb[them].m, sq_mask[to].m);
 			cap = strip_pmoto(cap) ^ 0x10;	//ここで成情報を除去、カラーを敵側に合わせて駒台に載せる
 			bd->hb[cap]--;
 		}
@@ -398,9 +400,18 @@ void undo_move(usi_handler_t* hd, const int move) {
 			bd->mb[to] = empty;
 		}
 		bd->mb[from] = piece;
+		bd->bytype_bb[ALL_PIECE].m = _mm_or_si128(bd->bytype_bb[ALL_PIECE].m, sq_mask[from].m);
+		bd->bytype_bb[piece_to_piecetype(piece)].m = _mm_or_si128(bd->bytype_bb[piece_to_piecetype(piece)].m, sq_mask[from].m);
+		bd->bycolor_bb[us].m = _mm_or_si128(bd->bycolor_bb[us].m, sq_mask[from].m);
+		if (piece_to_piecetype(piece) == king) {
+			bd->king_square[us] = from;
+		}
 	}
-	//ここでbitboardの操作かある、今はパス(TODO:)
+	update_bytypebb(hd);
 	bd->move_number--;
+	bd->turn = them;
+	hd->st = hd->st->previous;
+	return;
 }
 
 
