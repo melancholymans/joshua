@@ -142,7 +142,7 @@ int initial_to_piecetype(char p) {
 }
 
 //usimove形式の文字列を受け取って局面を更新する。ここでは文字列をmve形式に変換して実際に局面を更新するのはdo_move関数
-int do_usi_move(usi_handler_t* hd, char* usi_move) {
+int usi_to_move(usi_handler_t* hd, char* usi_move) {
 	board_t* bd = hd->bd;
 	int move = 0;
 	if (strlen(usi_move) == 4) {

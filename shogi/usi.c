@@ -326,7 +326,7 @@ errno_t handle_position(usi_handler_t* hd, char* cmds[], int count) {
 	}
 	int size = count - mark - 1;
 	for (int i = 0; i < size; i++) {
-		int m = do_usi_move(hd, cmds[mark + 1 + i]);
+		int m = usi_to_move(hd, cmds[mark + 1 + i]);
 		StateInfo_t* si = calloc(1, sizeof(StateInfo_t));
 		_Bool gc = gives_check(hd, m);
 		do_move(hd, m, si, gc);

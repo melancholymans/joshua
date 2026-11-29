@@ -19,7 +19,7 @@
 
 int go(usi_handler_t* hd);
 int initial_to_piecetype(char p);
-int do_usi_move(usi_handler_t* hd, char* usi_move);
+int usi_to_move(usi_handler_t* hd, char* usi_move);
 void move_chop(const int move, int* to, int* from, int* ispmoto, int* morh, int* piece, int* cap);
 int strip_pmoto(int pc);
 void move_to_usi(int mv, char* usi_move);

@@ -2520,7 +2520,7 @@ void test_do_move(void) {
 	TEST_ASSERT_TRUE(is_biton(sq4f, bb));
 }
 
-void test_undo_move(void) {
+void test_undo_move_bitboard(void) {
 	//test_handle_position関数からテストデータ借りた
 	/*
 	[0] position
@@ -2575,7 +2575,7 @@ void test_undo_move(void) {
 	strcpy_s(sfen, sizeof(sfen), "position sfen lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1 moves 2h1h 3a4b 3i2h 7a7b 9g9f 6a5b 5g5f 3c3d 5i4h 4b3c 7i7h 5a4b 9i9h 4b3b 2g2f 2b3a 9h9g 3b2b 9f9e 4a3b 4h5h 1c1d 5h4h 1d1e 5f5e 3d3e 5e5d 5c5d 4i3h 5d5e 7g7f 5e5f 8h4d 4c4d 2h3i B*8d");
 	handle(&hd, sfen);
 	print_board(&hd);
-	int m = do_usi_move(&hd, "B*8d");
+	int m = usi_to_move(&hd, "B*8d");
 	undo_move(&hd, m);
 	print_board(&hd);
 }
