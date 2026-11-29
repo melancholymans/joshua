@@ -123,7 +123,7 @@ void test_whitepieceto_bloackpiece() {
 }
 
 //do_usi_moveのテスト、局面を与えてsfe形式の指し手文字列を与えて、実際に局面が正しく更新されているか確認する
-void test_do_usi_move() {
+void test_usi_to_move() {
 	/*
 	 テスト棋譜
 	 26歩 2g2f 32金 4a3b  25歩 2f2e 52金 6a5b  76歩 7g7f  42王 5a4b  78金 6i7h  62銀 7a6b  68銀 7i6h

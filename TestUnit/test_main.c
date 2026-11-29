@@ -32,7 +32,7 @@ void test_engine() {
 	test_move_chop();
 	test_strip_pmoto();
 	test_initial_to_piecetype();
-	test_do_usi_move();
+	test_usi_to_move();
 	test_undo_move();
 	test_move_to_usi();
 	test_piece_color();
