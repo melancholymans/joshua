@@ -33,7 +33,6 @@ void test_engine() {
 	test_strip_pmoto();
 	test_initial_to_piecetype();
 	test_usi_to_move();
-	test_undo_move();
 	test_move_to_usi();
 	test_piece_color();
 	test_go();
@@ -75,6 +74,7 @@ void test_position() {
 	test_is_check();
 	test_set_check_info();
 	test_do_move();
+	test_undo_move();
 	test_print_board();
 }
 
