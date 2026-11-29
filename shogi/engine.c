@@ -168,6 +168,25 @@ int usi_to_move(usi_handler_t* hd, char* usi_move) {
 	return move;
 }
 
+//moveをsfen形式に変換する
+void move_to_usi(int mv, char* usi_move) {
+	int from, to, ispmoto, morh, piece, cap;
+	move_chop(mv, &to, &from, &ispmoto, &morh, &piece, &cap);
+	if (morh) {	//打手
+		usi_move[0] = initial[from & 0xf];
+		usi_move[1] = '*';
+		movesq_to_usisq(to, usi_move + 2);
+	}
+	else {
+		movesq_to_usisq(from, usi_move);
+		movesq_to_usisq(to, usi_move + 2);
+		if (ispmoto) {
+			usi_move[4] = '+';
+			usi_move[5] = '\0';
+		}
+	}
+}
+
 //move変数から座標、駒番などを切刻んで取出す
 void move_chop(const int move,int* to,int* from,int* ispmoto,int* morh,int* piece,int* cap) {
 	*to = move & 0x7f;
@@ -191,21 +210,3 @@ int strip_pmoto(int pc) {
 	}
 }
 
-//moveをsfen形式に変換する
-void move_to_usi(int mv, char* usi_move) {
-	int from, to, ispmoto, morh, piece, cap;
-	move_chop(mv, &to, &from, &ispmoto, &morh, &piece, &cap);
-	if (morh){	//打手
-		usi_move[0] = initial[from & 0xf];
-		usi_move[1] = '*';
-		movesq_to_usisq(to, usi_move + 2);
-	}
-	else {
-		movesq_to_usisq(from, usi_move);
-		movesq_to_usisq(to, usi_move + 2);
-		if (ispmoto) {
-			usi_move[4] = '+';
-			usi_move[5] = '\0';
-		}
-	}
-}
