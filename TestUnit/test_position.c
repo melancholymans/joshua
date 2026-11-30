@@ -1938,7 +1938,7 @@ void test_set_check_info(void) {
 	strcpy_s(sfen, sizeof(sfen), "3+P2gnl/2+Rk+Lrs2/p1+BP+Spppp/1pp1p4/9/6P2/1PP1PP1PP/3KG4/LN5NL b - 1");
 	new_board(&hd);
 	set_board(&hd, sfen);
-	print_board(&hd);
+	//print_board(&hd);
 	set_check_info(&hd);
 	si = hd.st;
 	bb = si->check_squares[pawn];
@@ -2549,9 +2549,10 @@ int make_usi_move(usi_handler_t* hd, char* usi_move) {
 void test_undo_move(void) {
 	usi_handler_t hd = new_usi_handler(stdout);
 	int* ms = NULL;
-	char sfen[128];
+	char sfen[sfen_str_max];
 	char moves[8];
 	StateInfo_t st;
+	//問題１
 	new_board(&hd);
 	strcpy_s(sfen, 128, "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1");
 	set_board(&hd, sfen);
@@ -3158,9 +3159,7 @@ void test_undo_move(void) {
 	TEST_ASSERT_EQUAL_INT(bsilver, hd.bd->mb[sq3i]);
 	TEST_ASSERT_EQUAL_INT(bknight, hd.bd->mb[sq2i]);
 	TEST_ASSERT_EQUAL_INT(blance, hd.bd->mb[sq1i]);
-}
-
-void test_undo_move_bitboard(void) {
+	//問題2 bytype_bb,bycolor_bb,checkersBB,check_squaresのテストが追加になった
 	//test_handle_position関数からテストデータ借りた
 	/*
 	[0] position
@@ -3207,17 +3206,486 @@ void test_undo_move_bitboard(void) {
 	[41] 2h3i
 	[42] B*8d
 	*/
-	usi_handler_t hd = new_usi_handler(stdout);
-	char sfen[sfen_str_max];
+	//usi_handler_t hd = new_usi_handler(stdout);
+	//char sfen[sfen_str_max];
+	ms = NULL;
 	new_board(&hd);
 	sfen[0] = '\0';
 	//平手、先手開始、36手まで
-	strcpy_s(sfen, sizeof(sfen), "position sfen lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1 moves 2h1h 3a4b 3i2h 7a7b 9g9f 6a5b 5g5f 3c3d 5i4h 4b3c 7i7h 5a4b 9i9h 4b3b 2g2f 2b3a 9h9g 3b2b 9f9e 4a3b 4h5h 1c1d 5h4h 1d1e 5f5e 3d3e 5e5d 5c5d 4i3h 5d5e 7g7f 5e5f 8h4d 4c4d 2h3i B*8d");
+	strcpy_s(sfen, sizeof(sfen), "position sfen lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1");
 	handle(&hd, sfen);
+	//1
+	strcpy_s(&moves, 8, "2h1h");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//2
+	strcpy_s(&moves, 8, "3a4b");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//3
+	strcpy_s(&moves, 8, "3i2h");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//4
+	strcpy_s(&moves, 8, "7a7b");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//5
+	strcpy_s(&moves, 8, "9g9f");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//6
+	strcpy_s(&moves, 8, "6a5b");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//7
+	strcpy_s(&moves, 8, "5g5f");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//8
+	strcpy_s(&moves, 8, "3c3d");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//9
+	strcpy_s(&moves, 8, "5i4h");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//10
+	strcpy_s(&moves, 8, "4b3c");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//11
+	strcpy_s(&moves, 8, "7i7h");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//12
+	strcpy_s(&moves, 8, "5a4b");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//13
+	strcpy_s(&moves, 8, "9i9h");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//14
+	strcpy_s(&moves, 8, "4b3b");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//15
+	strcpy_s(&moves, 8, "2g2f");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//16
+	strcpy_s(&moves, 8, "2b3a");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//17
+	strcpy_s(&moves, 8, "9h9g");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//18
+	strcpy_s(&moves, 8, "3b2b");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//19
+	strcpy_s(&moves, 8, "9f9e");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//20
+	strcpy_s(&moves, 8, "4a3b");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//21
+	strcpy_s(&moves, 8, "4h5h");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//22
+	strcpy_s(&moves, 8, "1c1d");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//23
+	strcpy_s(&moves, 8, "5h4h");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//24
+	strcpy_s(&moves, 8, "1d1e");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//25
+	strcpy_s(&moves, 8, "5f5e");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//26
+	strcpy_s(&moves, 8, "3d3e");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//27
+	strcpy_s(&moves, 8, "5e5d");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//28
+	strcpy_s(&moves, 8, "5c5d");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//29
+	strcpy_s(&moves, 8, "4i3h");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//30
+	strcpy_s(&moves, 8, "5d5e");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//31
+	strcpy_s(&moves, 8, "7g7f");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//32
+	strcpy_s(&moves, 8, "5e5f");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//33
+	strcpy_s(&moves, 8, "8h4d");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//34
+	strcpy_s(&moves, 8, "4c4d");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//35
+	strcpy_s(&moves, 8, "2h3i");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//36
+	strcpy_s(&moves, 8, "B*8d");
+	mv = make_usi_move(&hd, &moves);
+	do_move(&hd, mv, &st, false);
+	arrput(ms, mv);
+	//B*8dを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
 	print_board(&hd);
-	int m = usi_to_move(&hd, "B*8d");
-	undo_move(&hd, m);
-	print_board(&hd);
+	print_bitboard(hd.bd->bytype_bb[ALL_PIECE], __func__);
+	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq8d]);
+	TEST_ASSERT_EQUAL_INT(white, hd.bd->turn);
+	TEST_ASSERT_EQUAL_INT(36, hd.bd->move_number);
+	bitboard bb = hd.bd->bytype_bb[ALL_PIECE];
+	TEST_ASSERT_TRUE(is_biton(sq9a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4d, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1i, bb));
+	bb = hd.bd->bytype_bb[bishop];
+	TEST_ASSERT_TRUE(is_biton(sq3a, bb));
+	bb = hd.bd->bytype_bb[GOLDS];
+	bb = hd.bd->bytype_bb[HDK];
+	bb = hd.bd->bytype_bb[BISHOP_HORSE];
+	bb = hd.bd->bytype_bb[ROOK_DRAGON];
+	bb = hd.bd->bytype_bb[SILVER_HDK];
+	bb = hd.bd->bytype_bb[GOLDS_HDK];
+
+	bb = hd.bd->bycolor_bb[white];
+	TEST_ASSERT_TRUE(is_biton(sq9a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4d, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5f, bb));
+	bb = hd.bd->bycolor_bb[black];
+	TEST_ASSERT_TRUE(is_biton(sq9e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1i, bb));
+	//king_square
+	TEST_ASSERT_EQUAL_INT(sq2b, hd.bd->king_square[white]);
+	TEST_ASSERT_EQUAL_INT(sq4h, hd.bd->king_square[black]);
+	//check_squares
+	bb = hd.st->check_squares[pawn];
+	TEST_ASSERT_TRUE(is_biton(sq2c, bb));
+	//2h3iを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//print_board(&hd);
+	print_bitboard(hd.bd->bytype_bb[ALL_PIECE], __func__);
+	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq3i]);
+	TEST_ASSERT_EQUAL_INT(bsilver, hd.bd->mb[sq2h]);
+	TEST_ASSERT_EQUAL_INT(black, hd.bd->turn);
+	TEST_ASSERT_EQUAL_INT(35, hd.bd->move_number);
+	bb = hd.bd->bytype_bb[silver];
+	TEST_ASSERT_TRUE(is_biton(sq7b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2h, bb));
+	bb = hd.bd->bycolor_bb[black];
+	TEST_ASSERT_TRUE(is_biton(sq2h, bb));
+	TEST_ASSERT_FALSE(is_biton(sq3i, bb));
+	//4c4dを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	TEST_ASSERT_EQUAL_INT(bbishop, hd.bd->mb[sq4d]);
+	TEST_ASSERT_EQUAL_INT(wpawn, hd.bd->mb[sq4c]);
+	TEST_ASSERT_EQUAL_INT(white, hd.bd->turn);
+	TEST_ASSERT_EQUAL_INT(34, hd.bd->move_number);
+	bb = hd.bd->bytype_bb[pawn];
+	TEST_ASSERT_TRUE(is_biton(sq9c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1g, bb));
+	bb = hd.bd->bycolor_bb[white];
+	TEST_ASSERT_TRUE(is_biton(sq4c, bb));
+	TEST_ASSERT_FALSE(is_biton(sq4d, bb));
+	//8h4dを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	TEST_ASSERT_EQUAL_INT(bbishop, hd.bd->mb[sq8h]);
+	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq4d]);
+	TEST_ASSERT_EQUAL_INT(black, hd.bd->turn);
+	TEST_ASSERT_EQUAL_INT(33, hd.bd->move_number);
+	bb = hd.bd->bytype_bb[bishop];
+	TEST_ASSERT_TRUE(is_biton(sq8h, bb));
+	TEST_ASSERT_FALSE(is_biton(sq4d, bb));
+	bb = hd.bd->bycolor_bb[black];
+	TEST_ASSERT_TRUE(is_biton(sq8h, bb));
+	TEST_ASSERT_FALSE(is_biton(sq4d, bb));
+	//5e5fを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	TEST_ASSERT_EQUAL_INT(wpawn, hd.bd->mb[sq5f]);
+	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq5e]);
+	TEST_ASSERT_EQUAL_INT(white, hd.bd->turn);
+	TEST_ASSERT_EQUAL_INT(32, hd.bd->move_number);
+	bb = hd.bd->bytype_bb[pawn];
+	TEST_ASSERT_TRUE(is_biton(sq5f, bb));
+	TEST_ASSERT_FALSE(is_biton(sq5e, bb));
+	bb = hd.bd->bycolor_bb[white];
+	TEST_ASSERT_TRUE(is_biton(sq5f, bb));
+	TEST_ASSERT_FALSE(is_biton(sq5e, bb));
+	//7g7fを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	TEST_ASSERT_EQUAL_INT(wpawn, hd.bd->mb[sq7f]);
+	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq7g]);
+	TEST_ASSERT_EQUAL_INT(black, hd.bd->turn);
+	TEST_ASSERT_EQUAL_INT(31, hd.bd->move_number);
+	bb = hd.bd->bytype_bb[pawn];
+	TEST_ASSERT_TRUE(is_biton(sq7f, bb));
+	TEST_ASSERT_FALSE(is_biton(sq7g, bb));
+	bb = hd.bd->bycolor_bb[black];
+	TEST_ASSERT_TRUE(is_biton(sq7f, bb));
+	TEST_ASSERT_FALSE(is_biton(sq7g, bb));
+	//5d5eを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//4i3hを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//5c5dを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//5e5dを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//3d3eを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//5f5eを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//1d1eを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//5h4hを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//1c1dを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//4h5hを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//4a3bを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//9f9eを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//3b2bを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//9h9gを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//2b3aを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//2g2fを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//4b3bを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//9i9hを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//5a4bを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//7i7hを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//4b3cを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//5i4hを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//3c3dを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//5g5fを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//6a5bを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//9g9fを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//7a7bを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//3i2hを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//3a4bを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+	//2h1hを戻す
+	mv = arrpop(ms);
+	undo_move(&hd, mv);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 void test_print_board(void) {
@@ -3227,6 +3695,6 @@ void test_print_board(void) {
 	sfen[0] = '\0';	
 	strcpy_s(sfen, sizeof(sfen), "l2g2ks1/4+P3+L/2p1+S2pn/p2p2+r1p/5+B3/P3S2PP/1PPP+b1P2/1rG2P3/LN2KG1+n b - 1");
 	set_board(&hd, sfen);
-	print_board(&hd);
+	//print_board(&hd);
 	return;
 }

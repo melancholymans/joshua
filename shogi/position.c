@@ -373,8 +373,8 @@ void do_move(usi_handler_t* hd, const int move, StateInfo_t* newSt,_Bool gc) {
 
 void undo_move(usi_handler_t* hd, const int move) {
 	board_t* bd = hd->bd;
-	int us = bd->turn;
-	int them = opposite_color(us);
+	int us = opposite_color(bd->turn);	//è”Ô‚Í‚P‚Â‘O‚Ìè”Ô‚É‚·‚é‚½‚ß‚±‚±‚Å‚Ğ‚Á‚­‚è•Ô‚·
+	int them = bd->turn;
 	int to, from, pmoto, morh, piece, cap;
 	move_chop(move, &to, &from, &pmoto, &morh, &piece, &cap);
 	if (morh) {	//‘Å‚¿è
@@ -409,7 +409,7 @@ void undo_move(usi_handler_t* hd, const int move) {
 	}
 	update_bytypebb(hd);
 	bd->move_number--;
-	bd->turn = them;
+	bd->turn = us;
 	hd->st = hd->st->previous;
 	return;
 }

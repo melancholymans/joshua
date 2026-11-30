@@ -330,7 +330,7 @@ void test_is_double_pawn(void) {
 	strcpy_s(sfen, 128, "lnsgkgsnl/1r5b1/ppppppp1p/9/5B2P/6R2/1PPPPPPP1/L8/1NSGKGSNL b - 1");
 	set_board(&hd, sfen);
 
-	print_board(&hd);
+	//print_board(&hd);
 	TEST_ASSERT_FALSE(is_double_pawn(&hd, sq9e, bpawn));
 	TEST_ASSERT_TRUE(is_double_pawn(&hd, sq8e, bpawn));
 	TEST_ASSERT_TRUE(is_double_pawn(&hd, sq3e, wpawn));
