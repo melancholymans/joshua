@@ -3394,11 +3394,11 @@ void test_undo_move(void) {
 	mv = make_usi_move(&hd, &moves);
 	do_move(&hd, mv, &st, false);
 	arrput(ms, mv);
-	//B*8d‚ð–ß‚·
+	//36 B*8d‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	print_board(&hd);
-	print_bitboard(hd.bd->bytype_bb[ALL_PIECE], __func__);
+	//print_board(&hd);
+	//print_bitboard(hd.bd->bytype_bb[ALL_PIECE], __func__);
 	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq8d]);
 	TEST_ASSERT_EQUAL_INT(white, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(36, hd.bd->move_number);
@@ -3444,12 +3444,32 @@ void test_undo_move(void) {
 	bb = hd.bd->bytype_bb[bishop];
 	TEST_ASSERT_TRUE(is_biton(sq3a, bb));
 	bb = hd.bd->bytype_bb[GOLDS];
+	TEST_ASSERT_TRUE(is_biton(sq5b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6i, bb));
 	bb = hd.bd->bytype_bb[HDK];
+	TEST_ASSERT_TRUE(is_biton(sq2b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4h, bb));
 	bb = hd.bd->bytype_bb[BISHOP_HORSE];
+	TEST_ASSERT_TRUE(is_biton(sq3a, bb));
 	bb = hd.bd->bytype_bb[ROOK_DRAGON];
+	TEST_ASSERT_TRUE(is_biton(sq8b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1h, bb));
 	bb = hd.bd->bytype_bb[SILVER_HDK];
+	TEST_ASSERT_TRUE(is_biton(sq2b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3i, bb));
 	bb = hd.bd->bytype_bb[GOLDS_HDK];
-
+	TEST_ASSERT_TRUE(is_biton(sq5b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4h, bb));
 	bb = hd.bd->bycolor_bb[white];
 	TEST_ASSERT_TRUE(is_biton(sq9a, bb));
 	TEST_ASSERT_TRUE(is_biton(sq8a, bb));
@@ -3496,11 +3516,11 @@ void test_undo_move(void) {
 	//check_squares
 	bb = hd.st->check_squares[pawn];
 	TEST_ASSERT_TRUE(is_biton(sq2c, bb));
-	//2h3i‚ð–ß‚·
+	//35 2h3i‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
 	//print_board(&hd);
-	print_bitboard(hd.bd->bytype_bb[ALL_PIECE], __func__);
+	//print_bitboard(hd.bd->bytype_bb[ALL_PIECE], __func__);
 	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq3i]);
 	TEST_ASSERT_EQUAL_INT(bsilver, hd.bd->mb[sq2h]);
 	TEST_ASSERT_EQUAL_INT(black, hd.bd->turn);
@@ -3513,7 +3533,7 @@ void test_undo_move(void) {
 	bb = hd.bd->bycolor_bb[black];
 	TEST_ASSERT_TRUE(is_biton(sq2h, bb));
 	TEST_ASSERT_FALSE(is_biton(sq3i, bb));
-	//4c4d‚ð–ß‚·
+	//34 4c4d‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
 	TEST_ASSERT_EQUAL_INT(bbishop, hd.bd->mb[sq4d]);
@@ -3541,7 +3561,7 @@ void test_undo_move(void) {
 	bb = hd.bd->bycolor_bb[white];
 	TEST_ASSERT_TRUE(is_biton(sq4c, bb));
 	TEST_ASSERT_FALSE(is_biton(sq4d, bb));
-	//8h4d‚ð–ß‚·
+	//33 8h4d‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
 	TEST_ASSERT_EQUAL_INT(bbishop, hd.bd->mb[sq8h]);
@@ -3554,135 +3574,342 @@ void test_undo_move(void) {
 	bb = hd.bd->bycolor_bb[black];
 	TEST_ASSERT_TRUE(is_biton(sq8h, bb));
 	TEST_ASSERT_FALSE(is_biton(sq4d, bb));
-	//5e5f‚ð–ß‚·
+	//32 5e5f‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	TEST_ASSERT_EQUAL_INT(wpawn, hd.bd->mb[sq5f]);
-	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq5e]);
+	TEST_ASSERT_EQUAL_INT(wpawn, hd.bd->mb[sq5e]);
+	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq5f]);
 	TEST_ASSERT_EQUAL_INT(white, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(32, hd.bd->move_number);
 	bb = hd.bd->bytype_bb[pawn];
-	TEST_ASSERT_TRUE(is_biton(sq5f, bb));
-	TEST_ASSERT_FALSE(is_biton(sq5e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5e, bb));
+	TEST_ASSERT_FALSE(is_biton(sq5f, bb));
 	bb = hd.bd->bycolor_bb[white];
-	TEST_ASSERT_TRUE(is_biton(sq5f, bb));
-	TEST_ASSERT_FALSE(is_biton(sq5e, bb));
-	//7g7f‚ð–ß‚·
+	TEST_ASSERT_TRUE(is_biton(sq5e, bb));
+	TEST_ASSERT_FALSE(is_biton(sq5f, bb));
+	//31 7g7f‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	TEST_ASSERT_EQUAL_INT(wpawn, hd.bd->mb[sq7f]);
-	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq7g]);
+	TEST_ASSERT_EQUAL_INT(bpawn, hd.bd->mb[sq7g]);
+	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq7f]);
 	TEST_ASSERT_EQUAL_INT(black, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(31, hd.bd->move_number);
 	bb = hd.bd->bytype_bb[pawn];
-	TEST_ASSERT_TRUE(is_biton(sq7f, bb));
-	TEST_ASSERT_FALSE(is_biton(sq7g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7g, bb));
+	TEST_ASSERT_FALSE(is_biton(sq7f, bb));
 	bb = hd.bd->bycolor_bb[black];
-	TEST_ASSERT_TRUE(is_biton(sq7f, bb));
-	TEST_ASSERT_FALSE(is_biton(sq7g, bb));
-	//5d5e‚ð–ß‚·
+	TEST_ASSERT_TRUE(is_biton(sq7g, bb));
+	TEST_ASSERT_FALSE(is_biton(sq7f, bb));
+	//30 5d5e‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//4i3h‚ð–ß‚·
+	//29 4i3h‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//5c5d‚ð–ß‚·
+	//28 5c5d‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//5e5d‚ð–ß‚·
+	//27 5e5d‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//3d3e‚ð–ß‚·
+	//26 3d3e‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//5f5e‚ð–ß‚·
+	//25 5f5e‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//1d1e‚ð–ß‚·
+	//24 1d1e‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//5h4h‚ð–ß‚·
+	//23 5h4h‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//1c1d‚ð–ß‚·
+	TEST_ASSERT_EQUAL_INT(sq5h, hd.bd->king_square[black]);
+	//22 1c1d‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//4h5h‚ð–ß‚·
+	//21 4h5h‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//4a3b‚ð–ß‚·
+	TEST_ASSERT_EQUAL_INT(sq4h, hd.bd->king_square[black]);
+	//20 4a3b‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//9f9e‚ð–ß‚·
+	//19 9f9e‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//3b2b‚ð–ß‚·
+	//18 3b2b‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//9h9g‚ð–ß‚·
+	TEST_ASSERT_EQUAL_INT(sq3b, hd.bd->king_square[white]);
+	//17 9h9g‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//2b3a‚ð–ß‚·
+	//16 2b3a‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//2g2f‚ð–ß‚·
+	//15 2g2f‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//4b3b‚ð–ß‚·
+	//14 4b3b‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//9i9h‚ð–ß‚·
+	TEST_ASSERT_EQUAL_INT(sq4b, hd.bd->king_square[white]);
+	//13 9i9h‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//5a4b‚ð–ß‚·
+	//12 5a4b‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//7i7h‚ð–ß‚·
+	TEST_ASSERT_EQUAL_INT(sq5a, hd.bd->king_square[white]);
+	//11 7i7h‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//4b3c‚ð–ß‚·
+	//10 4b3c‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//5i4h‚ð–ß‚·
+	//9 5i4h‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//3c3d‚ð–ß‚·
+	TEST_ASSERT_EQUAL_INT(sq5i, hd.bd->king_square[black]);
+	bb = hd.st->check_squares[pawn];
+	TEST_ASSERT_TRUE(is_biton(sq5h, bb));
+	//8 3c3d‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//5g5f‚ð–ß‚·
+	//7 5g5f‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//6a5b‚ð–ß‚·
+	//6 6a5b‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//9g9f‚ð–ß‚·
+	//5 9g9f‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//7a7b‚ð–ß‚·
+	//4 7a7b‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//3i2h‚ð–ß‚·
+	//3 3i2h‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//3a4b‚ð–ß‚·
+	//2 3a4b‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-	//2h1h‚ð–ß‚·
+	//1 2h1h‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
-
-
-
-
-
-
-
-
-
-
-
-
-
+	TEST_ASSERT_EQUAL_INT(wlance, hd.bd->mb[sq9a]);
+	TEST_ASSERT_EQUAL_INT(wknight, hd.bd->mb[sq8a]);
+	TEST_ASSERT_EQUAL_INT(wsilver, hd.bd->mb[sq7a]);
+	TEST_ASSERT_EQUAL_INT(wgold, hd.bd->mb[sq6a]);
+	TEST_ASSERT_EQUAL_INT(wking, hd.bd->mb[sq5a]);
+	TEST_ASSERT_EQUAL_INT(wgold, hd.bd->mb[sq4a]);
+	TEST_ASSERT_EQUAL_INT(wsilver, hd.bd->mb[sq3a]);
+	TEST_ASSERT_EQUAL_INT(wknight, hd.bd->mb[sq2a]);
+	TEST_ASSERT_EQUAL_INT(wlance, hd.bd->mb[sq1a]);
+	TEST_ASSERT_EQUAL_INT(wrook, hd.bd->mb[sq8b]);
+	TEST_ASSERT_EQUAL_INT(wbishop, hd.bd->mb[sq2b]);
+	TEST_ASSERT_EQUAL_INT(wpawn, hd.bd->mb[sq9c]);
+	TEST_ASSERT_EQUAL_INT(wpawn, hd.bd->mb[sq8c]);
+	TEST_ASSERT_EQUAL_INT(wpawn, hd.bd->mb[sq7c]);
+	TEST_ASSERT_EQUAL_INT(wpawn, hd.bd->mb[sq6c]);
+	TEST_ASSERT_EQUAL_INT(wpawn, hd.bd->mb[sq5c]);
+	TEST_ASSERT_EQUAL_INT(wpawn, hd.bd->mb[sq4c]);
+	TEST_ASSERT_EQUAL_INT(wpawn, hd.bd->mb[sq3c]);
+	TEST_ASSERT_EQUAL_INT(wpawn, hd.bd->mb[sq2c]);
+	TEST_ASSERT_EQUAL_INT(wpawn, hd.bd->mb[sq1c]);
+	TEST_ASSERT_EQUAL_INT(blance, hd.bd->mb[sq9i]);
+	TEST_ASSERT_EQUAL_INT(bknight, hd.bd->mb[sq8i]);
+	TEST_ASSERT_EQUAL_INT(bsilver, hd.bd->mb[sq7i]);
+	TEST_ASSERT_EQUAL_INT(bgold, hd.bd->mb[sq6i]);
+	TEST_ASSERT_EQUAL_INT(bking, hd.bd->mb[sq5i]);
+	TEST_ASSERT_EQUAL_INT(bgold, hd.bd->mb[sq4i]);
+	TEST_ASSERT_EQUAL_INT(bsilver, hd.bd->mb[sq3i]);
+	TEST_ASSERT_EQUAL_INT(bknight, hd.bd->mb[sq2i]);
+	TEST_ASSERT_EQUAL_INT(blance, hd.bd->mb[sq1i]);
+	TEST_ASSERT_EQUAL_INT(bbishop, hd.bd->mb[sq8h]);
+	TEST_ASSERT_EQUAL_INT(brook, hd.bd->mb[sq2h]);
+	TEST_ASSERT_EQUAL_INT(bpawn, hd.bd->mb[sq9g]);
+	TEST_ASSERT_EQUAL_INT(bpawn, hd.bd->mb[sq8g]);
+	TEST_ASSERT_EQUAL_INT(bpawn, hd.bd->mb[sq7g]);
+	TEST_ASSERT_EQUAL_INT(bpawn, hd.bd->mb[sq6g]);
+	TEST_ASSERT_EQUAL_INT(bpawn, hd.bd->mb[sq5g]);
+	TEST_ASSERT_EQUAL_INT(bpawn, hd.bd->mb[sq4g]);
+	TEST_ASSERT_EQUAL_INT(bpawn, hd.bd->mb[sq3g]);
+	TEST_ASSERT_EQUAL_INT(bpawn, hd.bd->mb[sq2g]);
+	TEST_ASSERT_EQUAL_INT(bpawn, hd.bd->mb[sq1g]);
+	for (int i = 0; i < 25; i++){
+		TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[i]);
+	}
+	TEST_ASSERT_EQUAL_INT(1, hd.bd->move_number);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->turn);
+	bb = hd.bd->bytype_bb[ALL_PIECE];
+	TEST_ASSERT_TRUE(is_biton(sq9a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1i, bb));
+	bb = hd.bd->bytype_bb[pawn];
+	TEST_ASSERT_TRUE(is_biton(sq9c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1g, bb));
+	bb = hd.bd->bytype_bb[lance];
+	TEST_ASSERT_TRUE(is_biton(sq9a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1i, bb));
+	bb = hd.bd->bytype_bb[knight];
+	TEST_ASSERT_TRUE(is_biton(sq8a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2i, bb));
+	bb = hd.bd->bytype_bb[silver];
+	TEST_ASSERT_TRUE(is_biton(sq7a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3i, bb));
+	bb = hd.bd->bytype_bb[bishop];
+	TEST_ASSERT_TRUE(is_biton(sq8h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2b, bb));
+	bb = hd.bd->bytype_bb[rook];
+	TEST_ASSERT_TRUE(is_biton(sq8b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2h, bb));
+	bb = hd.bd->bytype_bb[gold];
+	TEST_ASSERT_TRUE(is_biton(sq6a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4i, bb));
+	bb = hd.bd->bytype_bb[king];
+	TEST_ASSERT_TRUE(is_biton(sq5a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5i, bb));
+	bb = hd.bd->bytype_bb[GOLDS];
+	TEST_ASSERT_TRUE(is_biton(sq6a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4i, bb));
+	bb = hd.bd->bytype_bb[HDK];
+	TEST_ASSERT_TRUE(is_biton(sq5a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5i, bb));
+	bb = hd.bd->bytype_bb[BISHOP_HORSE];
+	TEST_ASSERT_TRUE(is_biton(sq8h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2b, bb));
+	bb = hd.bd->bytype_bb[ROOK_DRAGON];
+	TEST_ASSERT_TRUE(is_biton(sq8b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2h, bb));
+	bb = hd.bd->bytype_bb[SILVER_HDK];
+	TEST_ASSERT_TRUE(is_biton(sq7a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5i, bb));
+	bb = hd.bd->bytype_bb[GOLDS_HDK];
+	TEST_ASSERT_TRUE(is_biton(sq6a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5i, bb));
+	bb = hd.bd->bycolor_bb[white];
+	TEST_ASSERT_TRUE(is_biton(sq9a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1c, bb));
+	bb = hd.bd->bycolor_bb[black];
+	TEST_ASSERT_TRUE(is_biton(sq9g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1i, bb));
+	TEST_ASSERT_EQUAL_INT(sq5a, hd.bd->king_square[white]);
+	TEST_ASSERT_EQUAL_INT(sq5i, hd.bd->king_square[black]);
+	bb = hd.st->check_squares[pawn];
+	print_bitboard(bb,__func__);
+	bb = hd.st->check_squares[lance];
+	print_bitboard(bb, __func__);
+	bb = hd.st->check_squares[knight];
+	print_bitboard(bb, __func__);
 
 
 
