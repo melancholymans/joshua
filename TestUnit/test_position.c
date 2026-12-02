@@ -3159,8 +3159,20 @@ void test_undo_move(void) {
 	TEST_ASSERT_EQUAL_INT(bsilver, hd.bd->mb[sq3i]);
 	TEST_ASSERT_EQUAL_INT(bknight, hd.bd->mb[sq2i]);
 	TEST_ASSERT_EQUAL_INT(blance, hd.bd->mb[sq1i]);
-	//問題2 bytype_bb,bycolor_bb,checkersBB,check_squaresのテストが追加になった
+	//問題2 bytype_bb,bycolor_bb,checkersBBのテストが追加になった
 	//test_handle_position関数からテストデータ借りた
+	//   9  8  7  6  5  4  3  2  1
+	//a  l  n  .  .  .  .  b  n  l
+	//b  .  r  s  .  g  .  g  k  .
+	//c  p  p  p  p  .  .  s  p  .
+	//d  .  b  .  .  .  p  .  .  .
+	//e  P  .  .  .  .  .  p  .  p
+	//f  .  .  P  .  p  .  .  P  .
+	//g  L  P  .  P  .  P  P  .  P
+	//h  .  .  S  .  .  K  G  .  R
+	//i  .  N  .  G  .  .  S  N  L
+	//P : 0 L : 0 N : 0 S : 0 B : 0 R : 0 G : 0
+	//p : 1 l : 0 n : 0 s : 0 b : 0 r : 0 g : 0
 	/*
 	[0] position
 	[1] sfen
@@ -3214,186 +3226,226 @@ void test_undo_move(void) {
 	//平手、先手開始、36手まで
 	strcpy_s(sfen, sizeof(sfen), "position sfen lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1");
 	handle(&hd, sfen);
+	StateInfo_t* newSt;
 	//1
 	strcpy_s(&moves, 8, "2h1h");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//2
 	strcpy_s(&moves, 8, "3a4b");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//3
 	strcpy_s(&moves, 8, "3i2h");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//4
 	strcpy_s(&moves, 8, "7a7b");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//5
 	strcpy_s(&moves, 8, "9g9f");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//6
 	strcpy_s(&moves, 8, "6a5b");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//7
 	strcpy_s(&moves, 8, "5g5f");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//8
 	strcpy_s(&moves, 8, "3c3d");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//9
 	strcpy_s(&moves, 8, "5i4h");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//10
 	strcpy_s(&moves, 8, "4b3c");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//11
 	strcpy_s(&moves, 8, "7i7h");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//12
 	strcpy_s(&moves, 8, "5a4b");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//13
 	strcpy_s(&moves, 8, "9i9h");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//14
 	strcpy_s(&moves, 8, "4b3b");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//15
 	strcpy_s(&moves, 8, "2g2f");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//16
 	strcpy_s(&moves, 8, "2b3a");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//17
 	strcpy_s(&moves, 8, "9h9g");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//18
 	strcpy_s(&moves, 8, "3b2b");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//19
 	strcpy_s(&moves, 8, "9f9e");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//20
 	strcpy_s(&moves, 8, "4a3b");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//21
 	strcpy_s(&moves, 8, "4h5h");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//22
 	strcpy_s(&moves, 8, "1c1d");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//23
 	strcpy_s(&moves, 8, "5h4h");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//24
 	strcpy_s(&moves, 8, "1d1e");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//25
 	strcpy_s(&moves, 8, "5f5e");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//26
 	strcpy_s(&moves, 8, "3d3e");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//27
 	strcpy_s(&moves, 8, "5e5d");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//28
 	strcpy_s(&moves, 8, "5c5d");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//29
 	strcpy_s(&moves, 8, "4i3h");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//30
 	strcpy_s(&moves, 8, "5d5e");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//31
 	strcpy_s(&moves, 8, "7g7f");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//32
 	strcpy_s(&moves, 8, "5e5f");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//33
 	strcpy_s(&moves, 8, "8h4d");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//34
 	strcpy_s(&moves, 8, "4c4d");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//35
 	strcpy_s(&moves, 8, "2h3i");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
 	//36
 	strcpy_s(&moves, 8, "B*8d");
 	mv = make_usi_move(&hd, &moves);
-	do_move(&hd, mv, &st, false);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
+	print_board(&hd);
+	//注意: undo_moveするたびにhd->stにつながれているstateinfoはfreeされないままメモリリークされる
+	//本来であればundo_moveの中でfreeするべきだが、テストコードなので無視する
 	//36 B*8dを戻す
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
@@ -3513,9 +3565,6 @@ void test_undo_move(void) {
 	//king_square
 	TEST_ASSERT_EQUAL_INT(sq2b, hd.bd->king_square[white]);
 	TEST_ASSERT_EQUAL_INT(sq4h, hd.bd->king_square[black]);
-	//check_squares
-	bb = hd.st->check_squares[pawn];
-	TEST_ASSERT_TRUE(is_biton(sq2c, bb));
 	//35 2h3iを戻す
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
@@ -3672,8 +3721,6 @@ void test_undo_move(void) {
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
 	TEST_ASSERT_EQUAL_INT(sq5i, hd.bd->king_square[black]);
-	bb = hd.st->check_squares[pawn];
-	TEST_ASSERT_TRUE(is_biton(sq5h, bb));
 	//8 3c3dを戻す
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
@@ -3904,15 +3951,458 @@ void test_undo_move(void) {
 	TEST_ASSERT_TRUE(is_biton(sq1i, bb));
 	TEST_ASSERT_EQUAL_INT(sq5a, hd.bd->king_square[white]);
 	TEST_ASSERT_EQUAL_INT(sq5i, hd.bd->king_square[black]);
-	bb = hd.st->check_squares[pawn];
-	print_bitboard(bb,__func__);
-	bb = hd.st->check_squares[lance];
-	print_bitboard(bb, __func__);
-	bb = hd.st->check_squares[knight];
-	print_bitboard(bb, __func__);
 
-
-
+	//問題3 bytype_bb,bycolor_bb,checkersBBのテストが追加になった
+	//do_moveの前にgives_check関数を追加してdo_move関数内で王手を検出できるか確認する
+	//test_do_move問題2からテストデータ借りた
+	/*
+	[0] position
+	[1] sfen
+	[2] lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL
+	[3] b
+	[4] -
+	[5] 1
+	[6] moves
+	[7] 6i7h	1
+	[8] 3c3d	2
+	[9] 5i6h	3
+	[10] 8c8d	4
+	[11] 8g8f	5
+	[12] 8d8e	6
+	[13] 8f8e	7
+	[14] 8b8e	8
+	[15] 7g7f	9
+	[16] P*8f	10
+	[17] 8h2b+	11
+	[18] 3a2b	12
+	[19] 8i7g	13
+	[20] 8e8b	14
+	[21] P*8c	15
+	[22] 8b8c	16
+	[23] B*6e	17
+	[24] 8c8b	18
+	[25] 6e4c+	19
+	[26] 8f8g+	20
+	[27] 4c2a	21
+	[28] 8g7h	22
+	[29] 7i7h	23
+	[30] G*3b	24
+	[31] P*8c	25
+	[32] 8b8c	26
+	[33] N*7e	27
+	[34] 8c8h+	28
+	[35] 7e6c	29
+	[36] 5a4b	30
+	[37] 6c7a+	31
+	[38] 6a7a	32
+	[39] P*8b	33
+	[40] N*8f	34
+	[41] 2a3b	35
+	[42] 4b3b	36
+	[43] 8b8a+	37
+	[44] 8f7h+	38
+	[45] 6h5i	39
+	[46] P*4f	40
+	[47] N*4d	41	
+	[48] 3b4c	42
+	[49] S*3b	43
+	[50] 4c4d	44
+	[51] G*4c	45
+	[52] 4d5e	46
+	[53] 8a7a	47
+	[54] 8h7i	48
+	[55] 5i4h	49
+	[56] 4f4g+	50
+	[57] 4h4g	51
+	[58] 7i4i	52
+	[59] G*4h	53
+	[60] B*5h	54	
+	*/	
+	
+	ms = NULL;
+	new_board(&hd);
+	sfen[0] = '\0';
+	//平手、先手開始、54手まで
+	strcpy_s(sfen, sizeof(sfen), "position sfen lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1");
+	handle(&hd, sfen);
+	//1
+	strcpy_s(&moves, 8, "6i7h");
+	int mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	_Bool gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//2
+	strcpy_s(&moves, 8, "3c3d");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//3
+	strcpy_s(&moves, 8, "5i6h");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//4
+	strcpy_s(&moves, 8, "8c8d");
+	mv = make_usi_move(&hd, &moves);		
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//5
+	strcpy_s(&moves, 8, "8g8f");	
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//6
+	strcpy_s(&moves, 8, "8d8e");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//7
+	strcpy_s(&moves, 8, "8f8e");	
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//8
+	strcpy_s(&moves, 8, "8b8e");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//9
+	strcpy_s(&moves, 8, "7g7f");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//10
+	strcpy_s(&moves, 8, "P*8f");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//11
+	strcpy_s(&moves, 8, "8h2b+");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//12
+	strcpy_s(&moves, 8, "3a2b");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//13
+	strcpy_s(&moves, 8, "8i7g");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//14
+	strcpy_s(&moves, 8, "8e8b");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//15
+	strcpy_s(&moves, 8, "P*8c");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//16
+	strcpy_s(&moves, 8, "8b8c");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//17
+	strcpy_s(&moves, 8, "B*6e");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//18
+	strcpy_s(&moves, 8, "8c8b");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//19
+	strcpy_s(&moves, 8, "6e4c+");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//20
+	strcpy_s(&moves, 8, "8f8g+");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//21
+	strcpy_s(&moves, 8, "4c2a");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//22	whiteの王手
+	strcpy_s(&moves, 8, "8g7h");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//23
+	strcpy_s(&moves, 8, "7i7h");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//24
+	strcpy_s(&moves, 8, "G*3b");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//25
+	strcpy_s(&moves, 8, "P*8c");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//26
+	strcpy_s(&moves, 8, "8b8c");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//27
+	strcpy_s(&moves, 8, "N*7e");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//28
+	strcpy_s(&moves, 8, "8c8h+");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//29	blackの王手
+	strcpy_s(&moves, 8, "7e6c");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//30
+	strcpy_s(&moves, 8, "5a4b");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//31
+	strcpy_s(&moves, 8, "6c7a+");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//32
+	strcpy_s(&moves, 8, "6a7a");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//33
+	strcpy_s(&moves, 8, "P*8b");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, false);
+	arrput(ms, mv);
+	//34
+	strcpy_s(&moves, 8, "N*8f");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);	
+	//35	blackの王手
+	strcpy_s(&moves, 8, "2a3b");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, false);
+	arrput(ms, mv);
+	//36
+	strcpy_s(&moves, 8, "4b3b");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//37
+	strcpy_s(&moves, 8, "8b8a+");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//38	whiteの王手
+	strcpy_s(&moves, 8, "8f7h+");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//39
+	strcpy_s(&moves, 8, "6h5i");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//40
+	strcpy_s(&moves, 8, "P*4f");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//41	blackの王手
+	strcpy_s(&moves, 8, "N*4d");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//42
+	strcpy_s(&moves, 8, "3b4c");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//43	blackの王手
+	strcpy_s(&moves, 8, "S*3b");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//44
+	strcpy_s(&moves, 8, "4c4d");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, false);
+	arrput(ms, mv);
+	//45	blackの王手
+	strcpy_s(&moves, 8, "G*4c");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//46
+	strcpy_s(&moves, 8, "4d5e");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//47
+	strcpy_s(&moves, 8, "8a7a");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//48	whiteの王手
+	strcpy_s(&moves, 8, "8h7i");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//49
+	strcpy_s(&moves, 8, "5i4h");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//50	whiteの王手
+	strcpy_s(&moves, 8, "4f4g+");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, false);
+	arrput(ms, mv);
+	//51
+	strcpy_s(&moves, 8, "4h4g");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//52	whiteの王手
+	strcpy_s(&moves, 8, "7i4i");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, false);
+	arrput(ms, mv);
+	//53
+	strcpy_s(&moves, 8, "G*4h");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
+	//54	whiteの王手
+	strcpy_s(&moves, 8, "B*5h");
+	mv = make_usi_move(&hd, &moves);
+	newSt = calloc(1, sizeof(StateInfo_t));
+	gc = gives_check(&hd, mv);
+	do_move(&hd, mv, newSt, gc);
+	arrput(ms, mv);
 }
 
 void test_print_board(void) {

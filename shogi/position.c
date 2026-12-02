@@ -315,6 +315,7 @@ void do_move(usi_handler_t* hd, const int move, StateInfo_t* newSt,_Bool gc) {
 	int them = opposite_color(us);
 	int to, from, pmoto, morh, piece, cap;
 	move_chop(move, &to, &from, &pmoto, &morh, &piece, &cap);
+	move_to_usi(move, hd->st->debug);		//debug
 	if (morh) {	//‘ÅŽè
 		bd->hb[from]--;		//‘Å‚ÂŽè‚ÌŽž‚Í‹î”Ô‚Ífrom‚É“ü‚é
 		bd->mb[to] = from;
@@ -472,6 +473,7 @@ void set_state(usi_handler_t* hd) {
 	st->repetition_type = 0;
 	st->hand = 0;
 	st->material_value = 0;
+	strcpy_s(st->debug, 64, "root");	
 	st->previous = NULL;
 }
 

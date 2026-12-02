@@ -13,7 +13,7 @@ void tearDown(void) {}
 
 
 void test_thinking() {
-	printf("-----------test_thinking---------------------------------\n");
+	printf("-----------test_thinking----------------------------------\n");
 	test_attacks_from();
 	test_canmove_without_promotion();
 	test_can_promote();
@@ -23,12 +23,12 @@ void test_thinking() {
 }
 
 void test_stb_ds() {
-	printf("-----------test_stb_ds---------------------------------\n");
+	printf("-----------test_stb_ds------------------------------------\n");
 	test_stb_array();
 }
 
 void test_engine() {
-	printf("-----------test_engine----------------------------------\n");
+	printf("-----------test_engine------------------------------------\n");
 	test_move_chop();
 	test_strip_pmoto();
 	test_initial_to_piecetype();
@@ -38,7 +38,7 @@ void test_engine() {
 	test_go();
 }
 void test_usi() {
-	printf("-----------test_usi----------------------------------\n");
+	printf("-----------test_usi---------------------------------------\n");
 	test_shorten_space();
 	test_command_queue();
 	test_handle();
