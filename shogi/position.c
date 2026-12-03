@@ -503,13 +503,13 @@ void set_check_info(usi_handler_t* hd) {
 //ŽwŽè‚ª“G‰¤‚É‰¤Žè‚ð‚©‚¯‚é‚±‚Æ‚ª‚Å‚«‚é‚©Šm”F‚·‚é
 _Bool gives_check(usi_handler_t* hd,int move) {
 	StateInfo_t* st = hd->st;
-	int to, from, pmoto, morh, piece, cap,pt;
+	int to, from, pmoto, morh, piece, cap, pt;
 	move_chop(move, &to, &from, &pmoto, &morh, &piece, &cap);
 	if (morh) {
 		pt = piece_to_piecetype(from);
 	}
 	else {
-		pt = piece_to_piecetype(piece);
+		pt = piece_to_piecetype(pmoto ? piece+8 : piece);
 	}
 	if (!_mm_testz_si128(_mm_and_si128(st->check_squares[pt].m, sq_mask[to].m),all_one_mask.m)) {
 		return true;
