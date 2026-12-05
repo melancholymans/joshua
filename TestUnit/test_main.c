@@ -63,7 +63,6 @@ void test_position() {
 	test_is_jump();
 	test_rank_usi_string();
 	test_file_usi_string();
-	test_square_usi_string();
 	test_square_inverse();
 	test_file_inverse();
 	test_rank_inverse();

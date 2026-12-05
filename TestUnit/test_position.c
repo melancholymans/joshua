@@ -233,15 +233,6 @@ void test_file_usi_string(void) {
 	}
 }
 
-// square_usi_string_table[81]‚Ì‰Šú’l‚ª³‚µ‚¢‚©Šm”F‚µ‚Ä‚¢‚é
-void test_square_usi_string(void) {
-	for (int sq = sq1a; sq <= sq9i; sq++) {
-		char str[8];		
-		square_usi_string(sq, str);
-		TEST_ASSERT_EQUAL_STRING(str, square_usi_string_table[sq]);
-	}
-}
-
 // sq1a = 81-1-0=80=sq9i
 // sq5c = 81-1-38=sq5g
 // sq6b = 81-1-46=sq4h

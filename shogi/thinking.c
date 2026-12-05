@@ -47,12 +47,12 @@ int* possible_moves(usi_handler_t* hd, int* ml) {
 				}
 			}
 		}
-		else if (pc == 0) {
+		else if (pc == 0) {	//次の打つ手で活用するためここでempty_squareにfrom座標を入れておく
 			arrput(empty_square, from);
 		}
 	}
 	int c = bd->turn ? 16 : 0;
-	for (int pt = pawn+c; pt <= gold+c; pt++) {
+	for (int pt = pawn + c; pt <= gold + c; pt++) {	//駒台の駒をスキャンして打てる手をリストアップする
 		if (hd->bd->hb[pt] == 0) {
 			continue;
 		}
@@ -64,7 +64,7 @@ int* possible_moves(usi_handler_t* hd, int* ml) {
 			}
 		}
 	}
-	return ml;
+	return ml;	//合法手リストを返す。
 }
 
 //2歩であればtrueを返す
