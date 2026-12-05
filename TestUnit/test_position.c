@@ -3434,7 +3434,7 @@ void test_undo_move(void) {
 	newSt = calloc(1, sizeof(StateInfo_t));
 	do_move(&hd, mv, newSt, false);
 	arrput(ms, mv);
-	print_board(&hd);
+	//print_board(&hd);
 	//注意: undo_moveするたびにhd->stにつながれているstateinfoはfreeされないままメモリリークされる
 	//本来であればundo_moveの中でfreeするべきだが、テストコードなので無視する
 	//36 B*8dを戻す

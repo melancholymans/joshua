@@ -10,11 +10,10 @@
 //合法手（簡略版）生成
 int do_thinking(usi_handler_t* hd) {
 	int best_move = 0;
-	int* pml = NULL;
 	if (is_check(hd)) {	//王手がかかっていれば手なしとして返す（簡略版）
 		return best_move;	
 	}
-	pml = possible_moves(hd, pml);
+	int* pml = possible_moves(hd);
 	srand((unsigned)time(NULL));
 	int len = arrlen(pml);
 	best_move = pml[rand() % len];
@@ -23,8 +22,9 @@ int do_thinking(usi_handler_t* hd) {
 }
 
 //盤上、駒台をスキャンして着手可能手をリストアップする。ここでは合法手であるかのチエックは少ない。move_list関数で絞り込む
-int* possible_moves(usi_handler_t* hd, int* ml) {
+int* possible_moves(usi_handler_t* hd) {
 	board_t* bd = hd->bd;
+	int* ml = NULL;
 	int* sqml = NULL;
 	int* empty_square = NULL;
 	int move = 0;
@@ -174,27 +174,27 @@ int* attacks_from(usi_handler_t* hd, int pc, int sq, int turn) {
 			return m;
 		}
 	case bsilver:
-		return attacks_bsilver(sq, m);
+		return attacks_bsilver(sq);
 	case bbishop:
-		return attacks_bbishop(hd, sq, m);
+		return attacks_bbishop(hd, sq);
 	case brook:
-		return attacks_brook(hd, sq, m);
+		return attacks_brook(hd, sq);
 	case bgold:
-		return attacks_bgold(sq, m);
+		return attacks_bgold(sq);
 	case bking:
-		return attaks_bking(sq, m);
+		return attaks_bking(sq);
 	case bpropawn:
-		return attacks_bgold(sq, m);
+		return attacks_bgold(sq);
 	case bprolance:
-		return attacks_bgold(sq, m);
+		return attacks_bgold(sq);
 	case bproknight:
-		return attacks_bgold(sq, m);
+		return attacks_bgold(sq);
 	case bprosilver:
-		return attacks_bgold(sq, m);
+		return attacks_bgold(sq);
 	case bhorse:
-		return attacks_bhorse(hd, sq, m);
+		return attacks_bhorse(hd, sq);
 	case bdragon:
-		return attacks_bdragon(hd, sq, m);
+		return attacks_bdragon(hd, sq);
 	case wpawn:
 		to = sq + 1;
 		arrput(m, to);
@@ -240,37 +240,38 @@ int* attacks_from(usi_handler_t* hd, int pc, int sq, int turn) {
 			return m;
 		}
 	case wsilver:
-		return attacks_wsilver(sq, m);
+		return attacks_wsilver(sq);
 	case wbishop:
-		return attacks_bbishop(hd, sq, m);	//bishopは黒白同じ動きなので黒の関数を使う
+		return attacks_bbishop(hd, sq);	//bishopは黒白同じ動きなので黒の関数を使う
 	case wrook:
-		return attacks_brook(hd, sq, m);	//rookは黒白同じ動きなので黒の関数を使う
+		return attacks_brook(hd, sq);	//rookは黒白同じ動きなので黒の関数を使う
 	case wgold:
-		return attacks_wgold(sq, m);
+		return attacks_wgold(sq);
 	case wking:
-		return attaks_bking(sq, m);		//kingは黒白同じ動きなので黒の関数を使う
+		return attaks_bking(sq);		//kingは黒白同じ動きなので黒の関数を使う
 	case wpropawn:
-		return attacks_wgold(sq, m);
+		return attacks_wgold(sq);
 	case wprolance:
-		return attacks_wgold(sq, m);
+		return attacks_wgold(sq);
 	case wproknight:
-		return attacks_wgold(sq, m);
+		return attacks_wgold(sq);
 	case wprosilver:
-		return attacks_wgold(sq, m);
+		return attacks_wgold(sq);
 	case whorse:
-		return attacks_bhorse(hd, sq, m);	//horseは黒白同じ動きなので黒の関数を使う
+		return attacks_bhorse(hd, sq);	//horseは黒白同じ動きなので黒の関数を使う
 	case wdragon:
-		return attacks_bdragon(hd, sq, m);	//dragonは黒白同じ動きなので黒の関数を使う
+		return attacks_bdragon(hd, sq);	//dragonは黒白同じ動きなので黒の関数を使う
 	}
 	return m;
 }
 
-int* attacks_bsilver(int sq, int* m) {
+int* attacks_bsilver(int sq) {
 	/*silverのサーチ sはsqの略
 	1 2 3    +8 -1 -10
 	  s          s
 	4   5    +10    -8
 	*/
+	int* m = NULL;
 	int to = 0;
 	int f, r;
 	f = set_file(sq);
@@ -354,13 +355,14 @@ int* attacks_bsilver(int sq, int* m) {
 }
 
 //black bishop
-int* attacks_bbishop(usi_handler_t* hd, int sq, int* m) {
+int* attacks_bbishop(usi_handler_t* hd, int sq) {
 	/*bishopのサーチ sはsqの略
 	  1 2  +8    -10
 	   s       s
 	  3 4  +10   -8
 	*/
 	//upper left
+	int* m = NULL;
 	for (int to = sq + 8;; to += 8) {
 		if (set_file(to - 8) == file9 || set_rank(to - 8) == rank1) {
 			break;
@@ -424,12 +426,13 @@ int* attacks_bbishop(usi_handler_t* hd, int sq, int* m) {
 }
 
 //black rook
-int* attacks_brook(usi_handler_t* hd, int sq, int* m) {
+int* attacks_brook(usi_handler_t* hd, int sq) {
 	/*bishopのサーチ sはsqの略
 		1         -1
 	 2  s  3   +9  s  -9
 		4         +1
 	*/
+	int* m = NULL;
 	//upper
 	for (int to = sq - 1;; to -= 1) {
 		if (set_rank(to + 1) == rank1) {
@@ -493,12 +496,13 @@ int* attacks_brook(usi_handler_t* hd, int sq, int* m) {
 	return m;
 }
 
-int* attacks_bgold(int sq, int* m) {
+int* attacks_bgold(int sq) {
 	/*goldのサーチ sはsqの略
 	1 2 3     +8 -1 -10
 	4 s 5     +9  s  -9
 	  6          +1
 	*/
+	int* m = NULL;
 	int to = 0;
 	int f, r;
 	f = set_file(sq);
@@ -596,12 +600,13 @@ int* attacks_bgold(int sq, int* m) {
 }
 
 //black king
-int* attaks_bking(int sq, int* m) {
+int* attaks_bking(int sq) {
 	/*kingのサーチ sはsqの略
 	1 2 3     +8 -1 -10
 	4 s 5     +9  s  -9
 	6 7 8     +10 +1 -8
 	*/
+	int* m = NULL;
 	int to = 0;
 	int f, r;
 	f = set_file(sq);
@@ -721,7 +726,7 @@ int* attaks_bking(int sq, int* m) {
 }
 
 //black horse
-int* attacks_bhorse(usi_handler_t* hd, int sq, int* m) {
+int* attacks_bhorse(usi_handler_t* hd, int sq) {
 	/*horseのサーチ sはsqの略
 	1   2     +8    -10
 	  s           s
@@ -733,6 +738,7 @@ int* attacks_bhorse(usi_handler_t* hd, int sq, int* m) {
 	6 s 7     +9  s  -9
 	  8          +1
 	*/
+	int* m = NULL;
 	//upper left
 	for (int to = sq + 8;; to += 8) {
 		if (set_file(to - 8) == file9 || set_rank(to - 8) == rank1) {
@@ -880,7 +886,7 @@ int* attacks_bhorse(usi_handler_t* hd, int sq, int* m) {
 }
 
 //dragon black
-int* attacks_bdragon(usi_handler_t* hd, int sq, int* m) {
+int* attacks_bdragon(usi_handler_t* hd, int sq) {
 	/*dragonのサーチ sはsqの略
 	  1          -1
 	2 s 3     +9  s  -9
@@ -892,6 +898,7 @@ int* attacks_bdragon(usi_handler_t* hd, int sq, int* m) {
 	  s          s
 	7   8    +10    -8
 	*/
+	int* m = NULL;
 	//upper
 	for (int to = sq - 1;; to -= 1) {
 		if (set_rank(to + 1) == rank1) {
@@ -1024,12 +1031,13 @@ int* attacks_bdragon(usi_handler_t* hd, int sq, int* m) {
 	}
 }
 
-int* attacks_wsilver(int sq, int* m) {
+int* attacks_wsilver(int sq) {
 	/*silverのサーチ sはsqの略
 	4   5    +8     -10
 	  s           s
 	1 2 3    +10 +1  -8
 	*/
+	int* m = NULL;
 	int to = 0;
 	int f, r;
 	f = set_file(sq);
@@ -1112,12 +1120,13 @@ int* attacks_wsilver(int sq, int* m) {
 	}
 }
 
-int* attacks_wgold(int sq, int* m) {
+int* attacks_wgold(int sq) {
 	/*goldのサーチ sはsqの略
 	  6          -1    
 	4 s 5     +9  s  -9
 	1 2 3     10 +1  -8
 	*/
+	int* m = NULL;
 	int to = 0;
 	int f, r;
 	f = set_file(sq);

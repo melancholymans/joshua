@@ -274,8 +274,7 @@ void test_possible_moves(void) {
 	hd.bd->hb[brook] = 1;
 	hd.bd->hb[bgold] = 1;
 
-	int* ml = NULL;
-	ml = possible_moves(&hd, ml);
+	int* ml = possible_moves(&hd);
 	TEST_ASSERT_EQUAL_INT(269, arrlen(ml));
 	//cmp_move -> from to pmoto morh piece cap
 	TEST_ASSERT_TRUE(cmp_move(ml[0], sq1g, sq1f, 0, 0, bpawn, empty));
@@ -308,7 +307,6 @@ void test_possible_moves(void) {
 	TEST_ASSERT_TRUE(cmp_move(ml[27], sq8g, sq8f, 0, 0, bpawn, empty));
 	TEST_ASSERT_TRUE(cmp_move(ml[28], sq9g, sq9f, 0, 0, bpawn, empty));
 	TEST_ASSERT_TRUE(cmp_move(ml[29], sq9i, sq9h, 0, 0, blance, empty));
-
 }
 
 void test_is_double_pawn(void) {
