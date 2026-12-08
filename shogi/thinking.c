@@ -3,9 +3,17 @@
 #include "stb_ds.h"
 
 #include "init.h"
+#include "bitboard.h"
 #include "position.h"
 #include "thinking.h"
 
+
+move_list_t* new_move_list() {
+	move_list_t* ml = malloc(sizeof(move_list_t));
+	ml->mv = NULL;
+	arrsetcap(ml->mv, 600);
+	return ml;
+}
 
 //合法手（簡略版）生成
 int do_thinking(usi_handler_t* hd) {
@@ -13,12 +21,64 @@ int do_thinking(usi_handler_t* hd) {
 	if (is_check(hd)) {	//王手がかかっていれば手なしとして返す（簡略版）
 		return best_move;	
 	}
+	move_list_t* pml = new_move_list();
 	int* pml = possible_moves(hd);
 	srand((unsigned)time(NULL));
 	int len = arrlen(pml);
 	best_move = pml[rand() % len];
 	arrfree(pml);
 	return best_move;
+}
+
+//一般的な指し手生成関数。gen_typeで生成する指し手の種類を指定する。
+void generate(usi_handler_t* hd, move_list_t* ml, int gen_type) {
+	//盤上の駒移動による指し手
+	int us = hd->bd->turn;
+	int them = opposite_color(us);
+	bitboard target;
+	switch (gen_type) {
+		case quiets:
+			target = pos.empties();
+			break;
+		case captures:
+			target = pos.pieces(them);
+			break;
+		case quiets_pro_minus:
+			pos.empties();
+			break;
+		case captures_pro_plus:
+			target = pos.pieces(them);
+			break;
+		case non_evasions:
+			target = ~pos.pieces(us);
+			break;
+		default:
+			target = all_one_mask;
+			break;
+	}
+	/*
+	target_pawn;
+	*/
+	int* ml = ml->mv;
+	ml = generate_piece_moves(hd,gen_type,ml,pawn,target);
+	ml = generate_piece_moves(hd, gen_type, ml,lance, target);
+	ml = generate_piece_moves(hd, gen_type, ml,knight, target);
+	ml = generate_piece_moves(hd, gen_type, ml,silver, target);
+	ml = generate_piece_moves(hd, gen_type, ml,rook, target);
+	ml = generate_piece_moves(hd, gen_type, ml,bishop, target);
+	ml = generate_piece_moves(hd, gen_type, ml,gold, target);
+	ml = generate_piece_moves(hd, gen_type, ml,king, target);
+	ml = generate_piece_moves(hd, gen_type, ml,propawn, target);
+	ml = generate_piece_moves(hd, gen_type, ml,prolance, target);
+	ml = generate_piece_moves(hd, gen_type, ml,proknight, target);
+	ml = generate_piece_moves(hd, gen_type, ml,prosilver, target);
+	ml = generate_piece_moves(hd, gen_type, ml,horse, target);
+	ml = generate_piece_moves(hd, gen_type, ml,dragon, target);
+	//駒打ちによる指し手
+	if(gen_type == quiets || gen_type == quiets_pro_minus || gen_type == non_evasions) {
+		ml = generate_drop_moves(hd, ml, pos.empties());
+	}
+	return;
 }
 
 //盤上、駒台をスキャンして着手可能手をリストアップする。ここでは合法手であるかのチエックは少ない。move_list関数で絞り込む

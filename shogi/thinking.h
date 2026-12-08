@@ -1,5 +1,18 @@
 #pragma once
 
+enum {
+	quiets = 0,
+	captures = 1,
+	captures_pro_plus = 4,
+	quiets_pro_minus = 5,
+	non_evasions = 10,
+	recaptures = 18
+};
+
+typedef struct {
+	int* mv;
+}move_list_t;
+
 int do_thinking(usi_handler_t* hd);
 int* possible_moves(usi_handler_t* hd);
 _Bool is_double_pawn(usi_handler_t* hd, int sq, int pc);
