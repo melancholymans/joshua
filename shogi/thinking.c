@@ -22,63 +22,115 @@ int do_thinking(usi_handler_t* hd) {
 		return best_move;	
 	}
 	move_list_t* pml = new_move_list();
-	int* pml = possible_moves(hd);
+	//pml->mv = possible_moves(hd);
+	generate(hd, pml, captures);
+	int len = arrlen(pml->mv);
+	if (len <= 0) {
+		return best_move;
+	}
 	srand((unsigned)time(NULL));
-	int len = arrlen(pml);
-	best_move = pml[rand() % len];
-	arrfree(pml);
+	best_move = pml->mv[rand() % len];
+	arrfree(pml->mv);
+	free(pml);
 	return best_move;
 }
 
 //一般的な指し手生成関数。gen_typeで生成する指し手の種類を指定する。
-void generate(usi_handler_t* hd, move_list_t* ml, int gen_type) {
+void generate(usi_handler_t* hd, move_list_t* pml, int gen_type) {
 	//盤上の駒移動による指し手
+	switch (gen_type) {
+		case legal:
+			return gen_general(hd, pml,gen_type);
+		case checks:
+			return gen_checks_moves(hd, pml);
+		case evasions:
+			return gen_evasion_moves(hd, pml);
+		default:
+			return;
+	}
+}
+
+//ダミー(TODO)
+void gen_general(usi_handler_t* hd, move_list_t* pml, int gen_type) {
 	int us = hd->bd->turn;
 	int them = opposite_color(us);
 	bitboard target;
 	switch (gen_type) {
-		case quiets:
-			target = pos.empties();
-			break;
-		case captures:
-			target = pos.pieces(them);
-			break;
-		case quiets_pro_minus:
-			pos.empties();
-			break;
-		case captures_pro_plus:
-			target = pos.pieces(them);
-			break;
-		case non_evasions:
-			target = ~pos.pieces(us);
-			break;
-		default:
-			target = all_one_mask;
-			break;
+	case quiets:
+		target = empties(hd);
+		break;
+	case captures:
+		target = pieces(them);
+		break;
+	case quiets_pro_minus:
+		target = empties(hd);
+		break;
+	case captures_pro_plus:
+		target = pieces(them);
+		break;
+	case non_evasions:
+		target = pieces(us);
+		break;
+	default:
+		target = all_one_mask;
+		break;
 	}
 	/*
 	target_pawn;
 	*/
-	int* ml = ml->mv;
-	ml = generate_piece_moves(hd,gen_type,ml,pawn,target);
-	ml = generate_piece_moves(hd, gen_type, ml,lance, target);
-	ml = generate_piece_moves(hd, gen_type, ml,knight, target);
-	ml = generate_piece_moves(hd, gen_type, ml,silver, target);
-	ml = generate_piece_moves(hd, gen_type, ml,rook, target);
-	ml = generate_piece_moves(hd, gen_type, ml,bishop, target);
-	ml = generate_piece_moves(hd, gen_type, ml,gold, target);
-	ml = generate_piece_moves(hd, gen_type, ml,king, target);
-	ml = generate_piece_moves(hd, gen_type, ml,propawn, target);
-	ml = generate_piece_moves(hd, gen_type, ml,prolance, target);
-	ml = generate_piece_moves(hd, gen_type, ml,proknight, target);
-	ml = generate_piece_moves(hd, gen_type, ml,prosilver, target);
-	ml = generate_piece_moves(hd, gen_type, ml,horse, target);
-	ml = generate_piece_moves(hd, gen_type, ml,dragon, target);
+	int* ml = pml->mv;
+	ml = generate_piece_moves(hd, gen_type, ml, pawn, target);
+	ml = generate_piece_moves(hd, gen_type, ml, lance, target);
+	ml = generate_piece_moves(hd, gen_type, ml, knight, target);
+	ml = generate_piece_moves(hd, gen_type, ml, silver, target);
+	ml = generate_piece_moves(hd, gen_type, ml, rook, target);
+	ml = generate_piece_moves(hd, gen_type, ml, bishop, target);
+	ml = generate_piece_moves(hd, gen_type, ml, gold, target);
+	ml = generate_piece_moves(hd, gen_type, ml, king, target);
+	ml = generate_piece_moves(hd, gen_type, ml, propawn, target);
+	ml = generate_piece_moves(hd, gen_type, ml, prolance, target);
+	ml = generate_piece_moves(hd, gen_type, ml, proknight, target);
+	ml = generate_piece_moves(hd, gen_type, ml, prosilver, target);
+	ml = generate_piece_moves(hd, gen_type, ml, horse, target);
+	ml = generate_piece_moves(hd, gen_type, ml, dragon, target);
 	//駒打ちによる指し手
-	if(gen_type == quiets || gen_type == quiets_pro_minus || gen_type == non_evasions) {
-		ml = generate_drop_moves(hd, ml, pos.empties());
+	if (gen_type == quiets || gen_type == quiets_pro_minus || gen_type == non_evasions) {
+		ml = generate_drop_moves(hd, ml, empties(hd));
 	}
 	return;
+}
+
+
+//ダミー(TODO)
+void gen_checks_moves(usi_handler_t* hd, int* ml) {
+	return ml;
+}
+
+//ダミー(TODO)
+void gen_evasion_moves(usi_handler_t* hd, int* ml) {
+	return ml;
+}
+
+//ダミー(TODO)
+int* generate_piece_moves(usi_handler_t* hd, int gen_type, int* ml, int pt, bitboard target) {
+	return ml;
+}
+
+//ダミー(TODO)
+int* generate_drop_moves(usi_handler_t* hd, int* ml, bitboard target) {
+	return ml;
+}
+
+//駒がない座標を1にして返す
+bitboard empties(usi_handler_t* hd) {
+	bitboard bb;
+	bb.m = _mm_xor_si128(hd->bd->bytype_bb[ALL_PIECE].m, all_one_mask.m);
+	return bb;
+}
+
+//ダミー(TODO)
+bitboard pieces(int c) {
+	return all_zero_mask;
 }
 
 //盤上、駒台をスキャンして着手可能手をリストアップする。ここでは合法手であるかのチエックは少ない。move_list関数で絞り込む

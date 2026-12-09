@@ -1,4 +1,5 @@
 #pragma once
+void test_empties(void);
 void test_attacks_from(void);
 void test_canmove_without_promotion(void);
 void test_can_promote(void);

@@ -14,6 +14,7 @@ void tearDown(void) {}
 
 void test_thinking() {
 	printf("-----------test_thinking----------------------------------\n");
+	test_empties();
 	test_attacks_from();
 	test_canmove_without_promotion();
 	test_can_promote();

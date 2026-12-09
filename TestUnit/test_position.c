@@ -303,7 +303,7 @@ void test_can_promote_area(void) {
 //a : ppawn c : plance v : knight i : psilver h : horse d : dragon
 void test_set_board(void) {
 	usi_handler_t hd = new_usi_handler(stdout);
-	char sfen[128];
+	char sfen[sfen_str_max];
 	sfen[0] = '\0';
 	// test–â‘è1
 	strcpy_s(sfen, sizeof(sfen), "lnsgkgsnl/9/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL w - 1");
