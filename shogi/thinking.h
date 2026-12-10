@@ -24,6 +24,7 @@ void gen_evasion_moves(usi_handler_t* hd, int* ml);
 int* generate_piece_moves(usi_handler_t* hd, int gentype, int* ml, int pt, bitboard target);
 int* generate_drop_moves(usi_handler_t* hd, int* ml, bitboard target);
 bitboard empties(usi_handler_t* hd);
+bitboard all_possible(usi_handler_t* hd, int c);
 bitboard pieces(int c);
 int* possible_moves(usi_handler_t* hd);
 _Bool is_double_pawn(usi_handler_t* hd, int sq, int pc);

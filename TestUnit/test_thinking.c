@@ -6,6 +6,159 @@
 #include "../shogi/usi.h"
 #include "test_thinking.h"
 
+void test_all_possible(void) {
+	// testñ‚ëË4 ënçÏ
+	//   9  8  7  6  5  4  3  2  1
+	//a  .  .  .  .  .  .  .  v  l
+	//b  .  d  .  .  .  h  g  k  .
+	//c  .  .  A  a  .  g  s  p  p
+	//d  P  .  .  .  .  p  .  .  .
+	//e  .  .  .  .  P  .  P  P  .
+	//f  .  c  .  P  .  .  .  .  .
+	//g  .  .  V  G  .  i  .  .  P
+	//h  .  g  .  I  .  .  .  D  .
+	//i  C  .  .  K  H  .  .  N  L
+	usi_handler_t hd = new_usi_handler(stdout);
+	char sfen[sfen_str_max];
+	sfen[0] = '\0';
+	// testñ‚ëË4
+	strcpy_s(sfen, sfen_str_max, "7+nl/1+r3+bgk1/2+P+p1gspp/P4p3/4P1PP1/1+l1P5/2+NG1+s2P/1g1+S3+R1/+L2K+B2NL b - 1");
+	new_board(&hd);
+	set_board(&hd, sfen);
+	//blackë§Ç™à⁄ìÆâ¬î\Ç»ç¿ïW
+	bitboard bb = all_possible(&hd, opposite_color(white));
+	TEST_ASSERT_TRUE(is_biton(sq9a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8d, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7d, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6d, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5d, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4d, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3d, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2d, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1d, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3i, bb));
+	//whiteë§Ç™à⁄ìÆâ¬î\Ç»ç¿ïW
+	bb = all_possible(&hd, opposite_color(black));
+	//print_bitboard(bb, "White possible moves:");
+	//print_board(&hd);
+	TEST_ASSERT_TRUE(is_biton(sq9a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9d, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8d, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7d, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6d, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5d, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3d, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2d, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1d, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1i, bb));
+}
+
 void test_empties(void) {
 	// testñ‚ëË4 ënçÏ
 	//   9  8  7  6  5  4  3  2  1
@@ -22,7 +175,7 @@ void test_empties(void) {
 	char sfen[sfen_str_max];
 	sfen[0] = '\0';
 	// testñ‚ëË4
-	strcpy_s(sfen, sizeof(sfen), "7+nl/1+r3+bgk1/2+P+p1gspp/P4p3/4P1PP1/1+l1P5/2+NG1+s2P/1g1+S3+R1/+L2K+B2NL b - 1");
+	strcpy_s(sfen, sfen_str_max, "7+nl/1+r3+bgk1/2+P+p1gspp/P4p3/4P1PP1/1+l1P5/2+NG1+s2P/1g1+S3+R1/+L2K+B2NL b - 1");
 	new_board(&hd);
 	set_board(&hd, sfen);
 	bitboard bb = empties(&hd);

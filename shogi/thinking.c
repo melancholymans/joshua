@@ -52,24 +52,25 @@ void generate(usi_handler_t* hd, move_list_t* pml, int gen_type) {
 
 //ƒ_ƒ~[(TODO)
 void gen_general(usi_handler_t* hd, move_list_t* pml, int gen_type) {
-	int us = hd->bd->turn;
+	board_t* bd = hd->bd;
+	int us = bd->turn;
 	int them = opposite_color(us);
 	bitboard target;
 	switch (gen_type) {
-	case quiets:
+	case quiets:	//•ßŠl‚µ‚È‚¢Žw‚µŽè = ˆÚ“®æ‚ÌÀ•W‚Í‹î‚Ì‚È‚¢À•W
 		target = empties(hd);
 		break;
-	case captures:
-		target = pieces(them);
+	case captures:	//•ßŠl‚·‚éŽw‚µŽè = ˆÚ“®æ‚Ì¡‚Í“G‹î‚Ì‚ ‚éÀ•W
+		target = bd->bycolor_bb[them];
 		break;
-	case quiets_pro_minus:
+	case quiets_pro_minus:	//•ßŠl‚µ‚È‚¢Žw‚µŽè - •à‚Ì¬‚éŽw‚µŽè = ˆÚ“®æ‚ÌÀ•W‚Í‹î‚Ì‚È‚¢¡ - “Gw(•à‚Ì‚Æ‚«‚Ì‚Ý)‚Æ‚È‚Á‚Ä‚¢‚é‚ªƒR[ƒhã‚Ícaptures‚Æ“¯‚¶‚É‚È‚Á‚Ä‚¢‚éBˆÓ}‚ª‚í‚©‚ç‚È‚¢A‚»‚Ì‚¤‚¿íœ‚©‚à
 		target = empties(hd);
 		break;
-	case captures_pro_plus:
-		target = pieces(them);
+	case captures_pro_plus:	// •ßŠl + •à‚Ì¬‚éŽw‚µŽè = ˆÚ“®æ‚Ì¡‚Í“G‹î‚Ì‚ ‚é¡ + “Gw(•à‚Ì‚Æ‚«‚Ì‚Ý) ‚Æà–¾‚µ‚Ä‚¢‚é‚ªƒR[ƒhã‚Í•ßŠl‚·‚éŽè‚Æ“¯‚¶‚É‚È‚Á‚Ä‚¢‚éBAˆÓ}‚ª‚í‚©‚ç‚È‚¢A‚»‚Ì‚¤‚¿íœ‚©‚à
+		target = bd->bycolor_bb[them];
 		break;
-	case non_evasions:
-		target = pieces(us);
+	case non_evasions:	//‚·‚×‚Ä = ˆÚ“®æ‚ÌÀ•W‚ÍŽ©‹î‚Ì‚È‚¢À•Wi‹ó‚«À•W+“G‹î‚Ì‚¢‚éÀ•Wj
+		target = all_possible(hd, us);
 		break;
 	default:
 		target = all_one_mask;
@@ -125,6 +126,13 @@ int* generate_drop_moves(usi_handler_t* hd, int* ml, bitboard target) {
 bitboard empties(usi_handler_t* hd) {
 	bitboard bb;
 	bb.m = _mm_xor_si128(hd->bd->bytype_bb[ALL_PIECE].m, all_one_mask.m);
+	return bb;
+}
+
+//Ž©‹î‚Å‚È‚¢À•Wi‹ó‚¢‚Ä‚¢‚éÀ•W{“G‹î‚Ì‚¢‚éÀ•W)
+bitboard all_possible(usi_handler_t* hd,int c) {
+	bitboard bb = hd->bd->bycolor_bb[c];
+	bb.m = _mm_andnot_si128(bb.m, all_one_mask.m);
 	return bb;
 }
 
