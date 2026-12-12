@@ -258,16 +258,10 @@ _Bool canmove_without_promotion(int to, int pt, int c) {
 	}
 }
 
-//成駒になる可能性のある着手ならtrue この関数はsqがto座標のみで成判定をしているので間違いであるがとりあえずはこれでOK(TODO:)
-_Bool can_promote(int sq, int pt) {
+//成駒になる可能性のある着手ならtrue
+_Bool can_promote(int c, int sq) {
 	int r = set_rank(sq);
-	if (pt >= bpawn && pt <= brook) {
-		return r <= rank3;
-	}
-	else if (pt >= wpawn && pt <= wrook) {
-		return r >= rank7;
-	}
-	return false;
+	return 0x1c00007u & (1u << ((c << 4) + r));
 }
 
 //盤上での着手可能手をリストアップ

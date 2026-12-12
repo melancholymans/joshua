@@ -16,6 +16,7 @@ void test_thinking() {
 	printf("-----------test_thinking----------------------------------\n");
 	test_all_possible();
 	test_empties();
+	test_generate_pawn_moves();
 	test_attacks_from();
 	test_canmove_without_promotion();
 	test_can_promote();
