@@ -80,7 +80,7 @@ void gen_general(usi_handler_t* hd, move_list_t* pml, int gen_type) {
 	target_pawn;
 	*/
 	int* ml = pml->mv;
-	ml = generate_piece_moves(hd, gen_type, ml, pawn, target);
+	ml = generate_pawn_moves(hd, gen_type, ml, pawn, target);
 	ml = generate_piece_moves(hd, gen_type, ml, lance, target);
 	ml = generate_piece_moves(hd, gen_type, ml, knight, target);
 	ml = generate_piece_moves(hd, gen_type, ml, silver, target);
@@ -99,6 +99,34 @@ void gen_general(usi_handler_t* hd, move_list_t* pml, int gen_type) {
 		ml = generate_drop_moves(hd, ml, empties(hd));
 	}
 	return;
+}
+
+
+int* generate_pawn_moves(usi_handler_t* hd, int gen_type, int* ml, int pt, bitboard target) {
+	board_t* bd = hd->bd;
+	int us = bd->turn;
+	bitboard bb;
+	bb.m = _mm_and_si128(bd->bytype_bb[pawn].m, bd->bycolor_bb[us].m);
+	bitboard target2;
+	if(us== black) {
+		target2.m = _mm_srli_epi64(bb.m, 1);
+	}
+	else {
+		target2.m = _mm_slli_epi64(bb.m, 1);
+	}
+	for (; !(_mm_testz_si128(target2.m, all_one_mask.m));) {	//target2‚É1‚ª—§‚Á‚Ä‚¢‚éŒÀ‚èƒ‹[ƒv
+		int to = first_one_from(&target2);
+		int from = to + (us == black ? 1 : -1);
+		if (can_promote(us, to)) {	//¬‚éˆÚ“®
+			int move = bd->mb[to] << 24 | bd->mb[from] << 16 | 1 << 14 | from << 7 | to;
+			arrput(ml, move);
+		}
+		else {	//•s¬‚ÌˆÚ“®
+			int move = bd->mb[to] << 24 | bd->mb[from] << 16 | from << 7 | to;
+			arrput(ml, move);
+		}
+	}
+	return ml;
 }
 
 

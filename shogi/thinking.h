@@ -19,6 +19,7 @@ typedef struct {
 int do_thinking(usi_handler_t* hd);
 void generate(usi_handler_t* hd, move_list_t* pml, int gen_type);
 void gen_general(usi_handler_t* hd, move_list_t* pml, int gen_type);
+int* generate_pawn_moves(usi_handler_t* hd, int gen_type, int* ml, int pt, bitboard target);
 void gen_checks_moves(usi_handler_t* hd, int* ml);
 void gen_evasion_moves(usi_handler_t* hd, int* ml);
 int* generate_piece_moves(usi_handler_t* hd, int gentype, int* ml, int pt, bitboard target);

@@ -231,6 +231,35 @@ void test_empties(void) {
 	TEST_ASSERT_TRUE(is_biton(sq3i, bb));
 }
 
+void test_generate_pawn_moves(void) {
+	// testñ‚ëË4 ënçÏ
+	//   9  8  7  6  5  4  3  2  1
+	//a  .  .  .  .  .  .  .  v  l
+	//b  .  d  .  .  .  h  g  k  .
+	//c  .  .  A  a  .  g  s  p  p
+	//d  P  .  .  .  .  p  .  .  .
+	//e  .  .  .  .  P  .  P  P  .
+	//f  .  c  .  P  .  .  .  .  .
+	//g  .  .  V  G  .  i  .  .  P
+	//h  .  g  .  I  .  .  .  D  .
+	//i  C  .  .  K  H  .  .  N  L
+	usi_handler_t hd = new_usi_handler(stdout);
+	char sfen[sfen_str_max];
+	sfen[0] = '\0';
+	// testñ‚ëË4
+	strcpy_s(sfen, sfen_str_max, "7+nl/1+r3+bgk1/2+P+p1gspp/P4p3/4P1PP1/1+l1P5/2+NG1+s2P/1g1+S3+R1/+L2K+B2NL b - 1");
+	new_board(&hd);
+	set_board(&hd, sfen);
+	int* ml = NULL;
+	bitboard target = all_possible(&hd, opposite_color(white));
+	ml = generate_pawn_moves(&hd, gen_type_all, ml, bpawn, target);
+	TEST_ASSERT_EQUAL_INT(9, arrlen(ml));
+	arrfree(ml);
+	ml = generate_pawn_moves(&hd, gen_type_all, ml, wpawn, target);
+	TEST_ASSERT_EQUAL_INT(8, arrlen(ml));
+	arrfree(ml);
+}
+
 void test_attacks_from(void) {
 	/*
 	   9  8  7  6  5  4  3  2  1
