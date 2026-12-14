@@ -76,11 +76,9 @@ void gen_general(usi_handler_t* hd, move_list_t* pml, int gen_type) {
 		target = all_one_mask;
 		break;
 	}
-	/*
-	target_pawn;
-	*/
+	bitboard target_pawn = all_possible(hd, us);
 	int* ml = pml->mv;
-	ml = generate_pawn_moves(hd, gen_type, ml, pawn, target);
+	ml = generate_pawn_moves(hd, gen_type, ml, pawn, target_pawn);
 	ml = generate_piece_moves(hd, gen_type, ml, lance, target);
 	ml = generate_piece_moves(hd, gen_type, ml, knight, target);
 	ml = generate_piece_moves(hd, gen_type, ml, silver, target);
@@ -109,10 +107,10 @@ int* generate_pawn_moves(usi_handler_t* hd, int gen_type, int* ml, int pt, bitbo
 	bb.m = _mm_and_si128(bd->bytype_bb[pawn].m, bd->bycolor_bb[us].m);
 	bitboard target2;
 	if(us== black) {
-		target2.m = _mm_srli_epi64(bb.m, 1);
+		target2.m = _mm_and_si128(_mm_srli_epi64(bb.m, 1),target.m);
 	}
 	else {
-		target2.m = _mm_slli_epi64(bb.m, 1);
+		target2.m = _mm_and_si128(_mm_slli_epi64(bb.m, 1), target.m);;
 	}
 	for (; !(_mm_testz_si128(target2.m, all_one_mask.m));) {	//target2‚É1‚ª—§‚Á‚Ä‚¢‚éŒÀ‚èƒ‹[ƒv
 		int to = first_one_from(&target2);

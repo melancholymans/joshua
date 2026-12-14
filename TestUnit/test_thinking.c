@@ -1,3 +1,4 @@
+#include <string.h>
 #include "unity.h"
 
 #include "../shogi/bitboard.h"
@@ -233,33 +234,84 @@ void test_empties(void) {
 	TEST_ASSERT_TRUE(is_biton(sq3i, bb));
 }
 
+//ヘルパ関数
+_Bool judge_str(char* sample, char* correct[], size_t size) {
+	for (int i = 0; i < size; i++) {
+		if (strcmp(correct[i], sample) == 0) {
+			return true;
+		}
+	}
+	return false;
+}
+
 void test_generate_pawn_moves(void) {
-	// test問題4 創作
-	//   9  8  7  6  5  4  3  2  1
-	//a  .  .  .  .  .  .  .  v  l
-	//b  .  d  .  .  .  h  g  k  .
-	//c  .  .  A  a  .  g  s  p  p
-	//d  P  .  .  .  .  p  .  .  .
-	//e  .  .  .  .  P  .  P  P  .
-	//f  .  c  .  P  .  .  .  .  .
-	//g  .  .  V  G  .  i  .  .  P
-	//h  .  g  .  I  .  .  .  D  .
-	//i  C  .  .  K  H  .  .  N  L
+//	 9  8  7  6  5  4  3  2  1
+//a  .  .  .  .  .  .  .  v  .
+//b  P  .  .  .  D  .  g  k  .
+//c  .  A  .  a  N  g  .  p  .
+//d  .  P  .  .  .  p  .  s  .
+//e  .  .  .  .  .  .  P  P  .
+//f  .  .  .  P  .  .  h  .  p
+//g  .  c  V  G  .  i  l  .  P
+//h  .  G  .  I  .  .  .  .  .
+//i  d  C  .  K  H  .  .  .  L
+//P : 5 L : 0 N : 0 S : 1 B : 0 R : 0 G : 0
+//p : 2 l : 0 n : 1 s : 0 b : 0 r : 0 g : 0
 	usi_handler_t hd = new_usi_handler(stdout);
 	char sfen[sfen_str_max];
 	sfen[0] = '\0';
-	// test問題4
-	strcpy_s(sfen, sfen_str_max, "7+nl/1+r3+bgk1/2+P+p1gspp/P4p3/4P1PP1/1+l1P5/2+NG1+s2P/1g1+S3+R1/+L2K+B2NL b - 1");
+	// 指し手生成問題1
+	strcpy_s(sfen, sfen_str_max, "7+n1/P3+R1gk1/1+P1+pNg1p1/1P3p1s1/6PP1/3P2+b1p/1+l+NG1+sl1P/1G1+S5/+r+L1K+B3L b - 1");
 	new_board(&hd);
 	set_board(&hd, sfen);
+	int us = hd.bd->turn;
+	hd.bd->hb[wpawn] = 2;
+	hd.bd->hb[wknight] = 1;
+	hd.bd->hb[bpawn] = 5;
+	hd.bd->hb[bsilver] = 1;
+	char* correct[64];
+	for (int i = 0; i < 64; i++) {
+		correct[i] = NULL;
+	}
 	int* ml = NULL;
-	ml = generate_pawn_moves(&hd, 1, ml, bpawn, all_zero_mask);
-	for(int i = 0; i < arrlen(ml); i++) {
+	ml = generate_pawn_moves(&hd, 1, ml, bpawn, all_possible(&hd, us));
+	//手があっていること。（ただし移動不可手、自殺手、死駒手は除く）
+	int size = arrlen(ml);
+	correct[0] = _strdup("9b9a+");
+	correct[1] = _strdup("6f6e");
+	correct[2] = _strdup("3e3d");
+	correct[3] = _strdup("2e2d");
+	correct[4] = _strdup("1g1f");
+	//correct[1] = _strdup("8d8c+");	//本当はNG
+	TEST_ASSERT_EQUAL_INT(size, arrlen(ml));
+	for(int i = 0; i < size; i++) {
 		char str[16];
 		move_to_usi(ml[i], str);
-		printf("move[%d] = %s\n", i, str);
+		TEST_ASSERT_TRUE(judge_str(str, correct,size));
 	}
 	arrfree(ml);
+	hd.bd->turn = white;
+	us = hd.bd->turn;
+	ml = generate_pawn_moves(&hd, 1, ml, wpawn, all_possible(&hd, us));
+	size = arrlen(ml);
+	correct[0] = _strdup("4d4e");
+	correct[1] = _strdup("1f1g+");
+	//correct[1] = _strdup("2c2d");	//本当はNG
+	TEST_ASSERT_EQUAL_INT(size, arrlen(ml));
+	for (int i = 0; i < size; i++) {
+		char str[16];
+		move_to_usi(ml[i], str);
+		TEST_ASSERT_TRUE(judge_str(str, correct, size));
+	}
+	arrfree(ml);
+	for (int i = 0;;i++) {
+		if (correct[i] != NULL) {
+			free(correct[i]);
+		}
+		else {
+			break;
+		}
+	}
 }
 
 void test_attacks_from(void) {
