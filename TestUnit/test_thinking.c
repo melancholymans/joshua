@@ -274,7 +274,7 @@ void test_generate_pawn_moves(void) {
 		correct[i] = NULL;
 	}
 	int* ml = NULL;
-	ml = generate_pawn_moves(&hd, 1, ml, bpawn, all_possible(&hd, us));
+	ml = generate_pawn_moves(&hd, ml, all_possible(&hd, us));
 	//手があっていること。（ただし移動不可手、自殺手、死駒手は除く）
 	int size = arrlen(ml);
 	correct[0] = _strdup("9b9a+");
@@ -292,7 +292,7 @@ void test_generate_pawn_moves(void) {
 	arrfree(ml);
 	hd.bd->turn = white;
 	us = hd.bd->turn;
-	ml = generate_pawn_moves(&hd, 1, ml, wpawn, all_possible(&hd, us));
+	ml = generate_pawn_moves(&hd,ml, all_possible(&hd, us));
 	size = arrlen(ml);
 	correct[0] = _strdup("4d4e");
 	correct[1] = _strdup("1f1g+");

@@ -23,7 +23,7 @@ int do_thinking(usi_handler_t* hd) {
 	}
 	move_list_t* pml = new_move_list();
 	//pml->mv = possible_moves(hd);
-	generate(hd, pml, captures);
+	move_picker(hd, pml, general);
 	int len = arrlen(pml->mv);
 	if (len <= 0) {
 		return best_move;
@@ -35,28 +35,27 @@ int do_thinking(usi_handler_t* hd) {
 	return best_move;
 }
 
-//一般的な指し手生成関数。gen_typeで生成する指し手の種類を指定する。
-void generate(usi_handler_t* hd, move_list_t* pml, int gen_type) {
+//指し手の種類をgen_typeで指定する。
+void move_picker(usi_handler_t* hd, move_list_t* pml, int gen_type) {
 	//盤上の駒移動による指し手
 	switch (gen_type) {
-		case legal:
-			return gen_general(hd, pml,gen_type);
 		case checks:
 			return gen_checks_moves(hd, pml);
 		case evasions:
 			return gen_evasion_moves(hd, pml);
 		default:
-			return;
+			return gen_general(hd, pml);
 	}
 }
 
 //ダミー(TODO)
-void gen_general(usi_handler_t* hd, move_list_t* pml, int gen_type) {
+void gen_general(usi_handler_t* hd, move_list_t* pml) {
 	board_t* bd = hd->bd;
 	int us = bd->turn;
 	int them = opposite_color(us);
 	bitboard target;
-	switch (gen_type) {
+	int target_type = all_target;
+	switch (target_type) {
 	case quiets:	//捕獲しない指し手 = 移動先の座標は駒のない座標
 		target = empties(hd);
 		break;
@@ -69,38 +68,37 @@ void gen_general(usi_handler_t* hd, move_list_t* pml, int gen_type) {
 	case captures_pro_plus:	// 捕獲 + 歩の成る指し手 = 移動先の升は敵駒のある升 + 敵陣(歩のときのみ) と説明しているがコード上は捕獲する手と同じになっている。、意図がわからない、そのうち削除かも
 		target = bd->bycolor_bb[them];
 		break;
-	case non_evasions:	//すべて = 移動先の座標は自駒のない座標（空き座標+敵駒のいる座標）
+	case all_target:	//すべて = 移動先の座標は自駒のない座標（空き座標+敵駒のいる座標）
 		target = all_possible(hd, us);
 		break;
 	default:
 		target = all_one_mask;
 		break;
 	}
-	bitboard target_pawn = all_possible(hd, us);
 	int* ml = pml->mv;
-	ml = generate_pawn_moves(hd, gen_type, ml, pawn, target_pawn);
-	ml = generate_piece_moves(hd, gen_type, ml, lance, target);
-	ml = generate_piece_moves(hd, gen_type, ml, knight, target);
-	ml = generate_piece_moves(hd, gen_type, ml, silver, target);
-	ml = generate_piece_moves(hd, gen_type, ml, rook, target);
-	ml = generate_piece_moves(hd, gen_type, ml, bishop, target);
-	ml = generate_piece_moves(hd, gen_type, ml, gold, target);
-	ml = generate_piece_moves(hd, gen_type, ml, king, target);
-	ml = generate_piece_moves(hd, gen_type, ml, propawn, target);
-	ml = generate_piece_moves(hd, gen_type, ml, prolance, target);
-	ml = generate_piece_moves(hd, gen_type, ml, proknight, target);
-	ml = generate_piece_moves(hd, gen_type, ml, prosilver, target);
-	ml = generate_piece_moves(hd, gen_type, ml, horse, target);
-	ml = generate_piece_moves(hd, gen_type, ml, dragon, target);
+	ml = generate_pawn_moves(hd, ml, target);
+	ml = generate_piece_moves(hd, ml, lance, target);
+	ml = generate_piece_moves(hd, ml, knight, target);
+	ml = generate_piece_moves(hd, ml, silver, target);
+	ml = generate_piece_moves(hd, ml, rook, target);
+	ml = generate_piece_moves(hd, ml, bishop, target);
+	ml = generate_piece_moves(hd,  ml, gold, target);
+	ml = generate_piece_moves(hd,  ml, king, target);
+	ml = generate_piece_moves(hd,  ml, propawn, target);
+	ml = generate_piece_moves(hd,  ml, prolance, target);
+	ml = generate_piece_moves(hd,  ml, proknight, target);
+	ml = generate_piece_moves(hd,  ml, prosilver, target);
+	ml = generate_piece_moves(hd,  ml, horse, target);
+	ml = generate_piece_moves(hd,  ml, dragon, target);
 	//駒打ちによる指し手
-	if (gen_type == quiets || gen_type == quiets_pro_minus || gen_type == non_evasions) {
+	if (target_type == quiets || target_type == quiets_pro_minus || target_type == non_evasions) {
 		ml = generate_drop_moves(hd, ml, empties(hd));
 	}
 	return;
 }
 
 
-int* generate_pawn_moves(usi_handler_t* hd, int gen_type, int* ml, int pt, bitboard target) {
+int* generate_pawn_moves(usi_handler_t* hd, int* ml, bitboard target) {
 	board_t* bd = hd->bd;
 	int us = bd->turn;
 	bitboard bb;
@@ -139,7 +137,7 @@ void gen_evasion_moves(usi_handler_t* hd, int* ml) {
 }
 
 //ダミー(TODO)
-int* generate_piece_moves(usi_handler_t* hd, int gen_type, int* ml, int pt, bitboard target) {
+int* generate_piece_moves(usi_handler_t* hd, int* ml, int pt, bitboard target) {
 	return ml;
 }
 
