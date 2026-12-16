@@ -144,7 +144,7 @@ enum {
 	white = 1
 };
 
-enum piecetype {	//‹îíAÚ“ª«‚Ìpro‚ª‚Â‚­‚Ì‚Í¬‹î‚ÌˆÓ–¡(Œ³‚Ì‹î‚É+8)
+enum {	//‹îíAÚ“ª«‚Ìpro‚ª‚Â‚­‚Ì‚Í¬‹î‚ÌˆÓ–¡(Œ³‚Ì‹î‚É+8)
 	empty = 0,
 	pawn = 1,
 	lance = 2,
@@ -162,7 +162,7 @@ enum piecetype {	//‹îíAÚ“ª«‚Ìpro‚ª‚Â‚­‚Ì‚Í¬‹î‚ÌˆÓ–¡(Œ³‚Ì‹î‚É+8)
 	dragon = 14
 };
 
-enum BY_TYPE_BB {
+enum {
 	ALL_PIECE = 0,
 	GOLDS = 15,
 	HDK = 16,
@@ -172,7 +172,7 @@ enum BY_TYPE_BB {
 	GOLDS_HDK = 20
 };
 
-enum piece {	//‹î”Ô piece_type‚Écolor‚ğ‰Á‚¦‚½‚à‚Ì
+enum {	//‹î”Ô piece_type‚Écolor‚ğ‰Á‚¦‚½‚à‚Ì
 	bpawn = 1,
 	blance = 2,
 	bknight = 3,
