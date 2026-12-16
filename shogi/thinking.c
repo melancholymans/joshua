@@ -77,19 +77,19 @@ void gen_general(usi_handler_t* hd, move_list_t* pml) {
 	}
 	int* ml = pml->mv;
 	ml = generate_pawn_moves(hd, ml, target);
-	ml = generate_piece_moves(hd, ml, lance, target);
-	ml = generate_piece_moves(hd, ml, knight, target);
-	ml = generate_piece_moves(hd, ml, silver, target);
-	ml = generate_piece_moves(hd, ml, rook, target);
-	ml = generate_piece_moves(hd, ml, bishop, target);
-	ml = generate_piece_moves(hd,  ml, gold, target);
-	ml = generate_piece_moves(hd,  ml, king, target);
-	ml = generate_piece_moves(hd,  ml, propawn, target);
-	ml = generate_piece_moves(hd,  ml, prolance, target);
-	ml = generate_piece_moves(hd,  ml, proknight, target);
-	ml = generate_piece_moves(hd,  ml, prosilver, target);
-	ml = generate_piece_moves(hd,  ml, horse, target);
-	ml = generate_piece_moves(hd,  ml, dragon, target);
+	ml = generate_lns_moves(hd, ml, lance, target);
+	ml = generate_lns_moves(hd, ml, knight, target);
+	ml = generate_lns_moves(hd, ml, silver, target);
+	//ml = generate_piece_moves(hd, ml, rook, target);
+	//ml = generate_piece_moves(hd, ml, bishop, target);
+	//ml = generate_piece_moves(hd,  ml, gold, target);
+	//ml = generate_piece_moves(hd,  ml, king, target);
+	//ml = generate_piece_moves(hd,  ml, propawn, target);
+	//ml = generate_piece_moves(hd,  ml, prolance, target);
+	//ml = generate_piece_moves(hd,  ml, proknight, target);
+	//ml = generate_piece_moves(hd,  ml, prosilver, target);
+	//ml = generate_piece_moves(hd,  ml, horse, target);
+	//ml = generate_piece_moves(hd,  ml, dragon, target);
 	//駒打ちによる指し手
 	if (target_type == quiets || target_type == quiets_pro_minus || target_type == non_evasions) {
 		ml = generate_drop_moves(hd, ml, empties(hd));
@@ -126,6 +126,22 @@ int* generate_pawn_moves(usi_handler_t* hd, int* ml, bitboard target) {
 }
 
 int* make_move_target(usi_handler_t* hd,int from, int pt,bitboard target, int* ml) {
+	/*
+	lanceで不成で移動する手を生成する手の時in_front_mask[color][rank]の設定に関する説明
+	 lanceが移動可能(black)      　　　　　不成で移動可能　                                   lanceが不成で移動可能なエリア
+	a   1                                0                                                 0      
+	b   1                                1                                                 1     
+	c   1                                1                                                 1
+	d   1                                1                                                 1
+	e   1                                1                                                 1
+	f   1                                1                                                 1
+	g   1                                1                                                 1
+	h   1                                1                                                 1
+	i   sq
+	sq=lanceがいる場所
+	blackが不成で移動可能なmaskがちょうどin_front_mask[white][rank1]
+	whiteが不成で移動可能なmaskがちょうどin_front_mask[black][rank9]
+	*/
 	board_t* bd = hd->bd;
 	bitboard target2;
 	int us = bd->turn;
@@ -133,6 +149,25 @@ int* make_move_target(usi_handler_t* hd,int from, int pt,bitboard target, int* m
 	int mv;
 	switch (pt) {
 	case lance:
+		//敵エリアで成る指し手
+		target2.m = _mm_and_si128(target.m, enemy_mask[us].m);
+		for (; !(_mm_testz_si128(target2.m, all_one_mask.m));) {
+			to = first_one_from(&target2);
+			mv = bd->mb[to] << 24 | bd->mb[from] << 16 | 1 << 14 | from << 7 | to;
+			arrput(ml, mv);
+		}
+		//不成で移動する指し手
+		if (us == black) {
+			target.m = _mm_and_si128(target.m, in_front_mask[white][rank1].m);
+		}
+		else {
+			target.m = _mm_and_si128(target.m, in_front_mask[black][rank9].m);
+		}
+		for (; !(_mm_testz_si128(target.m, all_one_mask.m));) {
+			to = first_one_from(&target);
+			mv = bd->mb[to] << 24 | bd->mb[from] << 16 | from << 7 | to;
+			arrput(ml, mv);
+		}
 		break;
 	case knight:
 		for (; !(_mm_testz_si128(target.m, all_one_mask.m));){
@@ -143,6 +178,7 @@ int* make_move_target(usi_handler_t* hd,int from, int pt,bitboard target, int* m
 			}
 			if ((us == black && set_rank(to) >= rank3) || (us == white && set_rank(to) <= rank7)) {	//1,2段（8,9段）以外であれば不成も生成する
 				mv = bd->mb[to] << 24 | bd->mb[from] << 16 | from << 7 | to;
+				arrput(ml, mv);
 			}
 		}
 		break;
@@ -169,10 +205,12 @@ int* make_move_target(usi_handler_t* hd,int from, int pt,bitboard target, int* m
 			for (; !(_mm_testz_si128(target.m, all_one_mask.m));) {	//silverの移動先が敵エリア以外での動き
 				to = first_one_from(&target);
 				mv = bd->mb[to] << 24 | bd->mb[from] << 16 | from << 7 | to;
+				arrput(ml, mv);
 			}
 		}
 		break;
 	}
+	return ml;
 }
 
 //移動する指し手を生成（香車、桂馬、銀将）これから成る可能性がある駒
@@ -194,7 +232,7 @@ int* generate_lns_moves(usi_handler_t* hd, int* ml, int pt, bitboard target) {
 			target2 = silver_attack_mask[us][from];
 		}
 		target2.m = _mm_and_si128(target2.m, target.m);
-		ml = make_move_target(from, pt,us,target2, ml);
+		ml = make_move_target(hd,from, pt,target2, ml);
 	}
 	return ml;
 }
@@ -225,7 +263,8 @@ bitboard empties(usi_handler_t* hd) {
 
 //自駒でない座標（空いている座標＋敵駒のいる座標)
 bitboard all_possible(usi_handler_t* hd,int c) {
-	bitboard bb = hd->bd->bycolor_bb[c];
+	bitboard bb;
+	bb = hd->bd->bycolor_bb[c];
 	bb.m = _mm_andnot_si128(bb.m, all_one_mask.m);
 	return bb;
 }

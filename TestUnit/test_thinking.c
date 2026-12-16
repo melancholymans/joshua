@@ -9,6 +9,7 @@
 #include "../shogi/usi.h"
 #include "test_thinking.h"
 
+
 void test_all_possible(void) {
 	// test問題4 創作
 	//   9  8  7  6  5  4  3  2  1
@@ -244,6 +245,94 @@ _Bool judge_str(char* sample, char* correct[], size_t size) {
 	return false;
 }
 
+void test_generate_lns_moves(void) {
+	//	 9  8  7  6  5  4  3  2  1
+	//a  .  .  .  .  .  .  .  v  .
+	//b  P  .  .  .  D  .  g  k  .
+	//c  .  A  .  a  N  g  .  p  .
+	//d  .  P  .  .  .  p  .  s  .
+	//e  .  .  .  .  .  .  P  P  .
+	//f  .  .  .  P  .  .  h  .  p
+	//g  .  c  V  G  .  i  l  .  P
+	//h  .  G  .  I  .  .  .  .  .
+	//i  d  C  .  K  H  .  .  .  L
+	//P : 5 L : 0 N : 0 S : 1 B : 0 R : 0 G : 0
+	//p : 2 l : 0 n : 1 s : 0 b : 0 r : 0 g : 0
+	usi_handler_t hd = new_usi_handler(stdout);
+	char sfen[sfen_str_max];
+	sfen[0] = '\0';
+	// 指し手生成問題1
+	strcpy_s(sfen, sfen_str_max, "7+n1/P3+R1gk1/1+P1+pNg1p1/1P3p1s1/6PP1/3P2+b1p/1+l+NG1+sl1P/1G1+S5/+r+L1K+B3L b - 1");
+	new_board(&hd);
+	set_board(&hd, sfen);
+	int us = hd.bd->turn;
+	hd.bd->hb[wpawn] = 2;
+	hd.bd->hb[wknight] = 1;
+	hd.bd->hb[bpawn] = 5;
+	hd.bd->hb[bsilver] = 1;
+	//knightのテスト
+	int* ml = NULL;
+	ml = generate_lns_moves(&hd, ml, knight,all_possible(&hd, us));
+	char* correct[64];
+	for (int i = 0; i < 64; i++) {
+		correct[i] = NULL;
+	}
+	//正解データ準備
+	correct[0] = _strdup("5c4a+");
+	correct[1] = _strdup("5c6a+");
+	int size = arrlen(ml);
+	TEST_ASSERT_EQUAL_INT(2, size);
+	for (int i = 0; i < size; i++) {
+		char str[16];
+		move_to_usi(ml[i], str);
+		TEST_ASSERT_TRUE(judge_str(str, correct, size));
+	}
+	arrfree(ml);
+	//silverのテスト
+	hd.bd->turn = white;
+	us = hd.bd->turn;
+	ml = generate_lns_moves(&hd, ml, silver, all_possible(&hd, us));
+	//正解データ準備
+	correct[0] = _strdup("2d3e");
+	correct[1] = _strdup("2d2e");
+	correct[2] = _strdup("2d1e");
+	correct[3] = _strdup("2d3c");
+	correct[4] = _strdup("2d1c");
+	size = arrlen(ml);
+	TEST_ASSERT_EQUAL_INT(5, size);
+	for (int i = 0; i < size; i++) {
+		char str[16];
+		move_to_usi(ml[i], str);
+		TEST_ASSERT_TRUE(judge_str(str, correct, size));
+	}
+	arrfree(ml);
+	//lanceのテスト
+	hd.bd->turn = white;
+	us = hd.bd->turn;
+	ml = generate_lns_moves(&hd, ml, lance, all_possible(&hd, us));
+	//正解データ準備
+	correct[0] = _strdup("3g3h");
+	correct[1] = _strdup("3g3h+");
+	correct[2] = _strdup("3g3i+");
+	size = arrlen(ml);
+	TEST_ASSERT_EQUAL_INT(3, size);
+	for (int i = 0; i < size; i++) {
+		char str[16];
+		move_to_usi(ml[i], str);
+		TEST_ASSERT_TRUE(judge_str(str, correct, size));
+	}
+	arrfree(ml);
+	// 指し手生成問題2
+	strcpy_s(sfen, sfen_str_max, "l3k4/1G1g1P1S1/1S4PPB/2N1B1n2/4P4/3Nprn1l/1pp1s4/1s1p1G1g1/r1L1K1L2 b - 1");
+	new_board(&hd);
+	set_board(&hd, sfen);
+	us = hd.bd->turn;
+	hd.bd->hb[wpawn] = 5;
+	hd.bd->hb[bpawn] = 5;
+	print_board(&hd);
+}
+
+
 void test_generate_pawn_moves(void) {
 //	 9  8  7  6  5  4  3  2  1
 //a  .  .  .  .  .  .  .  v  .
@@ -277,6 +366,7 @@ void test_generate_pawn_moves(void) {
 	ml = generate_pawn_moves(&hd, ml, all_possible(&hd, us));
 	//手があっていること。（ただし移動不可手、自殺手、死駒手は除く）
 	int size = arrlen(ml);
+	//正解データ準備
 	correct[0] = _strdup("9b9a+");
 	correct[1] = _strdup("6f6e");
 	correct[2] = _strdup("3e3d");

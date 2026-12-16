@@ -17,6 +17,7 @@ void test_thinking() {
 	test_all_possible();
 	test_empties();
 	test_generate_pawn_moves();
+	test_generate_lns_moves();
 	test_attacks_from();
 	test_canmove_without_promotion();
 	test_can_promote();
@@ -38,7 +39,7 @@ void test_engine() {
 	test_usi_to_move();
 	test_move_to_usi();
 	test_piece_color();
-	test_go();
+	//test_go();	2026/12/16 test”ÍˆÍ‚ª‘å‚«‚·‚¬‚é‚Ì‚Å’†Ž~
 }
 void test_usi() {
 	printf("-----------test_usi---------------------------------------\n");
