@@ -209,6 +209,30 @@ int* make_move_target(usi_handler_t* hd,int from, int pt,bitboard target, int* m
 			}
 		}
 		break;
+	case bishop:
+	case rook:
+		if (can_promote(us, from)) {	//ˆÚ“®Œ³‚ª“Gw“à‚Å‚ ‚ê‚Î¬‚éˆê‘ð
+			for (; !(_mm_testz_si128(target.m, all_one_mask.m));) {	
+				to = first_one_from(&target);
+				mv = bd->mb[to] << 24 | bd->mb[from] << 16 | 1 << 14 | from << 7 | to;
+				arrput(ml, mv);
+			}
+		}
+		else {	//“GwŠO‚©‚ç‚ÌˆÚ“®‚È‚çAˆÚ“®ætoÀ•W‚Å”»’è‚·‚é
+			target2.m = _mm_and_si128(target.m, enemy_mask[us].m);
+			for (; !(_mm_testz_si128(target2.m, all_one_mask.m));) {
+				to = first_one_from(&target2);
+				mv = bd->mb[to] << 24 | bd->mb[from] << 16 | 1 << 14 | from << 7 | to;
+				arrput(ml, mv);
+			}
+			target.m = _mm_and_si128(target.m, _mm_andnot_si128(enemy_mask[us].m, all_one_mask.m));
+			for (; !(_mm_testz_si128(target.m, all_one_mask.m));) {	
+				to = first_one_from(&target);
+				mv = bd->mb[to] << 24 | bd->mb[from] << 16 | from << 7 | to;
+				arrput(ml, mv);
+			}
+		}
+		break;
 	}
 	return ml;
 }
@@ -233,6 +257,32 @@ int* generate_lns_moves(usi_handler_t* hd, int* ml, int pt, bitboard target) {
 		}
 		target2.m = _mm_and_si128(target2.m, target.m);
 		ml = make_move_target(hd,from, pt,target2, ml);
+	}
+	return ml;
+}
+
+//ˆÚ“®‚·‚éŽw‚µŽè‚ð¶¬i”òŽÔAŠpsj
+int* generate_br_moves(usi_handler_t* hd, int* ml, int pt, bitboard target) {
+	board_t* bd = hd->bd;
+	int us = bd->turn;
+	int mv;
+	bitboard bishop_bb,rook_bb, target2,occ;
+	bishop_bb.m = _mm_and_si128(bd->bytype_bb[bishop].m, bd->bycolor_bb[us].m);
+	rook_bb.m = _mm_and_si128(bd->bytype_bb[rook].m, bd->bycolor_bb[us].m);
+	occ = bd->bytype_bb[ALL_PIECE];
+	for (; !(_mm_testz_si128(bishop_bb.m, all_one_mask.m));) {
+		int from = first_one_from(&bishop_bb);
+		target2.m = _mm_and_si128(bishop_attack(from, occ).m, target.m);
+		for (; !(_mm_testz_si128(target2.m, all_one_mask.m));) {
+			ml = make_move_target(hd, from, bishop, target2, ml);
+		}
+	}
+	for (; !(_mm_testz_si128(rook_bb.m, all_one_mask.m));) {
+		int from = first_one_from(&rook_bb);
+		target2.m = _mm_and_si128(rook_attack(from, occ).m, target.m);
+		for (; !(_mm_testz_si128(target2.m, all_one_mask.m));) {
+			ml = make_move_target(hd, from, bishop, target2, ml);
+		}
 	}
 	return ml;
 }

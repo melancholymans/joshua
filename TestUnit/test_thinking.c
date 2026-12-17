@@ -307,6 +307,20 @@ void test_generate_lns_moves(void) {
 	}
 	arrfree(ml);
 	//lanceのテスト
+	hd.bd->turn = black;
+	us = hd.bd->turn;
+	ml = generate_lns_moves(&hd, ml, lance, all_possible(&hd, us));
+	//正解データ準備
+	correct[0] = _strdup("1i1h");
+	size = arrlen(ml);
+	TEST_ASSERT_EQUAL_INT(1, size);
+	for (int i = 0; i < size; i++) {
+		char str[16];
+		move_to_usi(ml[i], str);
+		TEST_ASSERT_TRUE(judge_str(str, correct, size));
+	}
+	arrfree(ml);
+	//手番交代
 	hd.bd->turn = white;
 	us = hd.bd->turn;
 	ml = generate_lns_moves(&hd, ml, lance, all_possible(&hd, us));
@@ -322,6 +336,18 @@ void test_generate_lns_moves(void) {
 		TEST_ASSERT_TRUE(judge_str(str, correct, size));
 	}
 	arrfree(ml);
+//	 9  8  7  6  5  4  3  2  1
+//a  l  .  .  .  k  .  .  .  .
+//b  .  G  .  g  .  P  .  S  .
+//c  .  S  .  .  .  .  P  P  B
+//d  .  .  N  .  B  .  n  .  .
+//e  .  .  .  .  P  .  .  .  .
+//f  .  .  .  N  p  r  n  .  l
+//g  .  p  p  .  s  .  .  .  .
+//h  .  s  .  p  .  G  .  g  .
+//i  r  .  L  .  K  .  L  .  .
+//P:5 L : 0 N : 0 S : 0 B : 0 R : 0 G : 0
+//p:5 l : 0 n : 0 s : 0 b : 0 r : 0 g : 0
 	// 指し手生成問題2
 	strcpy_s(sfen, sfen_str_max, "l3k4/1G1g1P1S1/1S4PPB/2N1B1n2/4P4/3Nprn1l/1pp1s4/1s1p1G1g1/r1L1K1L2 b - 1");
 	new_board(&hd);
@@ -329,7 +355,135 @@ void test_generate_lns_moves(void) {
 	us = hd.bd->turn;
 	hd.bd->hb[wpawn] = 5;
 	hd.bd->hb[bpawn] = 5;
-	print_board(&hd);
+	//knightのテスト
+	ml = generate_lns_moves(&hd, ml, knight, all_possible(&hd, us));
+	for (int i = 0; i < 64; i++) {
+		correct[i] = NULL;
+	}
+	//正解データ準備
+	correct[0] = _strdup("7d6b+");
+	size = arrlen(ml);
+	TEST_ASSERT_EQUAL_INT(1, size);
+	for (int i = 0; i < size; i++) {
+		char str[16];
+		move_to_usi(ml[i], str);
+		TEST_ASSERT_TRUE(judge_str(str, correct, size));
+	}
+	arrfree(ml);
+	//手番交代
+	hd.bd->turn = white;
+	us = hd.bd->turn;
+	ml = generate_lns_moves(&hd, ml, knight, all_possible(&hd, us));
+	//正解データ準備
+	correct[0] = _strdup("3d2f");
+	correct[1] = _strdup("3f4h+");
+	size = arrlen(ml);
+	TEST_ASSERT_EQUAL_INT(2, size);
+	for (int i = 0; i < size; i++) {
+		char str[16];
+		move_to_usi(ml[i], str);
+		TEST_ASSERT_TRUE(judge_str(str, correct, size));
+	}
+	arrfree(ml);
+	//silverのテスト
+	hd.bd->turn = black;
+	us = hd.bd->turn;
+	ml = generate_lns_moves(&hd, ml, silver, all_possible(&hd, us));
+	//正解データ準備
+	correct[0] = _strdup("8c9b");
+	correct[1] = _strdup("8c7b");
+	correct[2] = _strdup("8c9d");
+	correct[3] = _strdup("8c9d+");
+	correct[4] = _strdup("8c9b+");
+	correct[5] = _strdup("8c7b+");
+	correct[6] = _strdup("2b3a");
+	correct[7] = _strdup("2b2a");
+	correct[8] = _strdup("2b1a");
+	correct[9] = _strdup("2b3a+");
+	correct[10] = _strdup("2b2a+");
+	correct[11] = _strdup("2b1a+");
+	size = arrlen(ml);
+	TEST_ASSERT_EQUAL_INT(12, size);
+	for (int i = 0; i < size; i++) {
+		char str[16];
+		move_to_usi(ml[i], str);
+		TEST_ASSERT_TRUE(judge_str(str, correct, size));
+	}
+	arrfree(ml);
+	//手番交代
+	hd.bd->turn = white;
+	us = hd.bd->turn;
+	ml = generate_lns_moves(&hd, ml, silver, all_possible(&hd, us));
+	//正解データ準備
+	correct[0] = _strdup("8h8i");
+	correct[1] = _strdup("8h8i+");
+	correct[2] = _strdup("8h7i");
+	correct[3] = _strdup("8h7i+");
+	correct[4] = _strdup("8h9g");
+	correct[5] = _strdup("8h9g+");
+	correct[6] = _strdup("5g5h");
+	correct[7] = _strdup("5g5h+");
+	correct[8] = _strdup("5g4h");
+	correct[9] = _strdup("5g4h+");
+	correct[10] = _strdup("5g6f");
+	correct[11] = _strdup("5g6f+");
+	size = arrlen(ml);
+	TEST_ASSERT_EQUAL_INT(12, size);
+	for (int i = 0; i < size; i++) {
+		char str[16];
+		move_to_usi(ml[i], str);
+		TEST_ASSERT_TRUE(judge_str(str, correct, size));
+	}
+	arrfree(ml);
+	//lanceのテスト
+	hd.bd->turn = black;
+	us = hd.bd->turn;
+	ml = generate_lns_moves(&hd, ml, lance, all_possible(&hd, us));
+	//正解データ準備
+	correct[0] = _strdup("7i7h");
+	correct[1] = _strdup("7i7g");
+	correct[2] = _strdup("3i3h");
+	correct[3] = _strdup("3i3g");
+	correct[4] = _strdup("3i3f");
+	size = arrlen(ml);
+	TEST_ASSERT_EQUAL_INT(5, size);
+	for (int i = 0; i < size; i++) {
+		char str[16];
+		move_to_usi(ml[i], str);
+		TEST_ASSERT_TRUE(judge_str(str, correct, size));
+	}
+	arrfree(ml);
+	//手番交代
+	hd.bd->turn = white;
+	us = hd.bd->turn;
+	ml = generate_lns_moves(&hd, ml, lance, all_possible(&hd, us));
+	//正解データ準備
+	correct[0] = _strdup("9a9b");
+	correct[1] = _strdup("9a9c");
+	correct[2] = _strdup("9a9d");
+	correct[3] = _strdup("9a9e");
+	correct[4] = _strdup("9a9f");
+	correct[5] = _strdup("9a9g");
+	correct[6] = _strdup("9a9g+");
+	correct[7] = _strdup("9a9h");
+	correct[8] = _strdup("9a9h+");
+	correct[9] = _strdup("1f1g");
+	correct[10] = _strdup("1f1g+");
+	correct[11] = _strdup("1f1h");
+	correct[12] = _strdup("1f1h+");
+	correct[13] = _strdup("1f1i+");
+	size = arrlen(ml);
+	TEST_ASSERT_EQUAL_INT(14, size);
+	for (int i = 0; i < size; i++) {
+		char str[16];
+		move_to_usi(ml[i], str);
+		TEST_ASSERT_TRUE(judge_str(str, correct, size));
+	}
+	arrfree(ml);
+
+
+
+
 }
 
 
