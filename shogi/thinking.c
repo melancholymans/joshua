@@ -233,6 +233,19 @@ int* make_move_target(usi_handler_t* hd,int from, int pt,bitboard target, int* m
 			}
 		}
 		break;
+	case gold:
+	case propawn:
+	case prolance:
+	case proknight:
+	case prosilver:
+	case horse:
+	case dragon:
+	case king:
+		for (; !(_mm_testz_si128(target.m, all_one_mask.m));) {
+			to = first_one_from(&target);
+			mv = bd->mb[to] << 24 | bd->mb[from] << 16 | from << 7 | to;
+			arrput(ml, mv);
+		}
 	}
 	return ml;
 }
