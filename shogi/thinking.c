@@ -288,11 +288,36 @@ int* generate_ghdk_moves(usi_handler_t* hd, int* ml, int pt, bitboard target) {
 	board_t* bd = hd->bd;
 	int us = bd->turn;
 	int mv;
-	bitboard bishop_bb, rook_bb, target2, occ;
-	bishop_bb.m = _mm_and_si128(bd->bytype_bb[bishop].m, bd->bycolor_bb[us].m);
-	rook_bb.m = _mm_and_si128(bd->bytype_bb[rook].m, bd->bycolor_bb[us].m);
+	bitboard golds_bb, horse_bb, dragon_bb, king_bb,target2, occ;
 	occ = bd->bytype_bb[ALL_PIECE];
-
+	golds_bb.m = _mm_or_si128(golds_bb.m,bd->bytype_bb[gold].m);
+	golds_bb.m = _mm_or_si128(golds_bb.m, bd->bytype_bb[propawn].m);
+	golds_bb.m = _mm_or_si128(golds_bb.m, bd->bytype_bb[prolance].m);
+	golds_bb.m = _mm_or_si128(golds_bb.m, bd->bytype_bb[proknight].m);
+	golds_bb.m = _mm_or_si128(golds_bb.m, bd->bytype_bb[prosilver].m);
+	horse_bb = bd->bytype_bb[horse];
+	dragon_bb = bd->bytype_bb[dragon];
+	king_bb = bd->bytype_bb[king];
+	for (; !(_mm_testz_si128(golds_bb.m, all_one_mask.m));) {
+		int from = first_one_from(&golds_bb);
+		target2.m = _mm_and_si128(gold_attack_mask[us][from].m, target.m);
+		ml = make_move_target(hd, from, gold, target2, ml);
+	}
+	for (; !(_mm_testz_si128(horse_bb.m, all_one_mask.m));) {
+		int from = first_one_from(&horse_bb);
+		target2.m = _mm_and_si128(horse_attack(from,occ).m, target.m);
+		ml = make_move_target(hd, from, horse, target2, ml);
+	}
+	for (; !(_mm_testz_si128(dragon_bb.m, all_one_mask.m));) {
+		int from = first_one_from(&dragon_bb);
+		target2.m = _mm_and_si128(dragon_attack(from, occ).m, target.m);
+		ml = make_move_target(hd, from, dragon, target2, ml);
+	}
+	for (; !(_mm_testz_si128(king_bb.m, all_one_mask.m));) {
+		int from = first_one_from(&king_bb);
+		target2.m = _mm_and_si128(king_attack_mask[from].m, target.m);
+		ml = make_move_target(hd, from, king, target2, ml);
+	}
 }
 
 //É_É~Å[(TODO)
