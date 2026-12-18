@@ -245,7 +245,166 @@ _Bool judge_str(char* sample, char* correct[], size_t size) {
 	return false;
 }
 
+void test_generate_br_moves(void) {
+	// 指し手生成問題2
+//	 9  8  7  6  5  4  3  2  1
+//a  l  .  .  .  k  .  .  .  .
+//b  .  G  .  g  .  P  .  S  .
+//c  .  S  .  .  .  .  P  P  B
+//d  .  .  N  .  B  .  n  .  .
+//e  .  .  .  .  P  .  .  .  .
+//f  .  .  .  N  p  r  n  .  l
+//g  .  p  p  .  s  .  .  .  .
+//h  .  s  .  p  .  G  .  g  .
+//i  r  .  L  .  K  .  L  .  .
+//P:5 L : 0 N : 0 S : 0 B : 0 R : 0 G : 0
+//p:5 l : 0 n : 0 s : 0 b : 0 r : 0 g : 0
+	usi_handler_t hd = new_usi_handler(stdout);
+	char sfen[sfen_str_max];
+	sfen[0] = '\0';
+	strcpy_s(sfen, sfen_str_max, "l3k4/1G1g1P1S1/1S4PPB/2N1B1n2/4P4/3Nprn1l/1pp1s4/1s1p1G1g1/r1L1K1L2 b - 1");
+	new_board(&hd);
+	set_board(&hd, sfen);
+	int us = hd.bd->turn;
+	hd.bd->hb[wpawn] = 5;
+	hd.bd->hb[bpawn] = 5;
+	char* correct[64];
+	for (int i = 0; i < 64; i++) {
+		correct[i] = NULL;
+	}
+	//bishopのテスト
+	int* ml = NULL;
+	ml = generate_br_moves(&hd, ml, all_possible(&hd, us));
+	//正解データ準備
+	correct[0] = _strdup("5d4c+");
+	correct[1] = _strdup("5d3b+");
+	correct[2] = _strdup("5d2a+");
+	correct[3] = _strdup("5d6c+");
+	correct[4] = _strdup("5d7b+");
+	correct[5] = _strdup("5d8a+");
+	correct[6] = _strdup("5d4e");
+	correct[7] = _strdup("5d3f");
+	correct[8] = _strdup("5d6e");
+	correct[9] = _strdup("5d7f");
+	correct[10] = _strdup("5d8g");
+	correct[11] = _strdup("1c2d+");
+	correct[12] = _strdup("1c3e+");
+	correct[13] = _strdup("1c4f+");
+	int size = arrlen(ml);
+	TEST_ASSERT_EQUAL_INT(14, size);
+	for (int i = 0; i < size; i++) {
+		char str[16];
+		move_to_usi(ml[i], str);
+		TEST_ASSERT_TRUE(judge_str(str, correct, size));
+	}
+	arrfree(ml);
+	//rookのテスト
+	//手番交代
+	hd.bd->turn = white;
+	us = hd.bd->turn;
+	ml = generate_br_moves(&hd, ml, all_possible(&hd, us));
+	//正解データ準備
+	correct[0] = _strdup("9i9h+");
+	correct[1] = _strdup("9i9g+");
+	correct[2] = _strdup("9i9f+");
+	correct[3] = _strdup("9i9e+");
+	correct[4] = _strdup("9i9d+");
+	correct[5] = _strdup("9i9c+");
+	correct[6] = _strdup("9i9b+");
+	correct[7] = _strdup("9i8i+");
+	correct[8] = _strdup("9i7i+");
+	correct[9] = _strdup("4f4g+");
+	correct[10] = _strdup("4f4h+");
+	correct[11] = _strdup("4f4e");
+	correct[12] = _strdup("4f4d");
+	correct[13] = _strdup("4f4c");
+	correct[14] = _strdup("4f4b");
+	size = arrlen(ml);
+	TEST_ASSERT_EQUAL_INT(15, size);
+	for (int i = 0; i < size; i++) {
+		char str[16];
+		move_to_usi(ml[i], str);
+		TEST_ASSERT_TRUE(judge_str(str, correct, size));
+	}
+	arrfree(ml);
+	// 指し手生成問題3
+//	 9  8  7  6  5  4  3  2  1
+//a  l  .  .  .  k  .  .  .  .
+//b  .  G  .  g  .  P  .  S  .
+//c  .  S  .  .  .  .  P  P  B
+//d  .  .  N  .  b  .  n  .  .
+//e  .  .  .  .  P  .  .  .  .
+//f  .  .  .  N  p  r  n  .  l
+//g  .  p  p  .  s  .  .  .  .
+//h  .  s  .  p  .  G  .  g  .
+//i  R  .  L  .  K  .  L  .  .
+//P:5 L : 0 N : 0 S : 0 B : 0 R : 0 G : 0
+//p:5 l : 0 n : 0 s : 0 b : 0 r : 0 g : 0
+	strcpy_s(sfen, sfen_str_max, "l3k4/1G1g1P1S1/1S4PPB/2N1b1n2/4P4/3Nprn1l/1pp1s4/1s1p1G1g1/R1L1K1L2 b - 1");
+	new_board(&hd);
+	set_board(&hd, sfen);
+	us = hd.bd->turn;
+	hd.bd->hb[wpawn] = 5;
+	hd.bd->hb[bpawn] = 5;
+	//手番交代
+	hd.bd->turn = black;
+	us = hd.bd->turn;
+	//black(bishop,rook)のテスト
+	ml = generate_br_moves(&hd, ml, all_possible(&hd, us));
+	//正解データ準備
+	correct[0] = _strdup("1c2d+");
+	correct[1] = _strdup("1c3e+");
+	correct[2] = _strdup("1c4f+");
+	correct[3] = _strdup("9i9h");
+	correct[4] = _strdup("9i9g");
+	correct[5] = _strdup("9i9f");
+	correct[6] = _strdup("9i9e");
+	correct[7] = _strdup("9i9d");
+	correct[8] = _strdup("9i9c+");
+	correct[9] = _strdup("9i9b+");
+	correct[10] = _strdup("9i9a+");
+	correct[11] = _strdup("9i8i");
+	size = arrlen(ml);
+	TEST_ASSERT_EQUAL_INT(12, size);
+	for (int i = 0; i < size; i++) {
+		char str[16];
+		move_to_usi(ml[i], str);
+		TEST_ASSERT_TRUE(judge_str(str, correct, size));
+	}
+	arrfree(ml);
+	//手番交代
+	hd.bd->turn = white;
+	us = hd.bd->turn;
+	//white(bishop,rook)のテスト
+	ml = generate_br_moves(&hd, ml, all_possible(&hd, us));
+	//正解データ準備
+	correct[0] = _strdup("5d6e");
+	correct[1] = _strdup("5d7f");
+	correct[2] = _strdup("5d4e");
+	correct[3] = _strdup("5d6c");
+	correct[4] = _strdup("5d7b");
+	correct[5] = _strdup("5d8a");
+	correct[6] = _strdup("5d4c");
+	correct[7] = _strdup("5d3b");
+	correct[8] = _strdup("5d2a");
+	correct[9] = _strdup("4f4g+");
+	correct[10] = _strdup("4f4h+");
+	correct[11] = _strdup("4f4e");
+	correct[12] = _strdup("4f4d");
+	correct[13] = _strdup("4f4c");
+	correct[14] = _strdup("4f4b");
+	size = arrlen(ml);
+	TEST_ASSERT_EQUAL_INT(15, size);
+	for (int i = 0; i < size; i++) {
+		char str[16];
+		move_to_usi(ml[i], str);
+		TEST_ASSERT_TRUE(judge_str(str, correct, size));
+	}
+	arrfree(ml);
+}
+
 void test_generate_lns_moves(void) {
+	// 指し手生成問題2
 	//	 9  8  7  6  5  4  3  2  1
 	//a  .  .  .  .  .  .  .  v  .
 	//b  P  .  .  .  D  .  g  k  .

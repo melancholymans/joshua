@@ -262,7 +262,7 @@ int* generate_lns_moves(usi_handler_t* hd, int* ml, int pt, bitboard target) {
 }
 
 //移動する指し手を生成（飛車、角行）
-int* generate_br_moves(usi_handler_t* hd, int* ml, int pt, bitboard target) {
+int* generate_br_moves(usi_handler_t* hd, int* ml, bitboard target) {
 	board_t* bd = hd->bd;
 	int us = bd->turn;
 	int mv;
@@ -273,18 +273,26 @@ int* generate_br_moves(usi_handler_t* hd, int* ml, int pt, bitboard target) {
 	for (; !(_mm_testz_si128(bishop_bb.m, all_one_mask.m));) {
 		int from = first_one_from(&bishop_bb);
 		target2.m = _mm_and_si128(bishop_attack(from, occ).m, target.m);
-		for (; !(_mm_testz_si128(target2.m, all_one_mask.m));) {
-			ml = make_move_target(hd, from, bishop, target2, ml);
-		}
+		ml = make_move_target(hd, from, bishop, target2, ml);
 	}
 	for (; !(_mm_testz_si128(rook_bb.m, all_one_mask.m));) {
 		int from = first_one_from(&rook_bb);
 		target2.m = _mm_and_si128(rook_attack(from, occ).m, target.m);
-		for (; !(_mm_testz_si128(target2.m, all_one_mask.m));) {
-			ml = make_move_target(hd, from, bishop, target2, ml);
-		}
+		ml = make_move_target(hd, from, rook, target2, ml);
 	}
 	return ml;
+}
+
+//移動する指し手を生成（金、金相当、馬、竜、王 成る可能性のない駒）
+int* generate_ghdk_moves(usi_handler_t* hd, int* ml, int pt, bitboard target) {
+	board_t* bd = hd->bd;
+	int us = bd->turn;
+	int mv;
+	bitboard bishop_bb, rook_bb, target2, occ;
+	bishop_bb.m = _mm_and_si128(bd->bytype_bb[bishop].m, bd->bycolor_bb[us].m);
+	rook_bb.m = _mm_and_si128(bd->bytype_bb[rook].m, bd->bycolor_bb[us].m);
+	occ = bd->bytype_bb[ALL_PIECE];
+
 }
 
 //ダミー(TODO)
