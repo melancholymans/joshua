@@ -297,20 +297,22 @@ int* generate_br_moves(usi_handler_t* hd, int* ml, bitboard target) {
 }
 
 //移動する指し手を生成（金、金相当、馬、竜、王 成る可能性のない駒）
-int* generate_ghdk_moves(usi_handler_t* hd, int* ml, int pt, bitboard target) {
+int* generate_ghdk_moves(usi_handler_t* hd, int* ml, bitboard target) {
 	board_t* bd = hd->bd;
 	int us = bd->turn;
 	int mv;
 	bitboard golds_bb, horse_bb, dragon_bb, king_bb,target2, occ;
 	occ = bd->bytype_bb[ALL_PIECE];
-	golds_bb.m = _mm_or_si128(golds_bb.m,bd->bytype_bb[gold].m);
+	golds_bb = all_zero_mask;
+	golds_bb.m = _mm_or_si128(golds_bb.m, bd->bytype_bb[gold].m);
 	golds_bb.m = _mm_or_si128(golds_bb.m, bd->bytype_bb[propawn].m);
 	golds_bb.m = _mm_or_si128(golds_bb.m, bd->bytype_bb[prolance].m);
 	golds_bb.m = _mm_or_si128(golds_bb.m, bd->bytype_bb[proknight].m);
 	golds_bb.m = _mm_or_si128(golds_bb.m, bd->bytype_bb[prosilver].m);
-	horse_bb = bd->bytype_bb[horse];
-	dragon_bb = bd->bytype_bb[dragon];
-	king_bb = bd->bytype_bb[king];
+	golds_bb.m = _mm_and_si128(golds_bb.m, bd->bycolor_bb[us].m);
+	horse_bb.m = _mm_and_si128(bd->bytype_bb[horse].m, bd->bycolor_bb[us].m);
+	dragon_bb.m = _mm_and_si128(bd->bytype_bb[dragon].m, bd->bycolor_bb[us].m);
+	king_bb.m = _mm_and_si128(bd->bytype_bb[king].m, bd->bycolor_bb[us].m);
 	for (; !(_mm_testz_si128(golds_bb.m, all_one_mask.m));) {
 		int from = first_one_from(&golds_bb);
 		target2.m = _mm_and_si128(gold_attack_mask[us][from].m, target.m);
@@ -331,6 +333,7 @@ int* generate_ghdk_moves(usi_handler_t* hd, int* ml, int pt, bitboard target) {
 		target2.m = _mm_and_si128(king_attack_mask[from].m, target.m);
 		ml = make_move_target(hd, from, king, target2, ml);
 	}
+	return ml;
 }
 
 //ダミー(TODO)

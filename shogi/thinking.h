@@ -28,6 +28,7 @@ int* generate_pawn_moves(usi_handler_t* hd, int* ml, bitboard target);
 int* make_move_target(usi_handler_t* hd, int from, int pt, bitboard target, int* ml);
 int* generate_lns_moves(usi_handler_t* hd, int* ml, int pt, bitboard target);
 int* generate_br_moves(usi_handler_t* hd, int* ml, bitboard target);
+int* generate_ghdk_moves(usi_handler_t* hd, int* ml, bitboard target);
 void gen_checks_moves(usi_handler_t* hd, int* ml);
 void gen_evasion_moves(usi_handler_t* hd, int* ml);
 //int* generate_piece_moves(usi_handler_t* hd,  int* ml, int pt, bitboard target);

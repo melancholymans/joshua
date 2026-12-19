@@ -245,6 +245,97 @@ _Bool judge_str(char* sample, char* correct[], size_t size) {
 	return false;
 }
 
+void test_generate_ghdk_moves(void) {
+// 指し手生成問題1
+//	 9  8  7  6  5  4  3  2  1
+//a  .  .  .  .  .  .  .  v  .
+//b  P  .  .  .  D  .  g  k  .
+//c  .  A  .  a  N  g  .  p  .
+//d  .  P  .  .  .  p  .  s  .
+//e  .  .  .  .  .  .  P  P  .
+//f  .  .  .  P  .  .  h  .  p
+//g  .  c  V  G  .  i  l  .  P
+//h  .  G  .  I  .  .  .  .  .
+//i  d  C  .  K  H  .  .  .  L
+//P : 5 L : 0 N : 0 S : 1 B : 0 R : 0 G : 0
+//p : 2 l : 0 n : 1 s : 0 b : 0 r : 0 g : 0
+	usi_handler_t hd = new_usi_handler(stdout);
+	char sfen[sfen_str_max];
+	sfen[0] = '\0';
+	// 指し手生成問題1
+	strcpy_s(sfen, sfen_str_max, "7+n1/P3+R1gk1/1+P1+pNg1p1/1P3p1s1/6PP1/3P2+b1p/1+l+NG1+sl1P/1G1+S5/+r+L1K+B3L b - 1");
+	new_board(&hd);
+	set_board(&hd, sfen);
+	int us = hd.bd->turn;
+	hd.bd->hb[wpawn] = 2;
+	hd.bd->hb[wknight] = 1;
+	hd.bd->hb[bpawn] = 5;
+	hd.bd->hb[bsilver] = 1;
+	char* correct[64];
+	for (int i = 0; i < 64; i++) {
+		correct[i] = NULL;
+	}
+	//goldsのテスト
+	int* ml = NULL;
+	ml = generate_ghdk_moves(&hd, ml, all_possible(&hd, us));
+	//正解データ準備
+	correct[0] = _strdup("8i9h");
+	correct[1] = _strdup("8i7h");
+	correct[2] = _strdup("8i9i");
+	correct[3] = _strdup("8i7i");
+	correct[4] = _strdup("8h9g");
+	correct[5] = _strdup("8h8g");
+	correct[6] = _strdup("8h9h");
+	correct[7] = _strdup("8h7h");
+	correct[8] = _strdup("6h5g");
+	correct[9] = _strdup("6h7h");
+	correct[10] = _strdup("6h5h");
+	correct[11] = _strdup("7g8f");
+	correct[12] = _strdup("7g7f");
+	correct[13] = _strdup("7g8g");
+	correct[14] = _strdup("7g7h");
+	correct[15] = _strdup("6g7f");
+	correct[16] = _strdup("6g5f");
+	correct[17] = _strdup("6g5g");
+	correct[18] = _strdup("8c8b");
+	correct[19] = _strdup("8c7b");
+	correct[20] = _strdup("8c9c");
+	correct[21] = _strdup("8c7c");
+	correct[22] = _strdup("5i4h");
+	correct[23] = _strdup("5i3g");
+	correct[24] = _strdup("5i5h");
+	correct[25] = _strdup("5i4i");
+	correct[26] = _strdup("5b4b");
+	correct[27] = _strdup("5b3b");
+	correct[28] = _strdup("5b6b");
+	correct[29] = _strdup("5b7b");
+	correct[30] = _strdup("5b8b");
+	correct[31] = _strdup("5b5a");
+	correct[32] = _strdup("5b6a");
+	correct[33] = _strdup("5b4a");
+	correct[34] = _strdup("5b6c");
+	correct[35] = _strdup("5b4c");
+	correct[36] = _strdup("6i7h");
+	correct[37] = _strdup("6i5h");
+	correct[38] = _strdup("6i7i");
+	int size = arrlen(ml);
+	TEST_ASSERT_EQUAL_INT(39, size);
+	for (int i = 0; i < size; i++) {
+		char str[16];
+		move_to_usi(ml[i], str);
+		TEST_ASSERT_TRUE(judge_str(str, correct, size));
+	}
+	arrfree(ml);
+	for (int i = 0;; i++) {
+		if (correct[i] != NULL) {
+			free(correct[i]);
+		}
+		else {
+			break;
+		}
+	}
+}
+
 void test_generate_br_moves(void) {
 	// 指し手生成問題2
 //	 9  8  7  6  5  4  3  2  1
@@ -401,6 +492,14 @@ void test_generate_br_moves(void) {
 		TEST_ASSERT_TRUE(judge_str(str, correct, size));
 	}
 	arrfree(ml);
+	for (int i = 0;; i++) {
+		if (correct[i] != NULL) {
+			free(correct[i]);
+		}
+		else {
+			break;
+		}
+	}
 }
 
 void test_generate_lns_moves(void) {
@@ -639,10 +738,14 @@ void test_generate_lns_moves(void) {
 		TEST_ASSERT_TRUE(judge_str(str, correct, size));
 	}
 	arrfree(ml);
-
-
-
-
+	for (int i = 0;; i++) {
+		if (correct[i] != NULL) {
+			free(correct[i]);
+		}
+		else {
+			break;
+		}
+	}
 }
 
 

@@ -4,6 +4,7 @@ void test_empties(void);
 void test_generate_pawn_moves(void);
 void test_generate_lns_moves(void);
 void test_generate_br_moves(void);
+void test_generate_ghdk_moves(void);
 void test_attacks_from(void);
 void test_canmove_without_promotion(void);
 void test_can_promote(void);

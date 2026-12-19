@@ -19,6 +19,7 @@ void test_thinking() {
 	test_generate_pawn_moves();
 	test_generate_lns_moves();
 	test_generate_br_moves();
+	test_generate_ghdk_moves();
 	test_attacks_from();
 	test_canmove_without_promotion();
 	test_can_promote();
