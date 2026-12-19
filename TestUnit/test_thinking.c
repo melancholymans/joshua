@@ -275,7 +275,7 @@ void test_generate_ghdk_moves(void) {
 	for (int i = 0; i < 64; i++) {
 		correct[i] = NULL;
 	}
-	//goldsのテスト
+	//golds,horse,dragon,kingのテスト
 	int* ml = NULL;
 	ml = generate_ghdk_moves(&hd, ml, all_possible(&hd, us));
 	//正解データ準備
@@ -320,6 +320,69 @@ void test_generate_ghdk_moves(void) {
 	correct[38] = _strdup("6i7i");
 	int size = arrlen(ml);
 	TEST_ASSERT_EQUAL_INT(39, size);
+	for (int i = 0; i < size; i++) {
+		char str[16];
+		move_to_usi(ml[i], str);
+		TEST_ASSERT_TRUE(judge_str(str, correct, size));
+	}
+	arrfree(ml);
+	//手番交代
+	hd.bd->turn = white;
+	us = hd.bd->turn;
+	ml = generate_ghdk_moves(&hd, ml, all_possible(&hd, us));
+	//正解データ準備
+	correct[0] = _strdup("2a1b");
+	correct[1] = _strdup("2a1a");
+	correct[2] = _strdup("2a3a");
+	correct[3] = _strdup("3b3c");
+	correct[4] = _strdup("3b4b");
+	correct[5] = _strdup("3b3a");
+	correct[6] = _strdup("6c7d");
+	correct[7] = _strdup("6c6d");
+	correct[8] = _strdup("6c5d");
+	correct[9] = _strdup("6c7c");
+	correct[10] = _strdup("6c5c");
+	correct[11] = _strdup("6c6b");
+	correct[12] = _strdup("4c5d");
+	correct[13] = _strdup("4c3d");
+	correct[14] = _strdup("4c5c");
+	correct[15] = _strdup("4c3c");
+	correct[16] = _strdup("4c4b");
+	correct[17] = _strdup("8g9h");
+	correct[18] = _strdup("8g8h");
+	correct[19] = _strdup("8g7h");
+	correct[20] = _strdup("8g9g");
+	correct[21] = _strdup("8g7g");
+	correct[22] = _strdup("8g8f");
+	correct[23] = _strdup("4g5h");
+	correct[24] = _strdup("4g4h");
+	correct[25] = _strdup("4g3h");
+	correct[26] = _strdup("4g5g");
+	correct[27] = _strdup("4g4f");
+	correct[28] = _strdup("3f2g");
+	correct[29] = _strdup("3f1h");
+	correct[30] = _strdup("3f4e");
+	correct[31] = _strdup("3f5d");
+	correct[32] = _strdup("3f2e");
+	correct[33] = _strdup("3f4f");
+	correct[34] = _strdup("3f2f");
+	correct[35] = _strdup("3f3e");
+	correct[36] = _strdup("9i8i");
+	correct[37] = _strdup("9i9h");
+	correct[38] = _strdup("9i9g");
+	correct[39] = _strdup("9i9f");
+	correct[40] = _strdup("9i9e");
+	correct[41] = _strdup("9i9d");
+	correct[42] = _strdup("9i9c");
+	correct[43] = _strdup("9i9b");
+	correct[44] = _strdup("9i8h");
+	correct[45] = _strdup("2b3c");
+	correct[46] = _strdup("2b1c");
+	correct[47] = _strdup("2b1b");
+	correct[48] = _strdup("2b3a");
+	correct[49] = _strdup("2b1a");
+	size = arrlen(ml);
+	TEST_ASSERT_EQUAL_INT(50, size);
 	for (int i = 0; i < size; i++) {
 		char str[16];
 		move_to_usi(ml[i], str);
