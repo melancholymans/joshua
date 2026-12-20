@@ -35,6 +35,7 @@ void test_stb_ds() {
 
 void test_engine() {
 	printf("-----------test_engine------------------------------------\n");
+	test_handbitboard();
 	test_move_chop();
 	test_strip_pmoto();
 	test_initial_to_piecetype();

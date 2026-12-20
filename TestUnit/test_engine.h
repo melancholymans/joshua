@@ -1,4 +1,5 @@
 #pragma once
+void test_handbitboard(void);
 void test_move_chop(void);
 void test_strip_pmoto(void);
 void test_initial_to_piecetype(void);

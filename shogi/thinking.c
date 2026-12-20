@@ -336,8 +336,31 @@ int* generate_ghdk_moves(usi_handler_t* hd, int* ml, bitboard target) {
 	return ml;
 }
 
-//ダミー(TODO)
+//駒打ちの指し手生成
 int* generate_drop_moves(usi_handler_t* hd, int* ml, bitboard target) {
+	board_t* bd = hd->bd;
+	int us = bd->turn;
+	int them = opposite_color(us);
+	int total = 0;
+	int idx;
+	int mv;
+	if (us == black) {
+		idx = 0;
+	}
+	else {
+		idx = 16;
+	}
+	for (int i = idx+pawn; i < idx + 8; i++) {
+		total += bd->hb[i];
+	}
+	if (total == 0) {
+		return ml;
+	}
+	//pawnを打つ手
+	if (bd->hb[idx + pawn]) {
+		bitboard target2 = target
+	}
+
 	return ml;
 }
 
@@ -366,11 +389,6 @@ bitboard all_possible(usi_handler_t* hd,int c) {
 	bb = hd->bd->bycolor_bb[c];
 	bb.m = _mm_andnot_si128(bb.m, all_one_mask.m);
 	return bb;
-}
-
-//ダミー(TODO)
-bitboard pieces(int c) {
-	return all_zero_mask;
 }
 
 //盤上、駒台をスキャンして着手可能手をリストアップする。ここでは合法手であるかのチエックは少ない。move_list関数で絞り込む
