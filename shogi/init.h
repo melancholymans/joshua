@@ -15,27 +15,52 @@ enum {
 };
 
 //mbはmain board,hbはhand board,turnはターン
-/* hb[24]の配列の中身は以下の通り、番号はとんでいる。
-	hb[1] = bpawn = 1,
-	hb[2] = blance = 2,
-	hb[3] = bknight = 3,
-	hb[4] = bsilver = 4,
-	hb[5] = bbishop = 5,
-	hb[6] = brook = 6,
-	hb[7] = bgold = 7,
-	hb[17] = wpawn = 17,
-	hb[18] = wlance = 18,
-	hb[19] = wknight = 19,
-	hb[20] = wsilver = 20,
-	hb[21] = wbishop = 21,
-	hb[22] = wrook = 22,
-	hb[23] = wgold = 23,
-	hb[24] = wking = 24,*/
+/*
+handboard 256bit = 32byte の内訳
+index	pc			hb.h	hb.p		hb.h[x].m128i_i8
+0 		
+1		bpawn		h[0]	p[bpawn]	hb.h[0].m128i_i8[pawn]
+2		blance		h[0]	p[blance]	hb.h[0].m128i_i8[lance]
+3		bknight		h[0]	p[bknight]	hb.h[0].m128i_i8[knight]
+4		bsilver		h[0]	p[bsilver]	hb.h[0].m128i_i8[silver]
+5		bbishop		h[0]	p[bbishop]	hb.h[0].m128i_i8[bishop]
+6		brook		h[0]	p[brook]	hb.h[0].m128i_i8[rook]
+7		bgold		h[0]	p[bgold]	hb.h[0].m128i_i8[gold]
+8		
+9
+10
+11
+12
+13
+14
+15
+16
+17		wpawn		h[1]	p[wpawn]	hb.h[1].m128i_i8[pawn]
+18		wlance		h[1]	p[wlance]	hb.h[1].m128i_i8[lance]
+19		wknight		h[1]	p[wknight]	hb.h[1].m128i_i8[knight]
+20		wsilver		h[1]	p[wsilver]	hb.h[1].m128i_i8[silver]
+21		wbishop		h[1]	p[wbishop]	hb.h[1].m128i_i8[bishop]
+22		wrook		h[1]	p[wrook]	hb.h[1].m128i_i8[rook]
+23		wgold		h[1]	p[wgold]	hb.h[1].m128i_i8[gold]
+24
+25
+26
+27
+28
+29
+30
+31
+*/
 
 typedef union {
 	__m128i m;
 	int64_t p[2];
 }bitboard;
+
+typedef union {
+	__m128i h[2];
+	int8_t p[32];
+}handboard;
 
 typedef struct {
 	char** buffer;
@@ -50,7 +75,7 @@ typedef struct {
 
 typedef struct {
 	int mb[81];
-	int hb[25];
+	handboard hb[32];
 	int king_square[2];
 	int turn;
 	int move_number;

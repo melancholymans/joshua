@@ -4,11 +4,59 @@
 
 #include "unity.h"
 
+#include "../shogi/bitboard.h"
 #include "../shogi/position.h"
 #include "../shogi/usi.h"
 #include "../shogi/engine.h"
 #include "../shogi/stb_ds.h"
 #include "test_engine.h"
+
+void test_handbitboard(void) {
+	handboard hb;
+	for (int i = 0; i < 32; i++) {
+		hb.p[i] = 0;
+	}
+	hb.p[bpawn] = 1;
+	hb.p[wsilver] = 0;
+	printf("%d\n", !_mm_testz_si128(hb.h[black], all_one_mask.m));
+	printf("%d\n", !_mm_testz_si128(hb.h[white], all_one_mask.m));
+	hb.p[wsilver] = 1;
+	printf("%d\n", !_mm_testz_si128(hb.h[black], all_one_mask.m));
+	printf("%d\n", !_mm_testz_si128(hb.h[white], all_one_mask.m));
+	hb.p[bpawn] += 3;
+	for (int i = 1; i < 24; i++) {
+		printf("%d: count: %d\n", i, hb.p[i]);
+	}
+	hb.p[bpawn] = 1;
+	hb.p[blance] = 2;
+	hb.p[bknight] = 3;
+	hb.p[bsilver] = 4;
+	hb.p[bbishop] = 5;
+	hb.p[brook] = 6;
+	hb.p[bgold] = 7;
+	hb.p[wpawn] = 8;
+	hb.p[wlance] = 9;
+	hb.p[wknight] = 10;
+	hb.p[wsilver] = 11;
+	hb.p[wbishop] = 12;
+	hb.p[wrook] = 13;
+	hb.p[wgold] = 14;
+
+	printf("h[0]%d\n",hb.h[0].m128i_i8[pawn]);
+	printf("h[0]%d\n", hb.h[0].m128i_i8[lance]);
+	printf("h[0]%d\n", hb.h[0].m128i_i8[knight]);
+	printf("h[0]%d\n", hb.h[0].m128i_i8[silver]);
+	printf("h[0]%d\n", hb.h[0].m128i_i8[bishop]);
+	printf("h[0]%d\n", hb.h[0].m128i_i8[rook]);
+	printf("h[0]%d\n", hb.h[0].m128i_i8[gold]);
+	printf("h[1]%d\n", hb.h[1].m128i_i8[pawn]);
+	printf("h[1]%d\n", hb.h[1].m128i_i8[lance]);
+	printf("h[1]%d\n", hb.h[1].m128i_i8[knight]);
+	printf("h[1]%d\n", hb.h[1].m128i_i8[silver]);
+	printf("h[1]%d\n", hb.h[1].m128i_i8[bishop]);
+	printf("h[1]%d\n", hb.h[1].m128i_i8[rook]);
+	printf("h[1]%d\n", hb.h[1].m128i_i8[gold]);
+}
 
 void test_move_chop(void) {
 	int move;
