@@ -50,6 +50,22 @@ index	pc			hb.h	hb.p		hb.h[x].m128i_i8
 29
 30
 31
+
+PC•Ê‚Ì‚¿‹î‚Ì”‚ğ’²‚×‚é
+b->hb[pc]
+«
+b->hb.p[pc]
+
+pt•Ê‚Ì‚¿‹î‚Ì”‚ğ’²‚×‚é
+b->hb‚É‚Í‚È‚¢
+«
+b->hb[color].m128i_i8[pt]
+
+color•Ê‚É‚¿‹î‚ª‚ ‚é‚©ˆêŠ‡‚Å’²‚×‚é
+b->hb‚É‚Í‚È‚¢
+«
+!_mm_testz_si128(hb.h[color], all_one_mask.m)
+_mm_testz_si128(a,b)‚Ía,b‚ÌAND‰‰Z‚ğ‚µ‚ÄŒ‹‰Ê‚ªƒ[ƒ‚È‚ç‚P‚ğ•Ô‚·B‚»‚¤‚Å‚È‚¯‚ê‚Îƒ[ƒ‚ğ•Ô‚·
 */
 
 typedef union {

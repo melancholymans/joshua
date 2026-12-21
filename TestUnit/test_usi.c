@@ -66,8 +66,8 @@ void test_handle(void) {
 	//pattern 1
 	sprintf_s(buf, 2048, "position startpos");
 	handle(&hd, buf);
-	for (int pt = 0; pt < 25; pt++) {
-		TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[pt]);
+	for (int pt = 0; pt < 32; pt++) {
+		TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[pt]);
 	}
 	TEST_ASSERT_EQUAL_INT(wlance, hd.bd->mb[sq9a]);
 	TEST_ASSERT_EQUAL_INT(wknight, hd.bd->mb[sq8a]);
@@ -119,8 +119,8 @@ void test_handle(void) {
 	
 	//pattern 2(“š‚¦‚Ípattern 1‚Æ“¯‚¶)
 	sprintf_s(buf, 2048, "position sfen lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1");
-	for (int pt = 0; pt < 25; pt++) {
-		TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[pt]);
+	for (int pt = 0; pt < 32; pt++) {
+		TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[pt]);
 	}
 	TEST_ASSERT_EQUAL_INT(wlance, hd.bd->mb[sq9a]);
 	TEST_ASSERT_EQUAL_INT(wknight, hd.bd->mb[sq8a]);
@@ -173,10 +173,10 @@ void test_handle(void) {
 	//pattern 3 
 	sprintf_s(buf, 2048, "position startpos moves 2g2f 4a3b 2f2e 6a5b 7g7f 5a4b 6i7h 7a6b 7i6h 9c9d 8h7g 8a9c 2e2d 2c2d 2h2d 9c8e P*2c 8e7g+ 8i7g 9d9e 3i3h 8b9b 2c2b+ 3a2b 2d2f 2b2c B*5f P*2e 2f2e P*2d 2e8e B*2h 8e8c+ 2h1i+ 8c8a L*2e 8a2a 2e2i+ 5f2c+ 3b2c S*4a N*3a 2a3b 4b5a 3b5b");
 	handle(&hd, buf);
-	TEST_ASSERT_EQUAL_INT(2, hd.bd->hb[bpawn]);
-	TEST_ASSERT_EQUAL_INT(2, hd.bd->hb[bknight]);
-	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb[bgold]);
-	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb[wbishop]);
+	TEST_ASSERT_EQUAL_INT(2, hd.bd->hb->p[bpawn]);
+	TEST_ASSERT_EQUAL_INT(2, hd.bd->hb->p[bknight]);
+	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb->p[bgold]);
+	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb->p[wbishop]);
 	
 	TEST_ASSERT_EQUAL_INT(wlance, hd.bd->mb[sq9a]);
 	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq8a]);
@@ -246,10 +246,10 @@ void test_handle(void) {
 
 	//pattern 4 (“š‚¦‚Ípattern 3‚Æ“¯‚¶)
 	sprintf_s(buf, 2048, "position sfen lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1 moves 2g2f 4a3b 2f2e 6a5b 7g7f 5a4b 6i7h 7a6b 7i6h 9c9d 8h7g 8a9c 2e2d 2c2d 2h2d 9c8e P*2c 8e7g+ 8i7g 9d9e 3i3h 8b9b 2c2b+ 3a2b 2d2f 2b2c B*5f P*2e 2f2e P*2d 2e8e B*2h 8e8c+ 2h1i+ 8c8a L*2e 8a2a 2e2i+ 5f2c+ 3b2c S*4a N*3a 2a3b 4b5a 3b5b");
-	TEST_ASSERT_EQUAL_INT(2, hd.bd->hb[bpawn]);
-	TEST_ASSERT_EQUAL_INT(2, hd.bd->hb[bknight]);
-	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb[bgold]);
-	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb[wbishop]);
+	TEST_ASSERT_EQUAL_INT(2, hd.bd->hb->p[bpawn]);
+	TEST_ASSERT_EQUAL_INT(2, hd.bd->hb->p[bknight]);
+	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb->p[bgold]);
+	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb->p[wbishop]);
 
 	TEST_ASSERT_EQUAL_INT(wlance, hd.bd->mb[sq9a]);
 	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq8a]);
@@ -475,20 +475,20 @@ void test_handle_position() {
 	TEST_ASSERT_EQUAL_INT(bknight, hd.bd->mb[sq2i]);
 	TEST_ASSERT_EQUAL_INT(blance, hd.bd->mb[sq1i]);
 
-	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb[wpawn]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[wlance]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[wknight]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[wsilver]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[wgold]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[wbishop]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[wrook]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[bpawn]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[blance]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[bknight]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[bsilver]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[bgold]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[bbishop]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[brook]);
+	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb->p[wpawn]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[wlance]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[wknight]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[wsilver]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[wgold]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[wbishop]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[wrook]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[bpawn]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[blance]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[bknight]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[bsilver]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[bgold]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[bbishop]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[brook]);
 	free_stateInfo(&hd);
 }
 

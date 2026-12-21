@@ -341,26 +341,14 @@ int* generate_drop_moves(usi_handler_t* hd, int* ml, bitboard target) {
 	board_t* bd = hd->bd;
 	int us = bd->turn;
 	int them = opposite_color(us);
-	int total = 0;
-	int idx;
 	int mv;
-	if (us == black) {
-		idx = 0;
-	}
-	else {
-		idx = 16;
-	}
-	for (int i = idx+pawn; i < idx + 8; i++) {
-		total += bd->hb[i];
-	}
-	if (total == 0) {
+	if (!_mm_testz_si128(bd->hb->h[us], all_one_mask.m)) {
 		return ml;
 	}
 	//pawnを打つ手
-	if (bd->hb[idx + pawn]) {
-		bitboard target2 = target
+	if (bd->hb->h[us].m128i_i8[pawn]) {
+		bitboard target2 = target;
 	}
-
 	return ml;
 }
 
@@ -423,7 +411,7 @@ int* possible_moves(usi_handler_t* hd) {
 	}
 	int c = bd->turn ? 16 : 0;
 	for (int pt = pawn + c; pt <= gold + c; pt++) {	//駒台の駒をスキャンして打てる手をリストアップする
-		if (hd->bd->hb[pt] == 0) {
+		if (hd->bd->hb->p[pt] == 0) {
 			continue;
 		}
 		for (int i = 0; i < arrlen(empty_square); i++) {

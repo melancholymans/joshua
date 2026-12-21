@@ -2778,7 +2778,7 @@ void test_undo_move(void) {
 	undo_move(&hd, mv);
 	TEST_ASSERT_EQUAL_INT(bdragon, hd.bd->mb[sq3b]);
 	TEST_ASSERT_EQUAL_INT(wgold, hd.bd->mb[sq5b]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[bgold]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[bgold]);
 	TEST_ASSERT_EQUAL_INT(black, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(44, hd.bd->move_number);
 	//44 51‰¤‚ð–ß‚·
@@ -2799,14 +2799,14 @@ void test_undo_move(void) {
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
 	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq3a]);
-	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb[wknight]);
+	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb->p[wknight]);
 	TEST_ASSERT_EQUAL_INT(white, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(41, hd.bd->move_number);
 	//41 41‹â‘Å‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
 	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq4a]);
-	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb[bsilver]);
+	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb->p[bsilver]);
 	TEST_ASSERT_EQUAL_INT(black, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(40, hd.bd->move_number);
 	//40 “¯‹à‚ð–ß‚·
@@ -2814,7 +2814,7 @@ void test_undo_move(void) {
 	undo_move(&hd, mv);
 	TEST_ASSERT_EQUAL_INT(wgold, hd.bd->mb[sq3b]);
 	TEST_ASSERT_EQUAL_INT(bhorse, hd.bd->mb[sq2c]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[wbishop]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[wbishop]);
 	TEST_ASSERT_EQUAL_INT(white, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(39, hd.bd->move_number);
 	//39 23Šp¬‚ð–ß‚·
@@ -2822,7 +2822,7 @@ void test_undo_move(void) {
 	undo_move(&hd, mv);
 	TEST_ASSERT_EQUAL_INT(bbishop, hd.bd->mb[sq5f]);
 	TEST_ASSERT_EQUAL_INT(wsilver, hd.bd->mb[sq2c]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[bsilver]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[bsilver]);
 	TEST_ASSERT_EQUAL_INT(black, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(38, hd.bd->move_number);
 	//38 29¬‚ð–ß‚·
@@ -2830,7 +2830,7 @@ void test_undo_move(void) {
 	undo_move(&hd, mv);
 	TEST_ASSERT_EQUAL_INT(wlance, hd.bd->mb[sq2e]);
 	TEST_ASSERT_EQUAL_INT(bknight, hd.bd->mb[sq2i]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[wlance]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[wlance]);
 	TEST_ASSERT_EQUAL_INT(white, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(37, hd.bd->move_number);
 	//37 21—³‚ð–ß‚·
@@ -2838,14 +2838,14 @@ void test_undo_move(void) {
 	undo_move(&hd, mv);
 	TEST_ASSERT_EQUAL_INT(bdragon, hd.bd->mb[sq8a]);
 	TEST_ASSERT_EQUAL_INT(wknight, hd.bd->mb[sq2a]);
-	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb[bknight]);
+	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb->p[bknight]);
 	TEST_ASSERT_EQUAL_INT(black, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(36, hd.bd->move_number);
 	//36 25‘Å‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
 	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq2e]);
-	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb[wlance]);
+	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb->p[wlance]);
 	TEST_ASSERT_EQUAL_INT(white, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(35, hd.bd->move_number);
 	//35 81—³‚ð–ß‚·
@@ -2860,7 +2860,7 @@ void test_undo_move(void) {
 	undo_move(&hd, mv);
 	TEST_ASSERT_EQUAL_INT(wbishop, hd.bd->mb[sq2h]);
 	TEST_ASSERT_EQUAL_INT(blance, hd.bd->mb[sq1i]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[wlance]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[wlance]);
 	TEST_ASSERT_EQUAL_INT(white, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(33, hd.bd->move_number);
 	//33 83”ò¬‚ð–ß‚·
@@ -2868,14 +2868,14 @@ void test_undo_move(void) {
 	undo_move(&hd, mv);
 	TEST_ASSERT_EQUAL_INT(brook, hd.bd->mb[sq8e]);
 	TEST_ASSERT_EQUAL_INT(wpawn, hd.bd->mb[sq8c]);
-	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb[bpawn]);
+	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb->p[bpawn]);
 	TEST_ASSERT_EQUAL_INT(black, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(32, hd.bd->move_number);
 	//32 28Šp‘Å‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
 	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq2h]);
-	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb[wbishop]);
+	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb->p[wbishop]);
 	TEST_ASSERT_EQUAL_INT(white, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(31, hd.bd->move_number);
 	//31 85”ò‚ð–ß‚·
@@ -2889,7 +2889,7 @@ void test_undo_move(void) {
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
 	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq2d]);
-	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb[wpawn]);
+	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb->p[wpawn]);
 	TEST_ASSERT_EQUAL_INT(white, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(29, hd.bd->move_number);
 	//29 “¯”ò‚ð–ß‚·
@@ -2897,21 +2897,21 @@ void test_undo_move(void) {
 	undo_move(&hd, mv);
 	TEST_ASSERT_EQUAL_INT(brook, hd.bd->mb[sq2f]);
 	TEST_ASSERT_EQUAL_INT(wpawn, hd.bd->mb[sq2e]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[bpawn]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[bpawn]);
 	TEST_ASSERT_EQUAL_INT(black, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(28, hd.bd->move_number);
 	//28 25•à‘Å‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
 	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq2e]);
-	TEST_ASSERT_EQUAL_INT(2, hd.bd->hb[wpawn]);
+	TEST_ASSERT_EQUAL_INT(2, hd.bd->hb->p[wpawn]);
 	TEST_ASSERT_EQUAL_INT(white, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(27, hd.bd->move_number);
 	//27 56Šp‘Å‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
 	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq5f]);
-	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb[bbishop]);
+	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb->p[bbishop]);
 	TEST_ASSERT_EQUAL_INT(black, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(26, hd.bd->move_number);
 	//26 23‹â‚ð–ß‚·
@@ -2933,7 +2933,7 @@ void test_undo_move(void) {
 	undo_move(&hd, mv);
 	TEST_ASSERT_EQUAL_INT(wsilver, hd.bd->mb[sq3a]);
 	TEST_ASSERT_EQUAL_INT(bpropawn, hd.bd->mb[sq2b]);
-	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb[wpawn]);
+	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb->p[wpawn]);
 	TEST_ASSERT_EQUAL_INT(white, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(23, hd.bd->move_number);
 	//23 22•à¬‚ð–ß‚·
@@ -2941,7 +2941,7 @@ void test_undo_move(void) {
 	undo_move(&hd, mv);
 	TEST_ASSERT_EQUAL_INT(bpawn, hd.bd->mb[sq2c]);
 	TEST_ASSERT_EQUAL_INT(wbishop, hd.bd->mb[sq2b]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[bbishop]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[bbishop]);
 	TEST_ASSERT_EQUAL_INT(black, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(22, hd.bd->move_number);
 	//22 92”ò‚ð–ß‚·
@@ -2970,7 +2970,7 @@ void test_undo_move(void) {
 	undo_move(&hd, mv);
 	TEST_ASSERT_EQUAL_INT(bknight, hd.bd->mb[sq8i]);
 	TEST_ASSERT_EQUAL_INT(wproknight, hd.bd->mb[sq7g]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[bknight]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[bknight]);
 	TEST_ASSERT_EQUAL_INT(black, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(18, hd.bd->move_number);
 	//18 77Œj¬‚ð–ß‚·
@@ -2978,14 +2978,14 @@ void test_undo_move(void) {
 	undo_move(&hd, mv);
 	TEST_ASSERT_EQUAL_INT(wknight, hd.bd->mb[sq8e]);
 	TEST_ASSERT_EQUAL_INT(bbishop, hd.bd->mb[sq7g]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[wbishop]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[wbishop]);
 	TEST_ASSERT_EQUAL_INT(white, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(17, hd.bd->move_number);
 	//17 23•à‘Å‚ð–ß‚·
 	mv = arrpop(ms);
 	undo_move(&hd, mv);
 	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq2c]);
-	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb[bpawn]);
+	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb->p[bpawn]);
 	TEST_ASSERT_EQUAL_INT(black, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(16, hd.bd->move_number);
 	//16 85Œj‚ð–ß‚·
@@ -3000,7 +3000,7 @@ void test_undo_move(void) {
 	undo_move(&hd, mv);
 	TEST_ASSERT_EQUAL_INT(brook, hd.bd->mb[sq2h]);
 	TEST_ASSERT_EQUAL_INT(wpawn, hd.bd->mb[sq2d]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[bpawn]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[bpawn]);
 	TEST_ASSERT_EQUAL_INT(black, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(14, hd.bd->move_number);
 	//14 “¯•à‚ð–ß‚·
@@ -3008,7 +3008,7 @@ void test_undo_move(void) {
 	undo_move(&hd, mv);
 	TEST_ASSERT_EQUAL_INT(wpawn, hd.bd->mb[sq2c]);
 	TEST_ASSERT_EQUAL_INT(bpawn, hd.bd->mb[sq2d]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[wpawn]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[wpawn]);
 	TEST_ASSERT_EQUAL_INT(white, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(13, hd.bd->move_number);
 	//13 24•à‚ð–ß‚·
@@ -3103,8 +3103,8 @@ void test_undo_move(void) {
 	TEST_ASSERT_EQUAL_INT(black, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(0, hd.bd->move_number);
 	//all test
-	for (int pt = 0; pt < 25; pt++) {
-		TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[pt]);
+	for (int pt = 0; pt < 32; pt++) {
+		TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[pt]);
 	}
 	TEST_ASSERT_EQUAL_INT(wlance, hd.bd->mb[sq9a]);
 	TEST_ASSERT_EQUAL_INT(wknight, hd.bd->mb[sq8a]);
@@ -3776,8 +3776,8 @@ void test_undo_move(void) {
 	TEST_ASSERT_EQUAL_INT(bpawn, hd.bd->mb[sq3g]);
 	TEST_ASSERT_EQUAL_INT(bpawn, hd.bd->mb[sq2g]);
 	TEST_ASSERT_EQUAL_INT(bpawn, hd.bd->mb[sq1g]);
-	for (int i = 0; i < 25; i++){
-		TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[i]);
+	for (int i = 0; i < 32; i++){
+		TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[i]);
 	}
 	TEST_ASSERT_EQUAL_INT(1, hd.bd->move_number);
 	TEST_ASSERT_EQUAL_INT(0, hd.bd->turn);
@@ -4621,8 +4621,8 @@ void test_undo_move(void) {
 	TEST_ASSERT_EQUAL_INT(bpawn, hd.bd->mb[sq3g]);
 	TEST_ASSERT_EQUAL_INT(bpawn, hd.bd->mb[sq2g]);
 	TEST_ASSERT_EQUAL_INT(bpawn, hd.bd->mb[sq1g]);
-	for (int i = 0; i < 25; i++) {
-		TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[i]);
+	for (int i = 0; i < 32; i++) {
+		TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[i]);
 	}
 	TEST_ASSERT_EQUAL_INT(1, hd.bd->move_number);
 	TEST_ASSERT_EQUAL_INT(0, hd.bd->turn);

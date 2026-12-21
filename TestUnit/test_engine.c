@@ -56,6 +56,8 @@ void test_handbitboard(void) {
 	printf("h[1]%d\n", hb.h[1].m128i_i8[bishop]);
 	printf("h[1]%d\n", hb.h[1].m128i_i8[rook]);
 	printf("h[1]%d\n", hb.h[1].m128i_i8[gold]);
+	bitboard left = set_bitboard(0x4020100804020100, 0x0000000000020100);
+	print_bitboard(left, __func__);
 }
 
 void test_move_chop(void) {
@@ -285,7 +287,7 @@ void test_usi_to_move() {
 	do_move(&hd, m, &st, false);
 	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq2c]);
 	TEST_ASSERT_EQUAL_INT(wpawn, hd.bd->mb[sq2d]);
-	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb[wpawn]);	
+	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb->p[wpawn]);	
 	TEST_ASSERT_EQUAL_INT(black, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(14, hd.bd->move_number);
 	strcpy_s(&moves, 8, "2h2d");
@@ -293,7 +295,7 @@ void test_usi_to_move() {
 	do_move(&hd, m, &st, false);
 	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq2h]);
 	TEST_ASSERT_EQUAL_INT(brook, hd.bd->mb[sq2d]);
-	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb[bpawn]);
+	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb->p[bpawn]);
 	TEST_ASSERT_EQUAL_INT(white, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(15, hd.bd->move_number);
 	strcpy_s(&moves, 8, "9c8e");
@@ -307,7 +309,7 @@ void test_usi_to_move() {
 	m = usi_to_move(&hd, &moves);
 	do_move(&hd, m, &st, false);
 	TEST_ASSERT_EQUAL_INT(bpawn, hd.bd->mb[sq2c]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[bpawn]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[bpawn]);
 	TEST_ASSERT_EQUAL_INT(white, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(17, hd.bd->move_number);
 	strcpy_s(&moves, 8, "8e7g+");
@@ -315,7 +317,7 @@ void test_usi_to_move() {
 	do_move(&hd, m, &st, false);
 	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq8e]);
 	TEST_ASSERT_EQUAL_INT(wproknight, hd.bd->mb[sq7g]);
-	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb[wbishop]);
+	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb->p[wbishop]);
 	TEST_ASSERT_EQUAL_INT(black, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(18, hd.bd->move_number);
 	strcpy_s(&moves, 8, "8i7g");
@@ -323,7 +325,7 @@ void test_usi_to_move() {
 	do_move(&hd, m, &st, false);
 	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq8i]);
 	TEST_ASSERT_EQUAL_INT(bknight, hd.bd->mb[sq7g]);
-	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb[bknight]);
+	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb->p[bknight]);
 	TEST_ASSERT_EQUAL_INT(white, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(19, hd.bd->move_number);
 	strcpy_s(&moves, 8, "9d9e");
@@ -352,7 +354,7 @@ void test_usi_to_move() {
 	do_move(&hd, m, &st, false);
 	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq2c]);
 	TEST_ASSERT_EQUAL_INT(bpropawn, hd.bd->mb[sq2b]);
-	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb[bbishop]);
+	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb->p[bbishop]);
 	TEST_ASSERT_EQUAL_INT(white, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(23, hd.bd->move_number);
 	strcpy_s(&moves, 8, "3a2b");
@@ -360,7 +362,7 @@ void test_usi_to_move() {
 	do_move(&hd, m, &st, false);
 	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq3a]);
 	TEST_ASSERT_EQUAL_INT(wsilver, hd.bd->mb[sq2b]);
-	TEST_ASSERT_EQUAL_INT(2, hd.bd->hb[wpawn]);
+	TEST_ASSERT_EQUAL_INT(2, hd.bd->hb->p[wpawn]);
 	TEST_ASSERT_EQUAL_INT(black, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(24, hd.bd->move_number);
 	strcpy_s(&moves, 8, "2d2f");
@@ -381,14 +383,14 @@ void test_usi_to_move() {
 	m = usi_to_move(&hd, &moves);
 	do_move(&hd, m, &st, false);
 	TEST_ASSERT_EQUAL_INT(bbishop, hd.bd->mb[sq5f]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[bbishop]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[bbishop]);
 	TEST_ASSERT_EQUAL_INT(white, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(27, hd.bd->move_number);
 	strcpy_s(&moves, 8, "P*2e");
 	m = usi_to_move(&hd, &moves);
 	do_move(&hd, m, &st, false);
 	TEST_ASSERT_EQUAL_INT(wpawn, hd.bd->mb[sq2e]);
-	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb[wpawn]);
+	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb->p[wpawn]);
 	TEST_ASSERT_EQUAL_INT(black, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(28, hd.bd->move_number);
 	strcpy_s(&moves, 8, "2f2e");
@@ -396,14 +398,14 @@ void test_usi_to_move() {
 	do_move(&hd, m, &st, false);
 	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq2f]);
 	TEST_ASSERT_EQUAL_INT(brook, hd.bd->mb[sq2e]);
-	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb[bpawn]);
+	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb->p[bpawn]);
 	TEST_ASSERT_EQUAL_INT(white, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(29, hd.bd->move_number);
 	strcpy_s(&moves, 8, "P*2d");
 	m = usi_to_move(&hd, &moves);
 	do_move(&hd, m, &st, false);
 	TEST_ASSERT_EQUAL_INT(wpawn, hd.bd->mb[sq2d]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[wpawn]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[wpawn]);
 	TEST_ASSERT_EQUAL_INT(black, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(30, hd.bd->move_number);
 	strcpy_s(&moves, 8, "2e8e");
@@ -417,7 +419,7 @@ void test_usi_to_move() {
 	m = usi_to_move(&hd, &moves);
 	do_move(&hd, m, &st, false);
 	TEST_ASSERT_EQUAL_INT(wbishop, hd.bd->mb[sq2h]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[wbishop]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[wbishop]);
 	TEST_ASSERT_EQUAL_INT(black, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(32, hd.bd->move_number);
 	strcpy_s(&moves, 8, "8e8c+");
@@ -432,7 +434,7 @@ void test_usi_to_move() {
 	do_move(&hd, m, &st, false);
 	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq2h]);
 	TEST_ASSERT_EQUAL_INT(whorse, hd.bd->mb[sq1i]);
-	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb[wlance]);
+	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb->p[wlance]);
 	TEST_ASSERT_EQUAL_INT(black, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(34, hd.bd->move_number);
 	strcpy_s(&moves, 8, "8c8a");
@@ -446,7 +448,7 @@ void test_usi_to_move() {
 	m = usi_to_move(&hd, &moves);
 	do_move(&hd, m, &st, false);
 	TEST_ASSERT_EQUAL_INT(wlance, hd.bd->mb[sq2e]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[wlance]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[wlance]);
 	TEST_ASSERT_EQUAL_INT(black, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(36, hd.bd->move_number);
 	strcpy_s(&moves, 8, "8a2a");
@@ -454,7 +456,7 @@ void test_usi_to_move() {
 	do_move(&hd, m, &st, false);
 	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq8a]);
 	TEST_ASSERT_EQUAL_INT(bdragon, hd.bd->mb[sq2a]);
-	TEST_ASSERT_EQUAL_INT(2, hd.bd->hb[bknight]);
+	TEST_ASSERT_EQUAL_INT(2, hd.bd->hb->p[bknight]);
 	TEST_ASSERT_EQUAL_INT(white, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(37, hd.bd->move_number);
 	strcpy_s(&moves, 8, "2e2i+");
@@ -462,7 +464,7 @@ void test_usi_to_move() {
 	do_move(&hd, m, &st, false);
 	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq2e]);
 	TEST_ASSERT_EQUAL_INT(wprolance, hd.bd->mb[sq2i]);
-	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb[wknight]);
+	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb->p[wknight]);
 	TEST_ASSERT_EQUAL_INT(black, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(38, hd.bd->move_number);
 	strcpy_s(&moves, 8, "5f2c+");
@@ -470,7 +472,7 @@ void test_usi_to_move() {
 	do_move(&hd, m, &st, false);
 	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq5f]);
 	TEST_ASSERT_EQUAL_INT(bhorse, hd.bd->mb[sq2c]);
-	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb[bsilver]);
+	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb->p[bsilver]);
 	TEST_ASSERT_EQUAL_INT(white, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(39, hd.bd->move_number);
 	strcpy_s(&moves, 8, "3b2c");
@@ -478,21 +480,21 @@ void test_usi_to_move() {
 	do_move(&hd, m, &st, false);
 	TEST_ASSERT_EQUAL_INT(empty, hd.bd->mb[sq3b]);
 	TEST_ASSERT_EQUAL_INT(wgold, hd.bd->mb[sq2c]);
-	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb[wbishop]);
+	TEST_ASSERT_EQUAL_INT(1, hd.bd->hb->p[wbishop]);
 	TEST_ASSERT_EQUAL_INT(black, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(40, hd.bd->move_number);
 	strcpy_s(&moves, 8, "S*4a");
 	m = usi_to_move(&hd, &moves);
 	do_move(&hd, m, &st, false);
 	TEST_ASSERT_EQUAL_INT(bsilver, hd.bd->mb[sq4a]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[bsilver]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[bsilver]);
 	TEST_ASSERT_EQUAL_INT(white, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(41, hd.bd->move_number);
 	strcpy_s(&moves, 8, "N*3a");
 	m = usi_to_move(&hd, &moves);
 	do_move(&hd, m, &st, false);
 	TEST_ASSERT_EQUAL_INT(wknight, hd.bd->mb[sq3a]);
-	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb[wknight]);
+	TEST_ASSERT_EQUAL_INT(0, hd.bd->hb->p[wknight]);
 	TEST_ASSERT_EQUAL_INT(black, hd.bd->turn);
 	TEST_ASSERT_EQUAL_INT(42, hd.bd->move_number);
 	strcpy_s(&moves, 8, "2a3b");

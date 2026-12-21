@@ -267,10 +267,10 @@ void test_generate_ghdk_moves(void) {
 	new_board(&hd);
 	set_board(&hd, sfen);
 	int us = hd.bd->turn;
-	hd.bd->hb[wpawn] = 2;
-	hd.bd->hb[wknight] = 1;
-	hd.bd->hb[bpawn] = 5;
-	hd.bd->hb[bsilver] = 1;
+	hd.bd->hb->p[wpawn] = 2;
+	hd.bd->hb->p[wknight] = 1;
+	hd.bd->hb->p[bpawn] = 5;
+	hd.bd->hb->p[bsilver] = 1;
 	char* correct[64];
 	for (int i = 0; i < 64; i++) {
 		correct[i] = NULL;
@@ -420,8 +420,8 @@ void test_generate_br_moves(void) {
 	new_board(&hd);
 	set_board(&hd, sfen);
 	int us = hd.bd->turn;
-	hd.bd->hb[wpawn] = 5;
-	hd.bd->hb[bpawn] = 5;
+	hd.bd->hb->p[wpawn] = 5;
+	hd.bd->hb->p[bpawn] = 5;
 	char* correct[64];
 	for (int i = 0; i < 64; i++) {
 		correct[i] = NULL;
@@ -498,8 +498,8 @@ void test_generate_br_moves(void) {
 	new_board(&hd);
 	set_board(&hd, sfen);
 	us = hd.bd->turn;
-	hd.bd->hb[wpawn] = 5;
-	hd.bd->hb[bpawn] = 5;
+	hd.bd->hb->p[wpawn] = 5;
+	hd.bd->hb->p[bpawn] = 5;
 	//手番交代
 	hd.bd->turn = black;
 	us = hd.bd->turn;
@@ -587,10 +587,10 @@ void test_generate_lns_moves(void) {
 	new_board(&hd);
 	set_board(&hd, sfen);
 	int us = hd.bd->turn;
-	hd.bd->hb[wpawn] = 2;
-	hd.bd->hb[wknight] = 1;
-	hd.bd->hb[bpawn] = 5;
-	hd.bd->hb[bsilver] = 1;
+	hd.bd->hb->p[wpawn] = 2;
+	hd.bd->hb->p[wknight] = 1;
+	hd.bd->hb->p[bpawn] = 5;
+	hd.bd->hb->p[bsilver] = 1;
 	//knightのテスト
 	int* ml = NULL;
 	ml = generate_lns_moves(&hd, ml, knight,all_possible(&hd, us));
@@ -674,8 +674,8 @@ void test_generate_lns_moves(void) {
 	new_board(&hd);
 	set_board(&hd, sfen);
 	us = hd.bd->turn;
-	hd.bd->hb[wpawn] = 5;
-	hd.bd->hb[bpawn] = 5;
+	hd.bd->hb->p[wpawn] = 5;
+	hd.bd->hb->p[bpawn] = 5;
 	//knightのテスト
 	ml = generate_lns_moves(&hd, ml, knight, all_possible(&hd, us));
 	for (int i = 0; i < 64; i++) {
@@ -833,10 +833,10 @@ void test_generate_pawn_moves(void) {
 	new_board(&hd);
 	set_board(&hd, sfen);
 	int us = hd.bd->turn;
-	hd.bd->hb[wpawn] = 2;
-	hd.bd->hb[wknight] = 1;
-	hd.bd->hb[bpawn] = 5;
-	hd.bd->hb[bsilver] = 1;
+	hd.bd->hb->p[wpawn] = 2;
+	hd.bd->hb->p[wknight] = 1;
+	hd.bd->hb->p[bpawn] = 5;
+	hd.bd->hb->p[bsilver] = 1;
 	char* correct[64];
 	for (int i = 0; i < 64; i++) {
 		correct[i] = NULL;

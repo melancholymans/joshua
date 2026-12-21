@@ -233,8 +233,8 @@ void set_board(usi_handler_t* hd, char* sfen) {
 	for (int sq = 0; sq < 81; sq++) {
 		b->mb[sq] = empty;
 	}
-	for (int pt = 0; pt < 25; pt++) {
-		b->hb[pt] = 0;
+	for (int pc = 0; pc < 32; pc++) {
+		b->hb->p[pc] = 0;
 	}
 	b->king_square[black] = 0;
 	b->king_square[white] = 0;
@@ -308,7 +308,7 @@ void do_move(usi_handler_t* hd, const int move, StateInfo_t* newSt,_Bool gc) {
 	move_chop(move, &to, &from, &pmoto, &morh, &piece, &cap);
 	move_to_usi(move, hd->st->debug);		//debug
 	if (morh) {	//‘ÅŽè
-		bd->hb[from]--;		//‘Å‚ÂŽè‚ÌŽž‚Í‹î”Ô‚Ífrom‚É“ü‚é
+		bd->hb->p[from]--;		//‘Å‚ÂŽè‚ÌŽž‚Í‹î”Ô‚Ífrom‚É“ü‚é
 		bd->mb[to] = from;
 		bd->bytype_bb[piece_to_piecetype(from)].m = _mm_or_si128(bd->bytype_bb[piece_to_piecetype(from)].m, sq_mask[to].m);
 		bd->bytype_bb[ALL_PIECE].m = _mm_or_si128(bd->bytype_bb[ALL_PIECE].m, sq_mask[to].m);
@@ -329,7 +329,7 @@ void do_move(usi_handler_t* hd, const int move, StateInfo_t* newSt,_Bool gc) {
 			bd->bytype_bb[piece_to_piecetype(cap)].m = _mm_xor_si128(bd->bytype_bb[piece_to_piecetype(cap)].m, sq_mask[to].m);
 			bd->bycolor_bb[them].m = _mm_xor_si128(bd->bycolor_bb[them].m, sq_mask[to].m);
 			hd->st->captured_piece = cap;
-			bd->hb[hand_to_cap]++;
+			bd->hb->p[hand_to_cap]++;
 		}
 		else {	//‹î‚ðŽæ‚ç‚È‚¢Žè
 			hd->st->captured_piece = empty;
@@ -374,7 +374,7 @@ void undo_move(usi_handler_t* hd, const int move) {
 		bd->bytype_bb[ALL_PIECE].m = _mm_xor_si128(bd->bytype_bb[ALL_PIECE].m, sq_mask[to].m);
 		bd->bytype_bb[piece_to_piecetype(from)].m = _mm_xor_si128(bd->bytype_bb[piece_to_piecetype(from)].m, sq_mask[to].m);
 		bd->bycolor_bb[us].m = _mm_xor_si128(bd->bycolor_bb[us].m, sq_mask[to].m);
-		bd->hb[from]++;			//‹î” ‚ðŒ³‚É–ß‚·
+		bd->hb->p[from]++;			//‹î” ‚ðŒ³‚É–ß‚·
 	}
 	else {
 		bd->bytype_bb[ALL_PIECE].m = _mm_xor_si128(bd->bytype_bb[ALL_PIECE].m, sq_mask[to].m);
@@ -386,7 +386,7 @@ void undo_move(usi_handler_t* hd, const int move) {
 			bd->bytype_bb[piece_to_piecetype(cap)].m = _mm_or_si128(bd->bytype_bb[piece_to_piecetype(cap)].m, sq_mask[to].m);
 			bd->bycolor_bb[them].m = _mm_or_si128(bd->bycolor_bb[them].m, sq_mask[to].m);
 			cap = strip_pmoto(cap) ^ 0x10;	//‚±‚±‚Å¬î•ñ‚ðœ‹ŽAƒJƒ‰[‚ð“G‘¤‚É‡‚í‚¹‚Ä‹î‘ä‚ÉÚ‚¹‚é
-			bd->hb[cap]--;
+			bd->hb->p[cap]--;
 		}
 		else {
 			bd->mb[to] = empty;
