@@ -883,6 +883,37 @@ void test_generate_pawn_moves(void) {
 	}
 }
 
+void test_pawn_drop_mask(void) {
+	bitboard pawns = set_bitboard(0x402000040001020, 0x2040);
+	bitboard bb = pawn_drop_mask(black, pawns);
+	TEST_ASSERT_TRUE(is_biton(sq5b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5d, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3d, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3i, bb));
+	pawns = set_bitboard(0x200800020200820, 0x1020);
+	bb = pawn_drop_mask(black, pawns);
+	TEST_ASSERT_TRUE(is_biton(sq5a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5d, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5h, bb));
+}
+
 void test_attacks_from(void) {
 	/*
 	   9  8  7  6  5  4  3  2  1

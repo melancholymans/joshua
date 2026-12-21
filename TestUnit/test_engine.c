@@ -58,6 +58,24 @@ void test_handbitboard(void) {
 	printf("h[1]%d\n", hb.h[1].m128i_i8[gold]);
 	bitboard left = set_bitboard(0x4020100804020100, 0x0000000000020100);
 	print_bitboard(left, __func__);
+	//black
+	bitboard pawns = set_bitboard(0x402000040001020, 0x2040);
+	print_bitboard(pawns, __func__);
+	bitboard t;
+	t.m	= _mm_sub_epi64(left.m,pawns.m);
+	print_bitboard(t, __func__);
+	t.m = _mm_srli_epi64(_mm_and_si128(t.m, left.m),7);
+	bitboard s;
+	s.m = _mm_xor_si128(left.m, _mm_sub_epi64(left.m , t.m));
+	print_bitboard(s, __func__);
+	//white
+	pawns = set_bitboard(0x200800020200820, 0x1020);
+	print_bitboard(pawns, __func__);
+	t.m = _mm_sub_epi64(left.m, pawns.m);
+	print_bitboard(t, __func__);
+	t.m = _mm_srli_epi64(_mm_and_si128(t.m, left.m), 8);
+	s.m = _mm_andnot_si128(left.m, _mm_sub_epi64(left.m, t.m));
+	print_bitboard(s, __func__);
 }
 
 void test_move_chop(void) {

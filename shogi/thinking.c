@@ -336,6 +336,77 @@ int* generate_ghdk_moves(usi_handler_t* hd, int* ml, bitboard target) {
 	return ml;
 }
 
+//2•à‚É‚È‚ç‚È‚¢‹Ø‚ª‚P‚É‚È‚Á‚Ä‚¢‚ébitboard‚ğ•Ô‚·Bˆø”‚Ìpawns‚Íè”Ô‘¤‚É•à‚ÌˆÊ’ubitboard
+bitboard pawn_drop_mask(int c,bitboard pawns) {
+/*
+rank = rank_mask[rank9]
+bitboard pawns = set_bitboard(0x402000040001020, 0x2040);
+	9  8  7  6  5  4  3  2  1	5‹Ø‚Æ‚R‹Ø‚ª‹ó‚¢‚Ä‚¢‚é(•à‚©‘Å‚Ä‚é)
+a   .  .  .  .  .  .  .  .  .
+b   .  .  .  .  .  .  .  .  .
+c   .  .  .  .  .  .  .  .  .
+d   .  .  .  .  .  X  .  X  .
+e   X  .  X  X  .  .  .  .  .
+f   .  .  .  .  .  .  .  .  X
+g   .  X  .  .  .  .  .  .  .
+h   .  .  .  .  .  .  .  .  .
+i   .  .  .  .  .  .  .  .  .
+bitboard t.m = _mm_sub_epi64(rank.m,pawns.m);
+t.m = _mm_srli_epi64(_mm_and_si128(t.m, left.m),7);
+s.m = _mm_xor_si128(left.m, _mm_sub_epi64(left.m , t.m));
+‚±‚Ìs‚ªblack‘¤‚Ì“š‚¦‚Æ‚È‚é
+	9  8  7  6  5  4  3  2  1 ‚T‹Ø‚Æ3‹Ø‚É1’i–Ú‚ğœ‚¢‚Ä‚P‚ª—§‚Á‚Ä‚¢‚é
+a   .  .  .  .  .  .  .  .  .
+b   .  .  .  .  X  .  X  .  .
+c   .  .  .  .  X  .  X  .  .
+d   .  .  .  .  X  .  X  .  .
+e   .  .  .  .  X  .  X  .  .
+f   .  .  .  .  X  .  X  .  .
+g   .  .  .  .  X  .  X  .  .
+h   .  .  .  .  X  .  X  .  .
+i   .  .  .  .  X  .  X  .  .
+Ÿ‚Éwhite‘¤‚Í­‚µˆá‚¤‚ªè‡‚Í“¯‚¶
+pawns = set_bitboard(0x200800020200820, 0x1020);
+	9  8  7  6  5  4  3  2  1	5‹Ø‚¾‚¯‹ó‚¢‚Ä‚¢‚é
+a   .  .  .  .  .  .  .  .  .
+b   .  .  .  .  .  .  .  .  .
+c   .  .  .  X  .  X  .  X  .
+d   X  .  X  .  .  .  X  .  .
+e   .  .  .  .  .  .  .  .  .
+f   .  X  .  .  .  .  .  .  X
+g   .  .  .  .  .  .  .  .  .
+h   .  .  .  .  .  .  .  .  .
+i   .  .  .  .  .  .  .  .  .
+t.m = _mm_sub_epi64(left.m, pawns.m);
+t.m = _mm_srli_epi64(_mm_and_si128(t.m, left.m), 8);
+s.m = _mm_andnot_si128(left.m, _mm_sub_epi64(left.m, t.m));
+‚±‚Ìs‚ªwhite‘¤‚Ì“š‚¦‚Æ‚È‚é
+	9  8  7  6  5  4  3  2  1 5‹Ø‚É‚P‚ª—§‚Á‚Ä‚¢‚éA9’i‚Íœ‚¢‚Ä‚¢‚é
+a   .  .  .  .  X  .  .  .  .
+b   .  .  .  .  X  .  .  .  .
+c   .  .  .  .  X  .  .  .  .
+d   .  .  .  .  X  .  .  .  .
+e   .  .  .  .  X  .  .  .  .
+f   .  .  .  .  X  .  .  .  .
+g   .  .  .  .  X  .  .  .  .
+h   .  .  .  .  X  .  .  .  .
+i   .  .  .  .  .  .  .  .  .
+*/
+	bitboard rank = rank_mask[rank9];
+	bitboard s,t;
+	t.m = _mm_sub_epi64(rank.m, pawns.m);
+	if (c == black) {
+		t.m = _mm_srli_epi64(_mm_and_si128(t.m, rank.m), 7);
+		s.m = _mm_xor_si128(rank.m, _mm_sub_epi64(rank.m, t.m));
+		return s;
+	}
+	else {
+		t.m = _mm_srli_epi64(_mm_and_si128(t.m, rank.m), 8);
+		s.m = _mm_andnot_si128(rank.m, _mm_sub_epi64(rank.m, t.m));
+		return s;
+	}
+}
+
 //‹î‘Å‚¿‚Ìw‚µè¶¬
 int* generate_drop_moves(usi_handler_t* hd, int* ml, bitboard target) {
 	board_t* bd = hd->bd;
