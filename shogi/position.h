@@ -317,6 +317,7 @@ _Bool gives_check(usi_handler_t* hd,int move);
 bitboard attacks_to(usi_handler_t* hd, const int sq);
 bitboard checkers(usi_handler_t* hd);
 _Bool is_check(usi_handler_t* hd);
+_Bool legal_drop(int to);
 void print_board(usi_handler_t* hd);
 
 //‹î”Ô‚ğ‹îí‚É•ÏŠ·,inlineŠÖ”

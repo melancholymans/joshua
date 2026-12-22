@@ -570,9 +570,10 @@ _Bool is_check(usi_handler_t* hd) {
 	return true;
 }
 
-/*bitboard piece_to_bitboard(const int pc, const board_t* b) {
-	return b->bytype_bb[pc];
-}*/
+//打手の合法性をチエックする。合法であればtrue、現時点では実装は複雑そうなので単純にfalseを返すだけにする(TODO)
+_Bool legal_drop(int to) {
+	return false;
+}
 
 void print_board(usi_handler_t* hd) {
 	char rstr[] = "abcdefghi";

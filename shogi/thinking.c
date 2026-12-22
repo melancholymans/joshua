@@ -407,19 +407,45 @@ i   .  .  .  .  .  .  .  .  .
 	}
 }
 
-//駒打ちの指し手生成
+//駒打ちの指し手生成,渡されるtargetには空き座標の位置bitboardが渡されている
 int* generate_drop_moves(usi_handler_t* hd, int* ml, bitboard target) {
 	board_t* bd = hd->bd;
 	int us = bd->turn;
 	int them = opposite_color(us);
+	int ksq = bd->king_square[them];
 	int mv;
+	bitboard target2;
+	//駒台に駒がなければそのまま帰る
 	if (!_mm_testz_si128(bd->hb->h[us], all_one_mask.m)) {
 		return ml;
 	}
 	//pawnを打つ手
-	if (bd->hb->h[us].m128i_i8[pawn]) {
-		bitboard target2 = target;
+		//２歩を避けて歩が打てる座標をtarget2に設定する
+	if (bd->hb->h[us].m128i_i8[pawn]>0) {
+		bitboard pawns;
+		pawns.m = _mm_and_si128(bd->bytype_bb[pawn].m, bd->bycolor_bb[us].m);
+		target2.m = _mm_and_si128(target.m,pawn_drop_mask(us,pawns).m);
 	}
+		//打歩詰めの回避,peにはpawnで王手が可能な位置bitboardが入る。打歩詰めならtarget2からその座標は除去する
+	bitboard pe = pawn_attack_mask[them][ksq];
+	if (!_mm_testz_si128(_mm_and_si128(pe.m, target2.m), all_one_mask.m)) {
+		int to = first_one_from_nodelete(pe);
+		if (!legal_drop(to)) {
+			target2.m = _mm_xor_si128(target2.m, pe.m);
+		}
+	}
+	for (; !(_mm_testz_si128(target2.m, all_one_mask.m));) {
+		int to = first_one_from(&target2);
+		if (us == black) {
+			mv = 1 << 15 | bpawn << 7 | to;
+		}
+		else {
+			mv = 1 << 15 | wpawn << 7 | to;
+		}
+		arrput(ml, mv);
+	}
+	//pawn以外の打つ手
+
 	return ml;
 }
 

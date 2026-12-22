@@ -445,7 +445,7 @@ void new_silver_attack_mask(void) {
 	}
 }
 
-// 渡されたbitBoardを0から80までスキャンして最初bitが立っていたindexを返す
+// 渡されたbitBoardを0から80までスキャンして最初bitが立っていたindexを返す,ただしそのbitは削除しない
 int first_one_from_nodelete(bitboard bb) {
 	unsigned long sq;
 	if (bb.p[0] != 0) {
