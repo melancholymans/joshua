@@ -445,10 +445,80 @@ int* generate_drop_moves(usi_handler_t* hd, int* ml, bitboard target) {
 		arrput(ml, mv);
 	}
 	//pawn以外の打つ手
-
+	int drop_piece[8];
+	int r1, r2;
+	int to;
+	if (us == black) {
+		r1 = rank1;
+		r2 = rank2;
+	}
+	else {
+		r1 = rank9;
+		r2 = rank8;
+	}
+	for (int hp = lance; hp <= gold; hp++) {
+		drop_piece[hp] = (1 << 15) | (us ? hp + 16 : hp) << 7;
+	}
+	if (us == black) {
+		for (; !(_mm_testz_si128(target.m, all_one_mask.m));) {
+			to = first_one_from(&target);
+			if ((bd->hb->h[us].m128i_i8[lance] > 0) && (set_rank(to) > r1)) {
+				mv = drop_piece[lance] + to;
+				arrput(ml, mv);
+			}
+			if ((bd->hb->h[us].m128i_i8[knight] > 0) && (set_rank(to) > r2)) {
+				mv = drop_piece[knight] + to;
+				arrput(ml, mv);
+			}
+			if (bd->hb->h[us].m128i_i8[silver] > 0) {
+				mv = drop_piece[silver] + to;
+				arrput(ml, mv);
+			}
+			if (bd->hb->h[us].m128i_i8[bishop] > 0) {
+				mv = drop_piece[bishop] + to;
+				arrput(ml, mv);
+			}
+			if (bd->hb->h[us].m128i_i8[rook] > 0) {
+				mv = drop_piece[rook] + to;
+				arrput(ml, mv);
+			}
+			if (bd->hb->h[us].m128i_i8[gold] > 0) {
+				mv = drop_piece[gold] + to;
+				arrput(ml, mv);
+			}
+		}
+	}
+	else {
+		for (; !(_mm_testz_si128(target.m, all_one_mask.m));) {
+			to = first_one_from(&target);
+			if ((bd->hb->h[us].m128i_i8[lance] > 0) && (set_rank(to) < r1)) {
+				mv = drop_piece[lance] + to;
+				arrput(ml, mv);
+			}
+			if ((bd->hb->h[us].m128i_i8[knight] > 0) && (set_rank(to) < r2)) {
+				mv = drop_piece[knight] + to;
+				arrput(ml, mv);
+			}
+			if (bd->hb->h[us].m128i_i8[silver] > 0) {
+				mv = drop_piece[silver] + to;
+				arrput(ml, mv);
+			}
+			if (bd->hb->h[us].m128i_i8[bishop] > 0) {
+				mv = drop_piece[bishop] + to;
+				arrput(ml, mv);
+			}
+			if (bd->hb->h[us].m128i_i8[rook] > 0) {
+				mv = drop_piece[rook] + to;
+				arrput(ml, mv);
+			}
+			if (bd->hb->h[us].m128i_i8[gold] > 0) {
+				mv = drop_piece[gold] + to;
+				arrput(ml, mv);
+			}
+		}
+	}
 	return ml;
 }
-
 
 //ダミー(TODO)
 void gen_checks_moves(usi_handler_t* hd, int* ml) {
