@@ -48,7 +48,7 @@ void move_picker(usi_handler_t* hd, move_list_t* pml, int gen_type) {
 	}
 }
 
-//ダミー(TODO)
+//一般的な指し手生成
 void gen_general(usi_handler_t* hd, move_list_t* pml) {
 	board_t* bd = hd->bd;
 	int us = bd->turn;
@@ -80,16 +80,8 @@ void gen_general(usi_handler_t* hd, move_list_t* pml) {
 	ml = generate_lns_moves(hd, ml, lance, target);
 	ml = generate_lns_moves(hd, ml, knight, target);
 	ml = generate_lns_moves(hd, ml, silver, target);
-	//ml = generate_piece_moves(hd, ml, rook, target);
-	//ml = generate_piece_moves(hd, ml, bishop, target);
-	//ml = generate_piece_moves(hd,  ml, gold, target);
-	//ml = generate_piece_moves(hd,  ml, king, target);
-	//ml = generate_piece_moves(hd,  ml, propawn, target);
-	//ml = generate_piece_moves(hd,  ml, prolance, target);
-	//ml = generate_piece_moves(hd,  ml, proknight, target);
-	//ml = generate_piece_moves(hd,  ml, prosilver, target);
-	//ml = generate_piece_moves(hd,  ml, horse, target);
-	//ml = generate_piece_moves(hd,  ml, dragon, target);
+	ml = generate_br_moves(hd, ml, target);
+	ml = generate_ghdk_moves(hd, ml, target);
 	//駒打ちによる指し手
 	if (target_type == quiets || target_type == quiets_pro_minus || target_type == non_evasions) {
 		ml = generate_drop_moves(hd, ml, empties(hd));
@@ -416,7 +408,7 @@ int* generate_drop_moves(usi_handler_t* hd, int* ml, bitboard target) {
 	int mv;
 	bitboard target2;
 	//駒台に駒がなければそのまま帰る
-	if (!_mm_testz_si128(bd->hb->h[us], all_one_mask.m)) {
+	if (_mm_testz_si128(bd->hb->h[us], all_one_mask.m)) {
 		return ml;
 	}
 	//pawnを打つ手

@@ -592,11 +592,11 @@ void print_board(usi_handler_t* hd) {
 		printf("\n");
 	}
 	for (int pc = bpawn; pc <= bgold; pc++) {
-		printf("%c:%d ", piece_symbol[pc], hd->bd->hb[pc]);
+		printf("%c:%d ", piece_symbol[pc], hd->bd->hb->p[pc]);
 	}
 	printf("\n");
 	for (int pc = wpawn; pc <= wgold; pc++) {
-		printf("%c:%d ", piece_symbol[pc], hd->bd->hb[pc]);
+		printf("%c:%d ", piece_symbol[pc], hd->bd->hb->p[pc]);
 	}
 	printf("\n");
 	printf("a:ppawn c:plance v:knight i:psilver h:horse d:dragon\n");
