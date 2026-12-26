@@ -83,9 +83,10 @@ void gen_general(usi_handler_t* hd, move_list_t* pml) {
 	ml = generate_br_moves(hd, ml, target);
 	ml = generate_ghdk_moves(hd, ml, target);
 	//駒打ちによる指し手
-	if (target_type == quiets || target_type == quiets_pro_minus || target_type == non_evasions) {
+	if (target_type == quiets || target_type == quiets_pro_minus || target_type == non_evasions || target_type == all_target) {
 		ml = generate_drop_moves(hd, ml, empties(hd));
 	}
+	pml->mv = ml;
 	return;
 }
 
@@ -418,7 +419,7 @@ int* generate_drop_moves(usi_handler_t* hd, int* ml, bitboard target) {
 		pawns.m = _mm_and_si128(bd->bytype_bb[pawn].m, bd->bycolor_bb[us].m);
 		target2.m = _mm_and_si128(target.m,pawn_drop_mask(us,pawns).m);
 	}
-		//打歩詰めの回避,peにはpawnで王手が可能な位置bitboardが入る。打歩詰めならtarget2からその座標は除去する
+		//打歩詰めの回避,peにはpawnで王手が可能な位置bitboardが入る。打歩詰めならtarget2からその座標は除去する(TODO ただしこのままだと王頭に歩を打っただけで打ち歩詰めと判定してしまう、改良が必要)
 	bitboard pe = pawn_attack_mask[them][ksq];
 	if (!_mm_testz_si128(_mm_and_si128(pe.m, target2.m), all_one_mask.m)) {
 		int to = first_one_from_nodelete(pe);

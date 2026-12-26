@@ -21,6 +21,7 @@ typedef struct {
 	int* mv;
 }move_list_t;
 
+move_list_t* new_move_list();
 int do_thinking(usi_handler_t* hd);
 void move_picker(usi_handler_t* hd, move_list_t* pml, int gen_type);
 void gen_general(usi_handler_t* hd, move_list_t* pml);

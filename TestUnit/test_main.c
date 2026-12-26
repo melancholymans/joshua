@@ -22,6 +22,7 @@ void test_thinking() {
 	test_generate_ghdk_moves();
 	test_pawn_drop_mask();
 	test_generate_drop_moves();
+	test_gen_general();
 	test_attacks_from();
 	test_canmove_without_promotion();
 	test_can_promote();
