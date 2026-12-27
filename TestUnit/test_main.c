@@ -23,6 +23,7 @@ void test_thinking() {
 	test_pawn_drop_mask();
 	test_generate_drop_moves();
 	test_gen_general();
+	test_gen_evasion_moves();
 	test_attacks_from();
 	test_canmove_without_promotion();
 	test_can_promote();

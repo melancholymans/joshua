@@ -518,11 +518,30 @@ void gen_checks_moves(usi_handler_t* hd, int* ml) {
 	return ml;
 }
 
-//ダミー(TODO)
-void gen_evasion_moves(usi_handler_t* hd, int* ml) {
+
+//手番側に王手がかかっているときに、王手を回避する手を生成する。生成できなければ詰みとなる。
+int* gen_evasion_moves(usi_handler_t* hd, int* ml) {
+	int us = hd->bd->turn;
+	//王手をかけている駒の利きbitboardの初期化
+	bitboard attacks_bb = all_zero_mask;
+	//現局面で王手をかけている駒の位置bitboard
+	bitboard checker_bb = hd->st->checkersBB;
+	//王手をかけている駒の数を数える、カウンター
+	int checkers_cnt = 0;
+	//王手をかけられている王の座標
+	int ksq = hd->bd->king_square[us];
+	//王手をかけられているkingを全駒位置bitboardから消す
+	bitboard occ;
+	occ.m = _mm_xor_si128(hd->bd->bytype_bb[ALL_PIECE].m, sq_mask[ksq].m);
+	//王手をかけている駒の座標
+	int csq;
+	do {
+		checkers_cnt++;
+		csq = first_one_from(&checkers);
+
+	} while (checkers);
 	return ml;
 }
-
 
 //駒がない座標を1にして返す
 bitboard empties(usi_handler_t* hd) {

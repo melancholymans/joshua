@@ -488,6 +488,13 @@ void new_pawn_attack_mask(void) {
 	}
 }
 
+//À•Wsq‚É‹î”Ôpc‚ð’u‚¢‚½Žž‚Ì—˜‚«bitboard‚ð•Ô‚·
+bitboard effects_from(int pc, int sq, bitboard occ) {
+	switch (pc) {
+	case bpawn: return pawn_attack_mask[black][sq];
+	}
+}
+
 //”òAŠp‚Ì—˜‚«‚ÌŠÔ‚É‚ ‚ébitboard‚ð‚©‚¦‚·
 // sq1 x x x x x sq2 (sq1,sq2‚Ìbit‚Í•Ô‚³‚È‚¢) =>direct_cross
 // sq1  => direct_cross 

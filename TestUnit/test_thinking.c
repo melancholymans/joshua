@@ -1695,7 +1695,7 @@ void test_gen_general(void) {
 	strcpy_s(sfen, sfen_str_max, "lR1B3nl/2gp5/ngk1+BspPp/1s2p2p1/p4S3/1Pp6/P5P1P/LGG6/KN5NL b - 1");
 	new_board(&hd);
 	set_board(&hd, sfen);
-	print_board(&hd);
+	//print_board(&hd);
 	int us = hd.bd->turn;
 	hd.bd->hb->p[wpawn] = 5;
 	hd.bd->hb->p[wsilver] = 1;
@@ -1937,6 +1937,31 @@ void test_gen_general(void) {
 	}
 }
 
+void test_gen_evasion_moves(void) {
+//test_do_move_問題1
+//	 9  8  7  6  5  4  3  2  1
+//a  l  n  .  .  ..b  n  l
+//b  .  r  s.g.g  k  .
+//c  p  p  p  p  ..s  p  .
+//d.b  .  ..p  .  .  .
+//e  P  .  .  .  ..p.p
+//f  ..P.p  ..P  .
+//g  L  P.P.P  P.P
+//h  ..S  ..K  G.R
+//i.N.G  ..S  N  L
+//P : 0 L : 0 N : 0 S : 0 B : 0 R : 0 G : 0
+//p : 1 l : 0 n : 0 s : 0 b : 0 r : 0 g : 0
+	usi_handler_t hd = new_usi_handler(stdout);
+	char sfen[sfen_str_max];
+	sfen[0] = '\0';
+	//平手、先手開始、36手まで
+	strcpy_s(sfen, sizeof(sfen), "position sfen lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1 moves 2h1h 3a4b 3i2h 7a7b 9g9f 6a5b 5g5f 3c3d 5i4h 4b3c 7i7h 5a4b 9i9h 4b3b 2g2f 2b3a 9h9g 3b2b 9f9e 4a3b 4h5h 1c1d 5h4h 1d1e 5f5e 3d3e 5e5d 5c5d 4i3h 5d5e 7g7f 5e5f 8h4d 4c4d 2h3i B*8d");
+	new_board(&hd);
+	handle(&hd, sfen);
+	print_board(&hd);
+	int* ml = NULL;
+	gen_evasion_moves(&hd, ml);
+}
 
 void test_attacks_from(void) {
 	/*
