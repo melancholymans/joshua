@@ -1940,15 +1940,15 @@ void test_gen_general(void) {
 void test_gen_evasion_moves(void) {
 //test_do_move_–â‘è1
 //	 9  8  7  6  5  4  3  2  1
-//a  l  n  .  .  ..b  n  l
-//b  .  r  s.g.g  k  .
-//c  p  p  p  p  ..s  p  .
-//d.b  .  ..p  .  .  .
-//e  P  .  .  .  ..p.p
-//f  ..P.p  ..P  .
-//g  L  P.P.P  P.P
-//h  ..S  ..K  G.R
-//i.N.G  ..S  N  L
+//a  l  n  .  .  .  .  b  n  l
+//b  .  r  s  .  g  .  g  k  .
+//c  p  p  p  p  .  .  s  p  .
+//d  .  b  .  .  .  p  .  .  .
+//e  P  .  .  .  .  .  p  .  p
+//f  .  .  P  .  p  .  .  P  .
+//g  L  P  .  P  .  P  P  .  P
+//h  .  .  S  .  .  K  G  .  R
+//i  .  N  .  G  .  .  S  N  L
 //P : 0 L : 0 N : 0 S : 0 B : 0 R : 0 G : 0
 //p : 1 l : 0 n : 0 s : 0 b : 0 r : 0 g : 0
 	usi_handler_t hd = new_usi_handler(stdout);

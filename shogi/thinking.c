@@ -521,6 +521,18 @@ void gen_checks_moves(usi_handler_t* hd, int* ml) {
 
 //手番側に王手がかかっているときに、王手を回避する手を生成する。生成できなければ詰みとなる。
 int* gen_evasion_moves(usi_handler_t* hd, int* ml) {
+	/*
+	occから自王の位置bitを消す理由
+	ksqは自王の座標、sqが王手をかけている駒、ここではrookとする。|は盤の終わり
+
+	sq      ksq　　　　|
+	通常sqからksqに利きが利いて王手がかかっているというのは
+	sq x x x ksq       |
+	となる。ここでksqの右側に利きbitがないのでksqは右に回避すればよいと誤判定する
+	そこでksqのbitを消してやるとsqからの利きbitは次のようになる
+	sq x x x x x x x x |
+	これでksqは右側に回避してはいけないことが判定できる
+	*/
 	int us = hd->bd->turn;
 	//王手をかけている駒の利きbitboardの初期化
 	bitboard attacks_bb = all_zero_mask;
@@ -534,13 +546,13 @@ int* gen_evasion_moves(usi_handler_t* hd, int* ml) {
 	bitboard occ;
 	occ.m = _mm_xor_si128(hd->bd->bytype_bb[ALL_PIECE].m, sq_mask[ksq].m);
 	//王手をかけている駒の座標
-	int csq;
+	/*int csq;
 	do {
 		checkers_cnt++;
-		csq = first_one_from(&checkers);
+		csq = first_one_from(&checkers);	//ここ引数が違う
 
 	} while (checkers);
-	return ml;
+	return ml;*/
 }
 
 //駒がない座標を1にして返す

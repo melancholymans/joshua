@@ -489,9 +489,38 @@ void new_pawn_attack_mask(void) {
 }
 
 //À•Wsq‚É‹î”Ôpc‚ğ’u‚¢‚½‚Ì—˜‚«bitboard‚ğ•Ô‚·
-bitboard effects_from(int pc, int sq, bitboard occ) {
+bitboard attack_from(int pc, int sq, bitboard occ) {
 	switch (pc) {
 	case bpawn: return pawn_attack_mask[black][sq];
+	case blance: return lance_attack(black, sq, occ);
+	case bknight: return knight_attack_mask[black][sq];
+	case bsilver: return silver_attack_mask[black][sq];
+	case bbishop: return bishop_attack(sq, occ);
+	case brook: return rook_attack(sq, occ);
+	case bgold:
+	case bpropawn:
+	case bprolance:
+	case bproknight:
+	case bprosilver:
+		return gold_attack_mask[black][sq];
+	case bking: return king_attack_mask[sq];
+	case bhorse: return horse_attack(sq, occ);
+	case bdragon: return dragon_attack(sq, occ);
+	case wpawn: return pawn_attack_mask[white][sq];
+	case wlance: return lance_attack(white, sq, occ);
+	case wknight: return knight_attack_mask[white][sq];
+	case wsilver: return silver_attack_mask[white][sq];
+	case wbishop: return bishop_attack(sq, occ);
+	case wrook: return rook_attack(sq, occ);
+	case wgold:
+	case wpropawn:
+	case wprolance:
+	case wproknight:
+	case wprosilver:
+		return gold_attack_mask[white][sq];
+	case wking: return king_attack_mask[sq];
+	case whorse: return horse_attack(sq, occ);
+	case wdragon: return dragon_attack(sq, occ);
 	}
 }
 

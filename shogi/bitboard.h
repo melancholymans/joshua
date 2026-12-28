@@ -63,6 +63,7 @@ bitboard bishop_attack(const int sq, const bitboard occ);
 bitboard horse_attack(const int sq, const bitboard occ);
 bitboard rook_attack(const int sq, const bitboard occ);
 bitboard dragon_attack(const int sq, const bitboard occ);
+bitboard attack_from(int pc, int sq, bitboard occ);
 void new_king_attack_mask(void);
 void new_gold_attack_mask(void);
 void new_silver_attack_mask(void);

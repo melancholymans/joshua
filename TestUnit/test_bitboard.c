@@ -2,9 +2,10 @@
 #include "../shogi/init.h"
 #include "../shogi/bitboard.h"
 #include "../shogi/position.h"
+#include "../shogi/usi.h"
 #include "test_bitboard.h"
 
-void test_new_sq_mask() {
+void test_new_sq_mask(void) {
 	bitboard bb;
 	bb.p[0] = 0x298060C0A1121B45;	// 0x282d026660282000
 	bb.p[1] = 0x3abad;				// 0x28b5b
@@ -45,7 +46,7 @@ void test_new_sq_mask() {
 	//print_bitboard(bb, __func__);
 }
 
-void test_new_file_mask() {
+void test_new_file_mask(void) {
 	int f = file1;
 	for(int r = 0; r < 9; r++) {
 		int sq = set_square(f, r);
@@ -120,7 +121,7 @@ void test_new_file_mask() {
 	//print_bitboard(file_mask[f], __func__);
 }
 
-void test_new_rank_mask() {
+void test_new_rank_mask(void) {
 	int r = rank1;
 	for (int f = 0; f < 9; f++) {
 		int sq = set_square(f, r);
@@ -195,18 +196,18 @@ void test_new_rank_mask() {
 	//print_bitboard(rank_mask[r], __func__);
 }
 
-void test_new_all_one_mask() {
+void test_new_all_one_mask(void) {
 	TEST_ASSERT_EQUAL_INT(7 * 9, _mm_popcnt_u64(all_one_mask.p[0]));
 	TEST_ASSERT_EQUAL_INT(2 * 9, _mm_popcnt_u64(all_one_mask.p[1]));
 	//print_bitboard(all_one_mask, __func__);
 }
 
-void test_new_all_zero_mask() {
+void test_new_all_zero_mask(void) {
 	TEST_ASSERT_EQUAL_INT(0, _mm_popcnt_u64(all_zero_mask.p[0]));
 	TEST_ASSERT_EQUAL_INT(0, _mm_popcnt_u64(all_zero_mask.p[1]));
 }
 
-void test_new_in_front_mask() {
+void test_new_in_front_mask(void) {
 	int color = black;
 	int rank = rank1;
 	TEST_ASSERT_EQUAL_INT(0, _mm_popcnt_u64(in_front_mask[color][rank].p[0]));
@@ -392,7 +393,7 @@ void test_new_in_front_mask() {
 	//print_bitboard(in_front_mask[color][rank], __func__);
 }
 
-void test_new_enemy_mask() {
+void test_new_enemy_mask(void) {
 	int color = black;
 	for (int r = rank1; r <= rank3; r++) {
 		for (int f = 0; f < 9; f++) {
@@ -416,7 +417,7 @@ void test_new_enemy_mask() {
 	//print_bitboard(enemy_mask[color], __func__);
 }
 
-void test_set_biton() {
+void test_set_biton(void) {
 	bitboard bb = all_zero_mask;
 	set_biton(sq9a, &bb);
 	set_biton(sq9i, &bb);
@@ -438,7 +439,7 @@ void test_set_bitboard(void) {
 	//print_bitboard(bb, __func__);
 }
 
-void test_first_one_from() {
+void test_first_one_from(void) {
 	bitboard bb = set_bitboard(0x298060C0A1121B45, 0x3abad);
 	TEST_ASSERT_EQUAL_INT(0,first_one_from(&bb));
 	TEST_ASSERT_EQUAL_HEX64(0x298060C0A1121B44, bb.p[0]);	//bbから最初の1bitを0にした値が返ることを確認
@@ -449,7 +450,7 @@ void test_first_one_from() {
 	TEST_ASSERT_EQUAL_HEX64(0x28b5b, bb.p[1]);
 }
 
-void test_lance_block_mask() {
+void test_lance_block_mask(void) {
 	bitboard bb = lance_block_mask(sq9a);
 	TEST_ASSERT_EQUAL_HEX64(0x00, bb.p[0]);
 	TEST_ASSERT_EQUAL_HEX64(0x1fc00, bb.p[1]);
@@ -488,7 +489,7 @@ void test_lance_block_mask() {
 	//print_bitboard(bb, __func__);
 }
 
-void test_index_to_occupied() {
+void test_index_to_occupied(void) {
 	int sq = sq5e;
 	bitboard lbm = lance_block_mask(sq);
 	bitboard occ = index_to_occupied(0, lbm);
@@ -532,7 +533,7 @@ void test_index_to_occupied() {
 	//print_bitboard(occ, __func__);
 }
 
-void test_lance_attack_calc() {
+void test_lance_attack_calc(void) {
 	//black
 	//int64_t tmp[2];
 	bitboard bm = lance_block_mask(sq5a);
@@ -585,7 +586,7 @@ void test_lance_attack_calc() {
 	TEST_ASSERT_EQUAL_HEX64(0x00, bb.p[1]);
 }
 
-void test_new_lance_attack_mask() {
+void test_new_lance_attack_mask(void) {
 	bitboard bb = lance_attack_mask[black][sq5a][97];
 	TEST_ASSERT_EQUAL_HEX64(0x00, bb.p[0]);
 	TEST_ASSERT_EQUAL_HEX64(0x00, bb.p[1]);
@@ -659,7 +660,7 @@ void test_byte_reverse() {
 // low                                 0x191a1b1c1d1e1f20 0x1112131415161718
 // hight_result  = hight[1] | low[1] = 0x090a0b0c0d0e0f10 0x191a1b1c1d1e1f20
 // low_resuto    = hight[0] | low[0] = 0x0102030405060708 0x1112131415161718
-void test_unpack() {
+void test_unpack(void) {
 	bitboard hight;
 	hight.p[0] = 0x0102030405060708;
 	hight.p[1] = 0x090a0b0c0d0e0f10;
@@ -683,7 +684,7 @@ void test_unpack() {
 // 10 0000000がそれぞれ9筋8筋 7筋～1筋のoccを表現しているとして
 // 128bitの上位64bitが9,8筋、下位64bitが7筋～1筋を担当している
 // この説明間違っているので理解できたところで書き直す
-void test_decrement() {
+void test_decrement(void) {
 	bitboard hight;
 	hight.p[0] = 0x0000000000100000;
 	hight.p[1] = 0x0000000000001000;
@@ -700,7 +701,7 @@ void test_decrement() {
 }
 
 // rook_attack_rank_to_mask配列に座標を入力してテストしている
-void test_new_rook_attack_rank_to_mask() {
+void test_new_rook_attack_rank_to_mask(void) {
 	TEST_ASSERT_EQUAL_HEX64(0x0400000000000000, rook_attack_rank_to_mask[sq6e][0].p[0]);
 	TEST_ASSERT_EQUAL_HEX64(0x00, rook_attack_rank_to_mask[sq6e][0].p[1]);
 	TEST_ASSERT_EQUAL_HEX64(0x2010, rook_attack_rank_to_mask[sq6e][1].p[0]);
@@ -719,7 +720,7 @@ void test_new_rook_attack_rank_to_mask() {
 	//print_bitboard(rook_attack_rank_to_mask[sq2e][1], __func__);
 }
 
-void test_rook_attack_rank() {
+void test_rook_attack_rank(void) {
 	bitboard occ = set_bitboard(0x298060C0A1121B45, 0x3abad);
 	//print_bitboard(occ, __func__);
 
@@ -775,7 +776,7 @@ void test_rook_attack_rank() {
 // .     1
 // 最後の & 127は2段～8段だけを抽出する。抽出したパターンはlance_attack[color][sq][index]のどれかに該当する
 // blackとwhiteをor結合すればrookの縦利きになる
-void test_rook_attack_file() {
+void test_rook_attack_file(void) {
 	bitboard occ = set_bitboard(0x298060C0A1121B45, 0x3abad);
 	bitboard bb = rook_attack_file(sq5e, occ);
 	TEST_ASSERT_EQUAL_HEX64(0x1E8000000000, bb.p[0]);
@@ -793,7 +794,7 @@ void test_rook_attack_file() {
 	//print_bitboard(bb, __func__);
 }
 
-void test_new_bishop_attack_to_mask() {
+void test_new_bishop_attack_to_mask(void) {
 	int64_t tmp[4];
 	__m256i bb = bishop_attack_to_mask[sq4e][0];
 	_mm256_storeu_si256((__m256i*)tmp, bb);
@@ -809,7 +810,7 @@ void test_new_bishop_attack_to_mask() {
 	TEST_ASSERT_EQUAL_HEX64(0x8080800000000000, tmp[3]);
 }
 
-void test_unpack256() {
+void test_unpack256(void) {
 	int64_t tmp[4];
 	__m256i hi = _mm256_set_epi64x(0x14, 0x13, 0x12, 0x11);
 	__m256i lo = _mm256_set_epi64x(0x04, 0x03, 0x02, 0x01);
@@ -827,7 +828,7 @@ void test_unpack256() {
 	TEST_ASSERT_EQUAL_HEX64(0x13, tmp[3]);
 }
 
-void test_decrement256() {
+void test_decrement256(void) {
 	__m256i hi = _mm256_set_epi64x(0x1010101000000, 0x20080, 0x104104000000000, 0x202);
 	__m256i lo = _mm256_set_epi64x(0x00, 0x1004000000000000, 0x00, 0x101000000000000);
 	__m256i t1,t0;
@@ -855,7 +856,7 @@ void test_decrement256() {
 // __m256i result 256bit全域でリバースするのではなく上位128bit[255:128] 下位128bit[0:127]範囲でリバースする
 // | ----[3]---------------|--------[2]------------|---[1]-------------------|--------[0]----------] 
 // 0x21 22 23 24 25 26 27 28 29 2a 2b 2c 2d 2e 2f 30 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10
-void test_byte_reverse256() {
+void test_byte_reverse256(void) {
 	int8_t td[32] = { 0x01,0x02,0x03,0x04,0x05,0x06,0x07,0x08,0x09,0x0a,0x0b,0x0c,0x0d,0x0e,0x0f,0x10,
 					   0x21,0x22,0x23,0x24,0x25,0x26,0x27,0x28,0x29,0x2a,0x2b,0x2c,0x2d,0x2e,0x2f,0x30 };
 	__m256i bb = _mm256_loadu_si256(td);
@@ -868,7 +869,7 @@ void test_byte_reverse256() {
 	TEST_ASSERT_EQUAL_HEX64(0x2122232425262728, tmp[3]);
 }
 
-void test_merge256() {
+void test_merge256(void) {
 	//bitboard occ1 = set_bitboard(0x802008000080200, 0x10040);
 	//print_bitboard(occ1, __func__);
 	//bitboard occ2 = set_bitboard(0x202000202020, 0x00);
@@ -885,7 +886,7 @@ void test_merge256() {
 
 }
 
-void test_new_king_attack_mask() {
+void test_new_king_attack_mask(void) {
 	bitboard bb = king_attack_mask[sq4g];
 	TEST_ASSERT_EQUAL_HEX64(0xe0503800000, bb.p[0]);
 	TEST_ASSERT_EQUAL_HEX64(0x00, bb.p[1]);
@@ -900,7 +901,7 @@ void test_new_king_attack_mask() {
 	//print_bitboard(bb, __func__);
 }
 
-void test_new_gold_attack_mask() {
+void test_new_gold_attack_mask(void) {
 	int color = black;
 	bitboard bb = gold_attack_mask[color][sq4g];
 	TEST_ASSERT_EQUAL_HEX64(0x60501800000, bb.p[0]);
@@ -929,7 +930,7 @@ void test_new_gold_attack_mask() {
 	//print_bitboard(bb, __func__);
 }
 
-void test_new_silver_attack_mask() {
+void test_new_silver_attack_mask(void) {
 	int color = black;
 	bitboard bb = silver_attack_mask[color][sq4g];
 	TEST_ASSERT_EQUAL_HEX64(0xA0102800000, bb.p[0]);
@@ -958,7 +959,7 @@ void test_new_silver_attack_mask() {
 	//print_bitboard(bb, __func__);
 }
 
-void test_first_one_from_nodelete() {
+void test_first_one_from_nodelete(void) {
 	bitboard bb = set_bitboard(0x298060C0A1121B45, 0x3abad);
 	TEST_ASSERT_EQUAL_INT(0, first_one_from_nodelete(bb));
 	TEST_ASSERT_EQUAL_HEX64(0x298060C0A1121B45, bb.p[0]);	//bbに変化がないことを確認
@@ -969,7 +970,7 @@ void test_first_one_from_nodelete() {
 	TEST_ASSERT_EQUAL_HEX64(0x28b5b, bb.p[1]);
 }
 
-void test_star_mask() {
+void test_star_mask(void) {
 	bitboard bb = star_mask[sq4g];
 	TEST_ASSERT_EQUAL_HEX64(0xA0002800000, bb.p[0]);
 	TEST_ASSERT_EQUAL_HEX64(0x00, bb.p[1]);
@@ -984,7 +985,7 @@ void test_star_mask() {
 	//print_bitboard(bb, __func__);
 }
 
-void test_new_knight_attacks() {
+void test_new_knight_attacks(void) {
 	int color = black;
 	bitboard bb = knight_attack_mask[color][sq4g];
 	TEST_ASSERT_EQUAL_HEX64(0x10000400000, bb.p[0]);
@@ -1013,7 +1014,7 @@ void test_new_knight_attacks() {
 	//print_bitboard(bb, __func__);
 }
 
-void test_new_pawn_attack_mask() {
+void test_new_pawn_attack_mask(void) {
 	int color = black;
 	bitboard bb = pawn_attack_mask[color][sq4g];
 	TEST_ASSERT_EQUAL_HEX64(0x100000000, bb.p[0]);
@@ -1042,7 +1043,7 @@ void test_new_pawn_attack_mask() {
 	//print_bitboard(bb, __func__);
 }
 
-void test_new_between_mask() {
+void test_new_between_mask(void) {
 	int sq1 = sq3c;
 	int sq2 = sq9i;
 	int sq3 = sq9c;
@@ -1076,7 +1077,7 @@ void test_new_between_mask() {
 //             x
 //             x
 // bishop,lance[black]lance[white]も同様
-void test_new_attack_to_edge() {
+void test_new_attack_to_edge(void) {
 	int sq1 = sq3c;
 	int sq2 = sq6f;
 	int sq3 = sq8b;
@@ -1118,7 +1119,7 @@ void test_new_attack_to_edge() {
 //g . . . . . . . . .
 //h . . . . . . . . .
 //i . . . . . . . . .
-void test_new_gold_check_table() {
+void test_new_gold_check_table(void) {
 	int sq = sq3c;
 	bitboard bb = gold_check_table[black][sq];
 	TEST_ASSERT_EQUAL_HEX64(0x1C09044241C, bb.p[0]);
@@ -1143,7 +1144,7 @@ void test_new_gold_check_table() {
 //h . . . . . . . . .
 //i . . . . . . . . .
 //銀は敵陣内で成ることができるので銀の利きと、成銀の利きが合わさっている
-void test_new_silver_check_table() {
+void test_new_silver_check_table(void) {
 	int sq = sq3c;
 	bitboard bb = silver_check_table[black][sq];
 	TEST_ASSERT_EQUAL_HEX64(0x1F0A84C2A1F, bb.p[0]);
@@ -1167,7 +1168,7 @@ void test_new_silver_check_table() {
 //g . . . . X . X . X
 //h . . . . . . . . .
 //i . . . . . . . . .
-void test_new_knight_check_table() {
+void test_new_knight_check_table(void) {
 	int sq = sq3c;
 	bitboard bb = knight_check_table[black][sq];
 	TEST_ASSERT_EQUAL_HEX64(0x50041401050, bb.p[0]);
@@ -1191,7 +1192,7 @@ void test_new_knight_check_table() {
 //g . . . . . X X X .
 //h . . . . . X X X .
 //i . . . . . X X X .
-void test_new_lance_check_table() {
+void test_new_lance_check_table(void) {
 	int sq = sq3c;
 	bitboard bb = lance_check_table[black][sq];
 	TEST_ASSERT_EQUAL_HEX64(0xFC7C3F000, bb.p[0]);
@@ -1215,7 +1216,7 @@ void test_new_lance_check_table() {
 //g . . . . . . . . .
 //h . . . . . . . . .
 //i . . . . . . . . .
-void test_new_pawn_check_table() {
+void test_new_pawn_check_table(void) {
 	int sq = sq3c;
 	bitboard bb = pawn_check_table[black][sq];
 	TEST_ASSERT_EQUAL_HEX64(0x40401000, bb.p[0]);
@@ -1239,7 +1240,7 @@ void test_new_pawn_check_table() {
 //g X X X X X . X . X
 //h X X X X . X . X .
 //i X X X . X . X . X
-void test_new_bishop_check_table() {
+void test_new_bishop_check_table(void) {
 	int sq = sq3c;
 	bitboard bb = bishop_check_table[black][sq];
 	TEST_ASSERT_EQUAL_HEX64(0x7D5F77F5AD6D6B7F, bb.p[0]);
@@ -1263,7 +1264,7 @@ void test_new_bishop_check_table() {
 //g X X X X X . X . X
 //h X X X X . X . X .
 //i X X X . X . X . X
-void test_new_horse_check_table() {
+void test_new_horse_check_table(void) {
 	int sq = sq3c;
 	bitboard bb = horse_check_table[black][sq];
 	TEST_ASSERT_EQUAL_HEX64(0x7D5F77F58D45637F, bb.p[0]);
@@ -1287,7 +1288,7 @@ void test_new_horse_check_table() {
 //g .  .  . . . . . . .
 //h .  .  . . . . . . .
 //i .  .  . . . . . . .
-void test_new_neighbor_5x5_mask() {
+void test_new_neighbor_5x5_mask(void) {
 	int sq = sq3c;
 	bitboard bb = neighbor_5x5_mask[sq];
 	TEST_ASSERT_EQUAL_HEX64(0x1F0F86C3E1F, bb.p[0]);
@@ -1300,7 +1301,7 @@ void test_new_neighbor_5x5_mask() {
 	//print_bitboard(bb, __func__);
 }
 
-void test_lance_attack() {
+void test_lance_attack(void) {
 	int c = black;
 	bitboard occ = set_bitboard(0x298060C0A1121B45, 0x3abad);
 	//print_bitboard(occ, __func__);
@@ -1320,7 +1321,7 @@ void test_lance_attack() {
 	//print_bitboard(bb, __func__); ;
 }
 
-void test_bishop_attack() {
+void test_bishop_attack(void) {
 	bitboard occ = set_bitboard(0x298060C0A1121B45, 0x3abad);
 	//print_bitboard(occ, __func__);
 	bitboard bb = bishop_attack(sq4g, occ);
@@ -1337,7 +1338,7 @@ void test_bishop_attack() {
 	//print_bitboard(bb, __func__); ;
 }
 
-void test_horse_attack() {
+void test_horse_attack(void) {
 	bitboard occ = set_bitboard(0x298060C0A1121B45, 0x3abad);
 	//print_bitboard(occ, __func__);
 	bitboard bb = horse_attack(sq4g, occ);
@@ -1355,7 +1356,7 @@ void test_horse_attack() {
 }
 
 //rookの縦と横の利きbitboardを合成して返す
-void test_rook_attack() {
+void test_rook_attack(void) {
 	int64_t tmp[2];
 	bitboard occ = set_bitboard(0x298060C0A1121B45, 0x3abad);
 	bitboard bb = rook_attack(sq5e, occ);
@@ -1368,7 +1369,7 @@ void test_rook_attack() {
 	//print_bitboard(bb, __func__);
 }
 
-void test_dragon_attack() {
+void test_dragon_attack(void) {
 	bitboard occ = set_bitboard(0x298060C0A1121B45, 0x3abad);
 	//print_bitboard(occ, __func__);
 	bitboard bb = dragon_attack(sq4g, occ);
@@ -1383,4 +1384,176 @@ void test_dragon_attack() {
 	TEST_ASSERT_EQUAL_HEX64(0xE02010080000000, bb.p[0]);
 	TEST_ASSERT_EQUAL_HEX64(0x7028, bb.p[1]);
 	//print_bitboard(bb, __func__); ;
+}
+
+void test_attack_from(void) {
+//test_do_move_問題1
+//	 9  8  7  6  5  4  3  2  1
+//a  l  n  .  .  .  .  b  n  l
+//b  .  r  s  .  g  .  g  k  .
+//c  p  p  p  p  .  .  s  p  .
+//d  .  b  .  .  .  p  .  .  .
+//e  P  .  .  .  .  .  p  .  p
+//f  .  .  P  .  p  .  .  P  .
+//g  L  P  .  P  .  P  P  .  P
+//h  .  .  S  .  .  K  G  .  R
+//i  .  N  .  G  .  .  S  N  L
+//P : 0 L : 0 N : 0 S : 0 B : 0 R : 0 G : 0
+//p : 1 l : 0 n : 0 s : 0 b : 0 r : 0 g : 0
+	usi_handler_t hd = new_usi_handler(stdout);
+	char sfen[sfen_str_max];
+	sfen[0] = '\0';
+	strcpy_s(sfen, sizeof(sfen), "position sfen ln4bnl/1rs1g1gk1/pppp2sp1/1b3p3/P5p1p/2P1p2P1/LP1P1PP1P/2S2KG1R/1N1G2SNL b - 1");
+	new_board(&hd);
+	handle(&hd, sfen);
+	hd.bd->hb->p[wpawn] = 1;
+	bitboard occ = hd.bd->bytype_bb[ALL_PIECE];
+	//print_board(&hd);
+	//print_bitboard(occ, __func__);
+	bitboard bb = attack_from(bpawn, sq9e, occ);
+	TEST_ASSERT_TRUE(is_biton(sq9d, bb));
+	bb = attack_from(bpawn, sq8g, occ);
+	TEST_ASSERT_TRUE(is_biton(sq8f, bb));
+	bb = attack_from(bpawn, sq7f, occ);
+	TEST_ASSERT_TRUE(is_biton(sq7e, bb));
+	bb = attack_from(bpawn, sq6g, occ);
+	TEST_ASSERT_TRUE(is_biton(sq6f, bb));
+	bb = attack_from(bpawn, sq4g, occ);
+	TEST_ASSERT_TRUE(is_biton(sq4f, bb));
+	bb = attack_from(bpawn, sq3g, occ);
+	TEST_ASSERT_TRUE(is_biton(sq3f, bb));
+	bb = attack_from(bpawn, sq2f, occ);
+	TEST_ASSERT_TRUE(is_biton(sq2e, bb));
+	bb = attack_from(bpawn, sq1g, occ);
+	TEST_ASSERT_TRUE(is_biton(sq1f, bb));
+	bb = attack_from(blance, sq9g, occ);
+	TEST_ASSERT_TRUE(is_biton(sq9f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9e, bb));
+	bb = attack_from(blance, sq1i, occ);
+	TEST_ASSERT_TRUE(is_biton(sq1h, bb));
+	bb = attack_from(bknight, sq8i, occ);
+	TEST_ASSERT_TRUE(is_biton(sq9g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7g, bb));
+	bb = attack_from(bknight, sq2i, occ);
+	TEST_ASSERT_TRUE(is_biton(sq3g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1g, bb));
+	bb = attack_from(bsilver, sq7h, occ);
+	TEST_ASSERT_TRUE(is_biton(sq8g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6i, bb));
+	bb = attack_from(bsilver, sq3i, occ);
+	TEST_ASSERT_TRUE(is_biton(sq4h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2h, bb));
+	bb = attack_from(bgold, sq6i, occ);
+	TEST_ASSERT_TRUE(is_biton(sq7h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5i, bb));
+	bb = attack_from(bgold, sq3h, occ);
+	TEST_ASSERT_TRUE(is_biton(sq4g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3i, bb));
+	bb = attack_from(brook, sq1h, occ);
+	TEST_ASSERT_TRUE(is_biton(sq1g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3h, bb));
+	bb = attack_from(bking, sq4h, occ);
+	TEST_ASSERT_TRUE(is_biton(sq5g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3h, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4i, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3i, bb));
+
+	bb = attack_from(wpawn, sq9c, occ);
+	TEST_ASSERT_TRUE(is_biton(sq9d, bb));
+	bb = attack_from(wpawn, sq8c, occ);
+	TEST_ASSERT_TRUE(is_biton(sq8d, bb));
+	bb = attack_from(wpawn, sq7c, occ);
+	TEST_ASSERT_TRUE(is_biton(sq7d, bb));
+	bb = attack_from(wpawn, sq6c, occ);
+	TEST_ASSERT_TRUE(is_biton(sq6d, bb));
+	bb = attack_from(wpawn, sq5f, occ);
+	TEST_ASSERT_TRUE(is_biton(sq5g, bb));
+	bb = attack_from(wpawn, sq4d, occ);
+	TEST_ASSERT_TRUE(is_biton(sq4e, bb));
+	bb = attack_from(wpawn, sq3e, occ);
+	TEST_ASSERT_TRUE(is_biton(sq3f, bb));
+	bb = attack_from(wpawn, sq2c, occ);
+	TEST_ASSERT_TRUE(is_biton(sq2d, bb));
+	bb = attack_from(wpawn, sq1e, occ);
+	TEST_ASSERT_TRUE(is_biton(sq1f, bb));
+	bb = attack_from(wlance, sq9a, occ);
+	TEST_ASSERT_TRUE(is_biton(sq9b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9c, bb));
+	bb = attack_from(wlance, sq1a, occ);
+	TEST_ASSERT_TRUE(is_biton(sq1b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1d, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1e, bb));
+	bb = attack_from(wknight, sq8a, occ);
+	TEST_ASSERT_TRUE(is_biton(sq9c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7c, bb));
+	bb = attack_from(wknight, sq2a, occ);
+	TEST_ASSERT_TRUE(is_biton(sq3c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1c, bb));
+	bb = attack_from(wsilver, sq7b, occ);
+	TEST_ASSERT_TRUE(is_biton(sq8c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6a, bb));
+	bb = attack_from(wsilver, sq3c, occ);
+	TEST_ASSERT_TRUE(is_biton(sq4d, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3d, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2d, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2b, bb));
+	bb = attack_from(wgold, sq5b, occ);
+	TEST_ASSERT_TRUE(is_biton(sq6c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5a, bb));
+	bb = attack_from(wbishop, sq8d, occ);
+	TEST_ASSERT_TRUE(is_biton(sq9c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq4h, bb));
+	bb = attack_from(wbishop, sq3a, occ);
+	TEST_ASSERT_TRUE(is_biton(sq4b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq5c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq6d, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7e, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8f, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9g, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2b, bb));
+	bb = attack_from(wrook, sq8b, occ);
+	TEST_ASSERT_TRUE(is_biton(sq8a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq8c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq9b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq7b, bb));
+	bb = attack_from(wking, sq2b, occ);
+	TEST_ASSERT_TRUE(is_biton(sq3c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1c, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1b, bb));
+	TEST_ASSERT_TRUE(is_biton(sq3a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq2a, bb));
+	TEST_ASSERT_TRUE(is_biton(sq1a, bb));
 }

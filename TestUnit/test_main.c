@@ -138,6 +138,7 @@ void test_bitboard() {
 	test_rook_attack();
 	test_horse_attack();
 	test_dragon_attack();
+	test_attack_from();
 }
 
 int main() {
