@@ -3,8 +3,8 @@
 #include "init.h"
 
 /*
- xxxxxxxx xxxxxxxx xxxxxxxx x1111111 to: 移動元座標
- xxxxxxxx xxxxxxxx xx111111 1xxxxxxx from: 移動先座標 駒打ちの時はpiece(駒番)
+ xxxxxxxx xxxxxxxx xxxxxxxx x1111111 to: 移動先座標
+ xxxxxxxx xxxxxxxx xx111111 1xxxxxxx from: 移動元座標 駒打ちの時はpiece(駒番)
  xxxxxxxx xxxxxxxx x1xxxxxx xxxxxxxx pmoto: 成:1 不成:0,駒打ちの時は0で決め打ち
  xxxxxxxx xxxxxxxx 1xxxxxxx xxxxxxxx morh: main board(0) or hand board(1)
  xxxxxxxx xxx11111 xxxxxxxx xxxxxxxx 移動する駒のpiece(駒番),駒打ちの時は使用しない

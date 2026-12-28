@@ -90,7 +90,7 @@ void gen_general(usi_handler_t* hd, move_list_t* pml) {
 	return;
 }
 
-
+//pawnの移動する指し手生成
 int* generate_pawn_moves(usi_handler_t* hd, int* ml, bitboard target) {
 	board_t* bd = hd->bd;
 	int us = bd->turn;
@@ -329,6 +329,41 @@ int* generate_ghdk_moves(usi_handler_t* hd, int* ml, bitboard target) {
 	return ml;
 }
 
+//移動する指し手を生成（金、金相当、馬、竜 成る可能性のない駒）上のgenerate_ghdk_moves関数から王を除いた関数、gen_evasion_moves関数でのみ使用
+int* generate_ghd_moves(usi_handler_t* hd, int* ml, bitboard target) {
+	board_t* bd = hd->bd;
+	int us = bd->turn;
+	int mv;
+	bitboard golds_bb, horse_bb, dragon_bb, target2, occ;
+	occ = bd->bytype_bb[ALL_PIECE];
+	golds_bb = all_zero_mask;
+	golds_bb.m = _mm_or_si128(golds_bb.m, bd->bytype_bb[gold].m);
+	golds_bb.m = _mm_or_si128(golds_bb.m, bd->bytype_bb[propawn].m);
+	golds_bb.m = _mm_or_si128(golds_bb.m, bd->bytype_bb[prolance].m);
+	golds_bb.m = _mm_or_si128(golds_bb.m, bd->bytype_bb[proknight].m);
+	golds_bb.m = _mm_or_si128(golds_bb.m, bd->bytype_bb[prosilver].m);
+	golds_bb.m = _mm_and_si128(golds_bb.m, bd->bycolor_bb[us].m);
+	horse_bb.m = _mm_and_si128(bd->bytype_bb[horse].m, bd->bycolor_bb[us].m);
+	dragon_bb.m = _mm_and_si128(bd->bytype_bb[dragon].m, bd->bycolor_bb[us].m);
+	for (; !(_mm_testz_si128(golds_bb.m, all_one_mask.m));) {
+		int from = first_one_from(&golds_bb);
+		target2.m = _mm_and_si128(gold_attack_mask[us][from].m, target.m);
+		ml = make_move_target(hd, from, gold, target2, ml);
+	}
+	for (; !(_mm_testz_si128(horse_bb.m, all_one_mask.m));) {
+		int from = first_one_from(&horse_bb);
+		target2.m = _mm_and_si128(horse_attack(from, occ).m, target.m);
+		ml = make_move_target(hd, from, horse, target2, ml);
+	}
+	for (; !(_mm_testz_si128(dragon_bb.m, all_one_mask.m));) {
+		int from = first_one_from(&dragon_bb);
+		target2.m = _mm_and_si128(dragon_attack(from, occ).m, target.m);
+		ml = make_move_target(hd, from, dragon, target2, ml);
+	}
+	return ml;
+}
+
+
 //2歩にならない筋が１になっているbitboardを返す。引数のpawnsは手番側に歩の位置bitboard
 bitboard pawn_drop_mask(int c,bitboard pawns) {
 /*
@@ -533,6 +568,7 @@ int* gen_evasion_moves(usi_handler_t* hd, int* ml) {
 	sq x x x x x x x x |
 	これでksqは右側に回避してはいけないことが判定できる
 	*/
+	board_t* bd = hd->bd;
 	int us = hd->bd->turn;
 	//王手をかけている駒の利きbitboardの初期化
 	bitboard attacks_bb = all_zero_mask;
@@ -541,18 +577,51 @@ int* gen_evasion_moves(usi_handler_t* hd, int* ml) {
 	//王手をかけている駒の数を数える、カウンター
 	int checkers_cnt = 0;
 	//王手をかけられている王の座標
-	int ksq = hd->bd->king_square[us];
+	int ksq = bd->king_square[us];
 	//王手をかけられているkingを全駒位置bitboardから消す
 	bitboard occ;
-	occ.m = _mm_xor_si128(hd->bd->bytype_bb[ALL_PIECE].m, sq_mask[ksq].m);
+	occ.m = _mm_xor_si128(bd->bytype_bb[ALL_PIECE].m, sq_mask[ksq].m);
 	//王手をかけている駒の座標
-	/*int csq;
+	int csq;
+	int mv;
 	do {
 		checkers_cnt++;
-		csq = first_one_from(&checkers);	//ここ引数が違う
+		csq = first_one_from(&checker_bb);
+		int pc = bd->mb[csq];
+		attacks_bb.m = _mm_or_si128(attacks_bb.m, attack_from(pc, csq, occ).m);
 
-	} while (checkers);
-	return ml;*/
+	} while (!(_mm_testz_si128(checker_bb.m, all_one_mask.m)));
+	//王の移動により王手を回避する
+	bitboard bb1,bb2;
+	bb1.m = _mm_or_si128(bd->bycolor_bb[us].m, attacks_bb.m);
+	bb2.m = _mm_andnot_si128(bb1.m,king_attack_mask[ksq].m);
+	for (; !(_mm_testz_si128(bb2.m, all_one_mask.m));) {
+		int to = first_one_from(&bb2);
+		mv = bd->mb[to] << 24 | bd->mb[ksq] << 16 | ksq << 7 | to;
+		arrput(ml, mv);
+	}
+	//checkers_cnt（王手をかけている駒の数）が２なら回避する方法は王の移動だけとなるのでこれ以降の回避手の生成はなし
+	if (checkers_cnt <= 1) {
+		//1)王手している駒を王以外がとる
+		//2)王手している駒と王の間に駒を移動させる（移動合駒）
+		//3)王手している駒と王の間に駒を打つ（合い駒打ち）
+		//target1: 王手している駒と王との間の座標   ksq x x x sq        3)に適用
+		//target2: 王手している駒と王との間の座標 + 王手している駒の座標  1)+2)に適用
+		//                                        ksq       sq
+		//                                            x x x x
+		//between_mask[sq1][sq2]はsq1,sq2のbitは入らない
+		bitboard target1, target2;
+		target1 = between_mask[csq][ksq];
+		target2.m = _mm_or_si128(target1.m, sq_mask[csq].m);
+		ml = generate_pawn_moves(hd, ml, target2);
+		ml = generate_lns_moves(hd, ml, lance, target2);
+		ml = generate_lns_moves(hd, ml, knight, target2);
+		ml = generate_lns_moves(hd, ml, silver, target2);
+		ml = generate_br_moves(hd, ml, target2);
+		ml = generate_ghd_moves(hd, ml, target2);
+		ml = generate_drop_moves(hd, ml, target1);
+	}
+	return ml;
 }
 
 //駒がない座標を1にして返す
