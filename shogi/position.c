@@ -352,7 +352,7 @@ void do_move(usi_handler_t* hd, const int move, StateInfo_t* newSt,_Bool gc) {
 		if (gc) {
 			//ŠÈˆÕ”Å
 			int ksq = bd->king_square[them];
-			hd->st->checkersBB = attacks_to(hd, ksq);
+			hd->st->checkersBB.m = _mm_and_si128(attacks_to(hd, ksq).m, bd->bycolor_bb[us].m);
 		}
 		else {
 			hd->st->checkersBB = all_zero_mask;
