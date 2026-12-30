@@ -32,7 +32,7 @@ int* generate_br_moves(usi_handler_t* hd, int* ml, bitboard target);
 int* generate_ghdk_moves(usi_handler_t* hd, int* ml, bitboard target);
 bitboard pawn_drop_mask(int c, bitboard pawns);
 void gen_checks_moves(usi_handler_t* hd, int* ml);
-int* gen_evasion_moves(usi_handler_t* hd, int* ml);
+void gen_evasion_moves(usi_handler_t* hd, move_list_t* pml);
 int* generate_drop_moves(usi_handler_t* hd, int* ml, bitboard target);
 bitboard empties(usi_handler_t* hd);
 bitboard all_possible(usi_handler_t* hd, int c);

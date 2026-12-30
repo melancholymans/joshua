@@ -18,12 +18,12 @@ move_list_t* new_move_list() {
 //合法手（簡略版）生成
 int do_thinking(usi_handler_t* hd) {
 	int best_move = 0;
-	if (is_check(hd)) {	//王手がかかっていれば手なしとして返す（簡略版）
-		return best_move;	
+	int gt = general;	
+	if (is_check(hd)) {	//王手がかかっていれば王手回避生成をよぶ
+		gt = evasions;
 	}
 	move_list_t* pml = new_move_list();
-	//pml->mv = possible_moves(hd);
-	move_picker(hd, pml, general);
+	move_picker(hd, pml, gt);
 	int len = arrlen(pml->mv);
 	if (len <= 0) {
 		return best_move;
@@ -555,7 +555,7 @@ void gen_checks_moves(usi_handler_t* hd, int* ml) {
 
 
 //手番側に王手がかかっているときに、王手を回避する手を生成する。生成できなければ詰みとなる。
-int* gen_evasion_moves(usi_handler_t* hd, int* ml) {
+void gen_evasion_moves(usi_handler_t* hd, move_list_t* pml) {
 	/*
 	occから自王の位置bitを消す理由
 	ksqは自王の座標、sqが王手をかけている駒、ここではrookとする。|は盤の終わり
@@ -583,6 +583,7 @@ int* gen_evasion_moves(usi_handler_t* hd, int* ml) {
 	occ.m = _mm_xor_si128(bd->bytype_bb[ALL_PIECE].m, sq_mask[ksq].m);
 	//王手をかけている駒の座標
 	int csq;
+	int* ml = pml->mv;
 	int mv;
 	do {
 		checkers_cnt++;
@@ -591,7 +592,7 @@ int* gen_evasion_moves(usi_handler_t* hd, int* ml) {
 		attacks_bb.m = _mm_or_si128(attacks_bb.m, attack_from(pc, csq, occ).m);
 
 	} while (!(_mm_testz_si128(checker_bb.m, all_one_mask.m)));
-	//王の移動により王手を回避する
+	//王の移動により王手を回避する。ただし、王の移動先に王手をかけた駒以外の利きが存在する可能性があり、その場合自殺手となるが現状では抑制できていいない（完全ではない）
 	bitboard bb1,bb2;
 	bb1.m = _mm_or_si128(bd->bycolor_bb[us].m, attacks_bb.m);
 	bb2.m = _mm_andnot_si128(bb1.m,king_attack_mask[ksq].m);
@@ -621,7 +622,8 @@ int* gen_evasion_moves(usi_handler_t* hd, int* ml) {
 		ml = generate_ghd_moves(hd, ml, target2);
 		ml = generate_drop_moves(hd, ml, target1);
 	}
-	return ml;
+	pml->mv = ml;
+	return;
 }
 
 //駒がない座標を1にして返す
