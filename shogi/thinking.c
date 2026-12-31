@@ -7,7 +7,7 @@
 #include "position.h"
 #include "thinking.h"
 
-
+//move_list‚Ìƒƒ‚ƒŠŠm•Û‚Æ‰Šú‰»
 move_list_t* new_move_list() {
 	move_list_t* ml = malloc(sizeof(move_list_t));
 	ml->mv = NULL;
@@ -118,6 +118,7 @@ int* generate_pawn_moves(usi_handler_t* hd, int* ml, bitboard target) {
 	return ml;
 }
 
+//lance,knight,silver,bishop,rook,golds,horse,dragon,king‚Ì‚æ‚¤‚É•¡”‚ÌˆÚ“®æ‚ğŒˆ‚ß‚éŠÖ”
 int* make_move_target(usi_handler_t* hd,int from, int pt,bitboard target, int* ml) {
 	/*
 	lance‚Å•s¬‚ÅˆÚ“®‚·‚éè‚ğ¶¬‚·‚éè‚Ìin_front_mask[color][rank]‚Ìİ’è‚ÉŠÖ‚·‚éà–¾
