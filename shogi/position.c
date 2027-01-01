@@ -158,25 +158,25 @@ void square_usi_string(const int sq, char* str) {
 }
 
 // 後手の位置を先手の位置へ変換
+int square_inverse(const int sq) { 
 // sq1a = 81-1-0=80=sq9i
 // sq5c = 81-1-38=sq5g
 // sq6b = 81-1-46=sq4h
 // sq9i = 81-1-80=sq1a
-int square_inverse(const int sq) { 
 	return 81 - 1 - sq; 
 }
 
 // 左右変換
+int file_inverse(const int f) {
 // file1 = 9-1-0=8=file9
 // file3 = 9-1-2=6=file7
-int file_inverse(const int f) {
 	return 9 - 1 - f; 
 }
 
 // 上下変換
+int rank_inverse(const int r) {
 // rank1 = 9-1-0=8=rank9
 // rank3 = 9-1-2=6=rank7
-int rank_inverse(const int r) {
 	return 9 - 1 - r;
 }
 
@@ -211,14 +211,12 @@ void new_board(usi_handler_t* hd) {
 
 //sfen文字列をパースして局面を設定
 void set_board(usi_handler_t* hd, char* sfen) {
-	/*
-	sfen = "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1"のような文字列で渡ってくる
-	strtok_s関数でsfen文字列を分割してpartsに切り分ける
-	parts[0] =  "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL"
-	parts[1] = "b"
-	parts[2] = "-"
-	parts[4] = "1"
-	*/
+//sfen = "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1"のような文字列で渡ってくる
+//strtok_s関数でsfen文字列を分割してpartsに切り分ける
+//parts[0] =  "lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL"
+//parts[1] = "b"
+//parts[2] = "-"
+//parts[4] = "1"
 	hd->st = calloc(1, sizeof(StateInfo_t));
 	char* parts[4];	
 	int count = 0;
@@ -296,6 +294,7 @@ void set_board(usi_handler_t* hd, char* sfen) {
 	return;
 }
 
+//局面の更新、move変数にどの駒をどう動かす中が設定されている,newStには局面の情報が保存され復元の時使用される、gcは王手がかかっているかどうかのフラグ
 void do_move(usi_handler_t* hd, const int move, StateInfo_t* newSt,_Bool gc) {
 	board_t* bd = hd->bd;
 	//memcpy(newSt, hd->st, offsetof(StateInfo_t, board_key));	将来用 TODO
@@ -363,6 +362,7 @@ void do_move(usi_handler_t* hd, const int move, StateInfo_t* newSt,_Bool gc) {
 	return;
 }
 
+//局面の復元、move変数にどの駒をどう動かす中が設定されている。st保存された情報を使って局面の復元がされる
 void undo_move(usi_handler_t* hd, const int move) {
 	board_t* bd = hd->bd;
 	int us = opposite_color(bd->turn);	//手番は１つ前の手番にするためここでひっくり返す
@@ -405,7 +405,6 @@ void undo_move(usi_handler_t* hd, const int move) {
 	hd->st = hd->st->previous;
 	return;
 }
-
 
 //bytype_bbの基本的な駒種でGOLDS,HDK,BISHOP_HORSE,ROOK_DRAGON,SILVER_HDK,GOLDS_HDKを合成する
 void update_bytypebb(usi_handler_t* hd) {
@@ -575,6 +574,7 @@ _Bool legal_drop(int to) {
 	return false;
 }
 
+//デバッグ用の局面表示関数、駒の種類と駒台の駒数も表示する
 void print_board(usi_handler_t* hd) {
 	char rstr[] = "abcdefghi";
 	printf("   9  8  7  6  5  4  3  2  1\n");
@@ -601,4 +601,3 @@ void print_board(usi_handler_t* hd) {
 	printf("\n");
 	printf("a:ppawn c:plance v:knight i:psilver h:horse d:dragon\n");
 }
-
