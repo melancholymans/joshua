@@ -68,16 +68,19 @@ b->hbにはない
 _mm_testz_si128(a,b)はa,bのAND演算をして結果がゼロなら１を返す。そうでなければゼロを返す
 */
 
+//bitboardの共用体
 typedef union {
 	__m128i m;
 	int64_t p[2];
 }bitboard;
 
+//駒台の共用体
 typedef union {
 	__m128i h[2];
 	int8_t p[32];
 }handboard;
 
+//コマンドキューの構造体
 typedef struct {
 	char** buffer;
 	int capacity;
@@ -89,6 +92,7 @@ typedef struct {
 	CONDITION_VARIABLE cv_not_empty;	//キューのデータ追加待ち
 }comman_queue_t;
 
+//盤を表現する構造体
 typedef struct {
 	int mb[81];
 	handboard hb[32];
@@ -99,6 +103,7 @@ typedef struct {
 	bitboard bycolor_bb[2];
 }board_t;
 
+//局面の情報を表現する構造体
 typedef struct StateInfo {
 	uint64_t material_key;
 	uint64_t pawn_key;
@@ -133,6 +138,7 @@ typedef struct StateInfo {
 	struct StateInfo* previous;
 }StateInfo_t;
 
+//ゲームを表現するための構造体
 typedef struct {
 	board_t* bd;
 	comman_queue_t* ucq;

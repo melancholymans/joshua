@@ -2,6 +2,7 @@
 
 #include "init.h"
 
+//sfen_str_maxは、将棋の局面を表すSFEN文字列の最大長を指定する定数です。
 enum {
 	sfen_str_max = 1664,
 };

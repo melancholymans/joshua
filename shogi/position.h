@@ -87,6 +87,7 @@ enum {
 	sq9i = 80
 };
 
+//将棋盤の段(rank)、筋(file)を表す定数を定義
 enum {
 	rank1 = 0,
 	rank2 = 1,
@@ -139,12 +140,14 @@ enum {
 	direct_diag = 4
 };
 
+//手番を表す定数（blackが先手、whiteが後手）
 enum {
 	black = 0,
 	white = 1
 };
 
-enum {	//駒種、接頭辞のproがつくのは成駒の意味(元の駒に+8)
+//駒種、接頭辞のproがつくのは成駒の意味(元の駒に+8)
+enum {	
 	empty = 0,
 	pawn = 1,
 	lance = 2,
@@ -162,6 +165,7 @@ enum {	//駒種、接頭辞のproがつくのは成駒の意味(元の駒に+8)
 	dragon = 14
 };
 
+//駒種のグループを表す
 enum {
 	ALL_PIECE = 0,
 	GOLDS = 15,
@@ -172,7 +176,8 @@ enum {
 	GOLDS_HDK = 20
 };
 
-enum {	//駒番 piece_typeにcolorを加えたもの
+//駒番 piece_typeにcolorを加えたもの
+enum {	
 	bpawn = 1,
 	blance = 2,
 	bknight = 3,
@@ -230,10 +235,6 @@ enum {
 * 非常に重要な構造体あと回し(TODO:)
 */
 
-/*
-* StatInfo
-* 非常に重要な構造体あと回し(TODO:)
-*/
 
 /*
 * class BitStream今のところなにをするものかすら不明
@@ -265,11 +266,8 @@ enum {
 * 
 * 重要そうなデータ
 *	pipece_[81]
-*	Square kingSquare_[2]
 *	Hand hand_[2]
 *	Color turn_
-*	StateInfo startState_;
-*	StateInfo* st_;
 *	Ply gamePly_;
 *	static Key zobrist_[PieceTypeNum][SquareNum][ColorNum];
 *	static const Key zobTurn_ = 1;

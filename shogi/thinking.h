@@ -1,11 +1,13 @@
 #pragma once
 
+//指し手生成の種類を定義、generalは通常の指し手生成、evasionsは王手回避の指し手生成、checksは王手の指し手生成を行う
 enum gen_type{
 	general = 1,
 	evasions = 2,
 	checks = 3,
 };
 
+//指し手生成の対象を定義、quietsは捕獲しない指し手、capturesは捕獲する指し手、captures_pro_plusは捕獲する指し手+歩の成る指し手、quiets_pro_minusは捕獲しない指し手-歩の成る指し手、non_evasionsは王手回避以外の指し手、legalは合法手、recapturesは直前の指し手で取られた駒を取り返す指し手
 enum target_type {
 	all_target = 0,
 	quiets = 1,
@@ -17,6 +19,7 @@ enum target_type {
 	recaptures = 7
 };
 
+//指し手生成のための構造体、生成された指し手はmvに格納される
 typedef struct {
 	int* mv;
 }move_list_t;
